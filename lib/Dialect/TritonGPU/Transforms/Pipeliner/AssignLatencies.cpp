@@ -1,3 +1,4 @@
+#include "LoopDependence.h"
 #include "triton/Analysis/AxisInfo.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
 #include "triton/Dialect/TritonGPU/Transforms/MMAv5PipelineUtility.h"
@@ -321,12 +322,15 @@ void assignLatencies(ModuleOp moduleOp, int defaultNumStages) {
     return;
 
   DenseMap<Operation *, int> opLatency;
+  auto mode = mlir::triton::tools::getStrEnv("TRITON_EXPERIMENT_PIPELINE_ALL");
   for (auto forOp : loops) {
     if (hasLatenciesAssigned(forOp)) {
       assignUserProvidedLatencies(forOp, opLatency);
       continue;
     }
     int numStages = getNumStagesOrDefault(forOp, defaultNumStages);
+    if (scheduleMemoryLoop(forOp, numStages, mode))
+      continue;
     AssignLoadLatencies(forOp, numStages, opLatency).run();
     AssignMMALatencies(forOp, opLatency).run();
   }

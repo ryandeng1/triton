@@ -13,6 +13,7 @@ add_triton_library(TritonGPUTransforms
   OptimizeThreadLocality.cpp
   OptimizeThreadRegions.cpp
   Pipeliner/AssignLatencies.cpp
+  Pipeliner/LoopDependence.cpp
   Pipeliner/LowerLoops.cpp
   Pipeliner/MMAv5PipelineUtility.cpp
   Pipeliner/ScheduleLoops.cpp
@@ -46,6 +47,7 @@ add_triton_library(TritonGPUTransforms
 
   LINK_LIBS PUBLIC
   MLIRTransforms
+  MLIRPresburger
   MLIRTransformUtils
   TritonAnalysis
   TritonIR

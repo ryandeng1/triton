@@ -1,4 +1,9 @@
 // RUN: triton-opt %s -split-input-file -allow-unregistered-dialect -tritongpu-assign-latencies=num-stages=3 -canonicalize | FileCheck %s
+// RUN: env TRITON_EXPERIMENT_PIPELINE_ALL=auto.2 triton-opt %s -split-input-file -allow-unregistered-dialect -tritongpu-assign-latencies=num-stages=3 | FileCheck %s --check-prefix=AUTO
+// RUN: env TRITON_EXPERIMENT_PIPELINE_ALL=rows.1 triton-opt %s -split-input-file -allow-unregistered-dialect -tritongpu-assign-latencies=num-stages=3 | FileCheck %s --check-prefix=ROWS
+// RUN: env TRITON_EXPERIMENT_PIPELINE_ALL=rows.2 triton-opt %s -split-input-file -allow-unregistered-dialect -tritongpu-assign-latencies=num-stages=3 | FileCheck %s --check-prefix=COMPOSE
+// RUN: env TRITON_EXPERIMENT_PIPELINE_ALL=rowslicm.1 triton-opt %s -split-input-file -allow-unregistered-dialect -tritongpu-assign-latencies=num-stages=3 | FileCheck %s --check-prefix=LICM
+// RUN: env TRITON_EXPERIMENT_PIPELINE_ALL=forward triton-opt %s -split-input-file -allow-unregistered-dialect -tritongpu-assign-latencies=num-stages=3 | FileCheck %s --check-prefix=QR
 
 #AL = #ttg.blocked<{sizePerThread = [1, 4], threadsPerWarp = [4, 8], warpsPerCTA = [4, 1], order = [1, 0]}>
 #BL = #ttg.blocked<{sizePerThread = [1, 4], threadsPerWarp = [1, 32], warpsPerCTA = [4, 1], order = [1, 0]}>
@@ -1253,6 +1258,495 @@ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, ttg.targ
       %v1, %load1 = ttng.tmem_load %acc1[%mma1] : !ttg.memdesc<128x128xf32, #cycle_tmem, #ttng.tensor_memory, mutable> -> tensor<128x128xf32, #cycle_blocked>
       %store0 = ttng.tmem_store %v1, %acc0[%load0], %true : tensor<128x128xf32, #cycle_blocked> -> !ttg.memdesc<128x128xf32, #cycle_tmem, #ttng.tensor_memory, mutable>
       scf.yield %store0, %load1 : !ttg.async.token, !ttg.async.token
+    }
+    tt.return
+  }
+}
+
+// -----
+
+#rf = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [1], order = [0]}>
+module attributes {"ttg.num-warps" = 1 : i32, "ttg.num-ctas" = 1 : i32} {
+  // ROWS-LABEL: @shifted_rows
+  // ROWS: tt.store
+  // ROWS-NEXT: ttg.barrier all
+  // ROWS: scf.for {{.*}} iter_args
+  // ROWS-NOT: tt.load
+  // ROWS: arith.select
+  // ROWS: tt.gather
+  // ROWS-NEXT: arith.select
+  // ROWS: tt.load
+  // ROWS-NOT: tt.load
+  // ROWS: tt.store
+  // ROWS-NEXT: ttg.barrier all
+  // ROWS-NEXT: scf.yield
+  // COMPOSE-LABEL: @shifted_rows
+  // COMPOSE: scf.for {{.*}} iter_args
+  // COMPOSE-COUNT-2: tt.load
+  // COMPOSE: tt.gather
+  // COMPOSE: tt.store
+  // COMPOSE-NEXT: ttg.barrier all
+  // COMPOSE-NOT: tt.load
+  // COMPOSE: tt.gather
+  // COMPOSE: tt.store
+  // COMPOSE-NEXT: ttg.barrier all
+  // COMPOSE-NEXT: scf.yield
+  tt.func @shifted_rows(
+    %state: !tt.ptr<f32> {tt.experiment_region = 1 : i32, tt.experiment_row_width = 17 : i32, tt.experiment_batch_count = 8 : i32},
+    %input: !tt.ptr<f32> {tt.experiment_region = 2 : i32}) {
+    %one = arith.constant 1 : i32
+    %time = arith.constant 9 : i32
+    %width = arith.constant 17 : i32
+    %stride = arith.constant 153 : i32
+    %z = arith.constant dense<0> : tensor<32xi32, #rf>
+    %k = arith.constant dense<1> : tensor<32xi32, #rf>
+    %limit = arith.constant dense<17> : tensor<32xi32, #rf>
+    %init = arith.constant dense<1.0> : tensor<32xf32, #rf>
+    %other = arith.constant dense<-123.0> : tensor<32xf32, #rf>
+    %index = tt.make_range {start = 0 : i32, end = 32 : i32} : tensor<32xi32, #rf>
+    %active = arith.cmpi slt, %index, %limit : tensor<32xi32, #rf>
+    %valid = arith.cmpi sgt, %index, %z : tensor<32xi32, #rf>
+    %mask = arith.andi %active, %valid : tensor<32xi1, #rf>
+    %shift = arith.subi %index, %k : tensor<32xi32, #rf>
+    %safe = arith.select %valid, %shift, %z : tensor<32xi1, #rf>, tensor<32xi32, #rf>
+    %id = tt.get_program_id x : i32
+    %slab = arith.muli %id, %stride : i32
+    %base = tt.addptr %state, %slab : !tt.ptr<f32>, i32
+    %first = tt.splat %base : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+    %start = tt.addptr %first, %index : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+    tt.store %start, %init, %active : tensor<32x!tt.ptr<f32>, #rf>
+    ttg.barrier all
+    scf.for %t = %one to %time step %one : i32 {
+      %before = arith.subi %t, %one : i32
+      %offset = arith.muli %before, %width : i32
+      %prev = tt.addptr %base, %offset : !tt.ptr<f32>, i32
+      %p = tt.splat %prev : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+      %q0 = tt.addptr %p, %index : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+      %q1 = tt.addptr %p, %safe : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+      %v0 = tt.load %q0, %active, %other : tensor<32x!tt.ptr<f32>, #rf>
+      %v1 = tt.load %q1, %mask, %other : tensor<32x!tt.ptr<f32>, #rf>
+      %pos = arith.muli %t, %width : i32
+      %addr = tt.addptr %input, %pos : !tt.ptr<f32>, i32
+      %score = tt.splat %addr : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+      %v = tt.load %score : tensor<32x!tt.ptr<f32>, #rf>
+      %r = arith.addf %v0, %v1 : tensor<32xf32, #rf>
+      %out = arith.addf %r, %v : tensor<32xf32, #rf>
+      %dst = tt.addptr %base, %pos : !tt.ptr<f32>, i32
+      %ptr = tt.splat %dst : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+      %write = tt.addptr %ptr, %index : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+      tt.store %write, %out, %active : tensor<32x!tt.ptr<f32>, #rf>
+      ttg.barrier all
+    }
+    tt.return
+  }
+}
+
+// -----
+
+#rf = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [1], order = [0]}>
+module attributes {"ttg.num-warps" = 1 : i32, "ttg.num-ctas" = 1 : i32} {
+  // LICM-LABEL: @row_licm
+  // LICM: tt.store
+  // LICM: ttg.barrier all
+  // LICM: tt.load
+  // LICM-NEXT: scf.for {{.*}} iter_args
+  // LICM: tt.gather
+  // LICM: tt.load
+  // LICM-NOT: tt.load
+  // LICM: tt.store
+  // LICM-NEXT: ttg.barrier all
+  // AUTO-LABEL: @row_licm
+  // AUTO: tt.store
+  // AUTO: ttg.barrier all
+  // AUTO: tt.load
+  // AUTO: scf.for {{.*}} iter_args
+  // AUTO-COUNT-2: tt.load
+  // AUTO: tt.gather
+  // AUTO: tt.store
+  // AUTO-NEXT: ttg.barrier all
+  // AUTO-NOT: tt.load
+  // AUTO: tt.gather
+  // AUTO: tt.store
+  // AUTO-NEXT: ttg.barrier all
+  tt.func @row_licm(
+    %state: !tt.ptr<f32> {tt.experiment_region = 1 : i32, tt.experiment_grid_x = 8 : i32, tt.experiment_grid_y = 1 : i32, tt.experiment_grid_z = 1 : i32, tt.experiment_elements = 1224 : i32},
+    %input: !tt.ptr<f32> {tt.experiment_region = 2 : i32}) {
+    %one = arith.constant 1 : i32
+    %time = arith.constant 9 : i32
+    %width = arith.constant 17 : i32
+    %stride = arith.constant 153 : i32
+    %z = arith.constant dense<0> : tensor<32xi32, #rf>
+    %k = arith.constant dense<1> : tensor<32xi32, #rf>
+    %limit = arith.constant dense<17> : tensor<32xi32, #rf>
+    %init = arith.constant dense<1.0> : tensor<32xf32, #rf>
+    %other = arith.constant dense<-123.0> : tensor<32xf32, #rf>
+    %index = tt.make_range {start = 0 : i32, end = 32 : i32} : tensor<32xi32, #rf>
+    %active = arith.cmpi slt, %index, %limit : tensor<32xi32, #rf>
+    %valid = arith.cmpi sgt, %index, %z : tensor<32xi32, #rf>
+    %mask = arith.andi %active, %valid : tensor<32xi1, #rf>
+    %shift = arith.subi %index, %k : tensor<32xi32, #rf>
+    %safe = arith.select %valid, %shift, %z : tensor<32xi1, #rf>, tensor<32xi32, #rf>
+    %id = tt.get_program_id x : i32
+    %slab = arith.muli %id, %stride : i32
+    %base = tt.addptr %state, %slab : !tt.ptr<f32>, i32
+    %first = tt.splat %base : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+    %start = tt.addptr %first, %index : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+    tt.store %start, %init, %active : tensor<32x!tt.ptr<f32>, #rf>
+    ttg.barrier all
+    %label = tt.splat %input : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+    scf.for %t = %one to %time step %one : i32 {
+      %before = arith.subi %t, %one : i32
+      %offset = arith.muli %before, %width : i32
+      %prev = tt.addptr %base, %offset : !tt.ptr<f32>, i32
+      %p = tt.splat %prev : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+      %q0 = tt.addptr %p, %index : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+      %q1 = tt.addptr %p, %safe : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+      %v0 = tt.load %q0, %active, %other : tensor<32x!tt.ptr<f32>, #rf>
+      %v1 = tt.load %q1, %mask, %other : tensor<32x!tt.ptr<f32>, #rf>
+      %read = tt.load %label, %active, %other : tensor<32x!tt.ptr<f32>, #rf>
+      %pos = arith.muli %t, %width : i32
+      %addr = tt.addptr %input, %pos : !tt.ptr<f32>, i32
+      %score = tt.splat %addr : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+      %v = tt.load %score : tensor<32x!tt.ptr<f32>, #rf>
+      %r = arith.addf %v0, %v1 : tensor<32xf32, #rf>
+      %sum = arith.addf %r, %v : tensor<32xf32, #rf>
+      %out = arith.addf %sum, %read : tensor<32xf32, #rf>
+      %dst = tt.addptr %base, %pos : !tt.ptr<f32>, i32
+      %ptr = tt.splat %dst : !tt.ptr<f32> -> tensor<32x!tt.ptr<f32>, #rf>
+      %write = tt.addptr %ptr, %index : tensor<32x!tt.ptr<f32>, #rf>, tensor<32xi32, #rf>
+      tt.store %write, %out, %active : tensor<32x!tt.ptr<f32>, #rf>
+      ttg.barrier all
+    }
+    tt.return
+  }
+}
+
+// -----
+
+#qr = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>
+module attributes {"ttg.num-warps" = 4 : i32, "ttg.num-ctas" = 1 : i32} {
+  // QR-LABEL: @qr_owned
+  tt.func @qr_owned(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR-NOT: tt.store
+    // QR: %[[OUT:[a-zA-Z0-9_]+]] = scf.for {{.*}} iter_args
+    // QR: tt.load {{.*}} {tt.latency = 2 : i32}
+    // QR-NOT: tt.load
+    // QR: arith.select
+    // QR: arith.addf
+    // QR-NOT: tt.store
+    // QR: scf.yield
+    // QR: tt.store {{.*}}, %[[OUT]],
+    // QR-NOT: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_no_ownership
+  tt.func @qr_no_ownership(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_alias
+  tt.func @qr_alias(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_different_mask
+  tt.func @qr_different_mask(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %othermask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_different_ptr
+  tt.func @qr_different_ptr(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %z = tt.addptr %q, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %b = tt.load %z, %mask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_other_observer
+  tt.func @qr_other_observer(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    %w = tt.load %q : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_volatile_state
+  tt.func @qr_volatile_state(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask, %fallback {isVolatile = true} : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_fence
+  tt.func @qr_fence(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      ttg.barrier all
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask, %fallback : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+  // QR-LABEL: @qr_no_other
+  tt.func @qr_no_other(%ub: i32,
+      %q: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 1 : i32, tt.experiment_owned_tile = 1 : i32},
+      %x: tensor<128x!tt.ptr<f32>, #qr> {tt.experiment_region = 2 : i32},
+      %mask: tensor<128xi1, #qr>, %othermask: tensor<128xi1, #qr>) {
+    // QR: tt.store
+    // QR: scf.for
+    // QR-NOT: iter_args
+    // QR-NOT: tt.latency
+    // QR: tt.store
+    // QR: tt.return
+    %one = arith.constant 1 : i32
+    %initial = arith.constant dense<1.0> : tensor<128xf32, #qr>
+    %fallback = arith.constant dense<0.0> : tensor<128xf32, #qr>
+    tt.store %q, %initial, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    scf.for %i = %one to %ub step %one : i32 {
+      %off = tt.splat %i : i32 -> tensor<128xi32, #qr>
+      %p = tt.addptr %x, %off : tensor<128x!tt.ptr<f32>, #qr>, tensor<128xi32, #qr>
+      %a = tt.load %p : tensor<128x!tt.ptr<f32>, #qr>
+      %b = tt.load %q, %mask : tensor<128x!tt.ptr<f32>, #qr>
+      %v = arith.addf %a, %b : tensor<128xf32, #qr>
+      tt.store %q, %v, %mask : tensor<128x!tt.ptr<f32>, #qr>
+    }
+    tt.return
+  }
+
+}
+
+// -----
+
+#at = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [1], order = [0]}>
+module attributes {"ttg.num-warps" = 1 : i32, "ttg.num-ctas" = 1 : i32} {
+  // AUTO-LABEL: @masked_tiles
+  tt.func @masked_tiles(
+      %out: !tt.ptr<i32> {tt.experiment_region = 1 : i32, tt.experiment_grid_x = 1 : i32, tt.experiment_grid_y = 1 : i32, tt.experiment_grid_z = 1 : i32, tt.experiment_elements = 120 : i32},
+      %stride: i32 {tt.experiment_scalar = 24 : i32}) {
+    %one = arith.constant 1 : i32
+    %ub = arith.constant 5 : i32
+    %w = arith.constant dense<24> : tensor<32xi32, #at>
+    %lane = tt.make_range {start = 0 : i32, end = 32 : i32} : tensor<32xi32, #at>
+    %mask = arith.cmpi slt, %lane, %w : tensor<32xi32, #at>
+    %base = tt.splat %out : !tt.ptr<i32> -> tensor<32x!tt.ptr<i32>, #at>
+    // Only lanes [0,24) access memory. The current tile can move ahead
+    // of both barriers. The previous row remains after each barrier.
+    // AUTO: scf.for
+    // AUTO-COUNT-2: tt.load
+    // AUTO: ttg.barrier
+    // AUTO: tt.load
+    // AUTO-NOT: tt.load
+    // AUTO: tt.store
+    // AUTO: ttg.barrier
+    // AUTO: tt.load
+    // AUTO-NOT: tt.load
+    // AUTO: tt.store
+    // AUTO: tt.return
+    scf.for %i = %one to %ub step %one : i32 {
+      ttg.barrier all
+      %row = arith.muli %i, %stride : i32
+      %v = tt.splat %row : i32 -> tensor<32xi32, #at>
+      %idx = arith.addi %lane, %v : tensor<32xi32, #at>
+      %prev = arith.subi %idx, %w : tensor<32xi32, #at>
+      %p = tt.addptr %base, %idx : tensor<32x!tt.ptr<i32>, #at>, tensor<32xi32, #at>
+      %q = tt.addptr %base, %prev : tensor<32x!tt.ptr<i32>, #at>, tensor<32xi32, #at>
+      %carry = tt.load %q, %mask : tensor<32x!tt.ptr<i32>, #at>
+      %local = tt.load %p, %mask : tensor<32x!tt.ptr<i32>, #at>
+      %sum = arith.addi %carry, %local : tensor<32xi32, #at>
+      tt.store %p, %sum, %mask : tensor<32x!tt.ptr<i32>, #at>
+    }
+    tt.return
+  }
+}
+
+// -----
+
+#at = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [1], order = [0]}>
+module attributes {"ttg.num-warps" = 1 : i32, "ttg.num-ctas" = 1 : i32} {
+  // AUTO-LABEL: @overlapping_tiles
+  tt.func @overlapping_tiles(
+      %out: !tt.ptr<i32> {tt.experiment_region = 1 : i32, tt.experiment_grid_x = 1 : i32, tt.experiment_grid_y = 1 : i32, tt.experiment_grid_z = 1 : i32, tt.experiment_elements = 120 : i32},
+      %stride: i32 {tt.experiment_scalar = 23 : i32}) {
+    %one = arith.constant 1 : i32
+    %ub = arith.constant 5 : i32
+    %w = arith.constant dense<24> : tensor<32xi32, #at>
+    %lane = tt.make_range {start = 0 : i32, end = 32 : i32} : tensor<32xi32, #at>
+    %mask = arith.cmpi slt, %lane, %w : tensor<32xi32, #at>
+    %base = tt.splat %out : !tt.ptr<i32> -> tensor<32x!tt.ptr<i32>, #at>
+    // Neighboring active writes overlap at lane 23.
+    // AUTO: scf.for
+    // AUTO: ttg.barrier
+    // AUTO-COUNT-2: tt.load
+    // AUTO: tt.store
+    // AUTO-NOT: ttg.barrier
+    // AUTO: tt.return
+    scf.for %i = %one to %ub step %one : i32 {
+      ttg.barrier all
+      %row = arith.muli %i, %stride : i32
+      %v = tt.splat %row : i32 -> tensor<32xi32, #at>
+      %idx = arith.addi %lane, %v : tensor<32xi32, #at>
+      %step = tt.splat %stride : i32 -> tensor<32xi32, #at>
+      %prev = arith.subi %idx, %step : tensor<32xi32, #at>
+      %p = tt.addptr %base, %idx : tensor<32x!tt.ptr<i32>, #at>, tensor<32xi32, #at>
+      %q = tt.addptr %base, %prev : tensor<32x!tt.ptr<i32>, #at>, tensor<32xi32, #at>
+      %carry = tt.load %q, %mask : tensor<32x!tt.ptr<i32>, #at>
+      %local = tt.load %p, %mask : tensor<32x!tt.ptr<i32>, #at>
+      %sum = arith.addi %carry, %local : tensor<32xi32, #at>
+      tt.store %p, %sum, %mask : tensor<32x!tt.ptr<i32>, #at>
     }
     tt.return
   }

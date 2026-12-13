@@ -616,3 +616,44 @@ def test_conditional_store_pipeline(num_stages, device):
     # Expected output: [1, 2, 3, 4, ..., N]
     expected = torch.arange(1, N + 1, dtype=torch.int32, device=device)
     assert torch.equal(output, expected)
+
+
+@pytest.mark.skipif(not is_cuda(), reason="Loop dependence launch facts require CUDA")
+def test_loop_dependence_rebind_views(device, monkeypatch):
+    from triton.experimental.loop_dependence import FLAG, launch
+
+    check_capabilities()
+
+    @triton.jit
+    def scan(G, O, T, B: tl.constexpr):
+        col = tl.program_id(0) * B + tl.arange(0, B)
+        for i in range(1, T):
+            tl.debug_barrier()
+            p = O + i * (2 * B) + col
+            carry = tl.load(O + (i - 1) * (2 * B) + col)
+            g = tl.load(G + i * (2 * B) + col)
+            old = tl.load(p)
+            tl.store(p, old + g + carry)
+
+    # Five updates exercise the tail of a two-iteration group. Change only
+    # the storage relationship between calls, keeping layout and alignment.
+    rows, block = 6, 128
+    source = torch.arange((rows + 1) * 2 * block, dtype=torch.int32, device=device).reshape(rows + 1, -1)
+    for mode, overlap in (("0", False), ("auto.2", False), ("auto.2", True)):
+        monkeypatch.setenv(FLAG, mode)
+        backing = source.clone()
+        out = backing[1:]
+        gates = backing[:-1] if overlap else source[:-1]
+        expected = out.clone()
+        for i in range(1, rows):
+            # With overlapping views G[i] reads the just-updated O[i-1].
+            expected[i] += expected[i - 1] + (expected[i - 1] if overlap else gates[i])
+        compiled = launch(scan, (2, ), gates, out, rows, block)
+        assert torch.equal(out, expected)
+        if mode == "0":
+            assert "tt.experiment" not in compiled.asm["ttgir"]
+            continue
+        # Only the current output tile is independent in both bindings.
+        before, barrier, _ = compiled.asm["ttgir"].partition("ttg.barrier")
+        assert barrier
+        assert before.count("tt.load ") == (2 if overlap else 4)

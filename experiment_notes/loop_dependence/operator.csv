@@ -1,0 +1,14 @@
+family,shape,scope,stock_us,optimized_us,speedup,seed_min,seed_max
+CTC,T32,training forward GPU work,22.77200,18.21600,1.23181,1.21838,1.25484
+CTC,T128,training forward GPU work,57.87600,36.12000,1.59194,1.54839,1.61668
+CTC,T512,training forward GPU work,225.47200,122.17600,1.84934,1.84059,1.86693
+CTC,T1024,training forward GPU work,931.58400,400.07201,2.33002,2.32268,2.41843
+HGRN,B4 T9216 D256 float32,"forward GPU work, both arms specialized",147.49600,112.41600,1.31170,1.30680,1.31213
+HGRN,B2 T513 D65 float32,"forward GPU work, both arms specialized",32.39200,31.42400,1.02973,1.02800,1.03085
+HGRN,B4 T2048 D2048 float16,"forward GPU work, both arms specialized",132.00800,129.63200,1.01831,1.01744,1.01845
+HGRN,B2 T500 D1000 float16,"forward GPU work, both arms specialized",34.81600,34.38400,1.01305,1.01115,1.01355
+HGRN,B2 T1025 D65 bfloat16,"forward GPU work, both arms specialized",36.42400,34.40800,1.05743,1.05684,1.06093
+orgqr,1 x 128 x 64,packing and Q construction,20.17067,13.49867,1.49478,1.49427,1.49901
+orgqr,128 x 128 x 64,packing and Q construction,69.60000,36.45333,1.90908,1.90614,1.90954
+orgqr,1 x 64 x 32,packing and Q construction,8.87200,7.01600,1.26001,1.25266,1.26492
+orgqr,128 x 64 x 32,packing and Q construction,16.43733,10.27200,1.59886,1.59471,1.60219
