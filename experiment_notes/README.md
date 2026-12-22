@@ -1,5 +1,18 @@
 # Semantic optimization findings
 
+## 2026-12-22 · Prefetch across sibling loops and recurrences
+
+The [expanded DRF prefetch pass](semantic_candidate_experiments/results/semantic_expansion_final/README.md)
+can follow a pointer that starts at the same address in two programs and
+advances by the same invariant stride. It also preserves loop-carried state
+and can optimize a loop following a reduction. No frontend labels are needed.
+
+Three of 214 archived specializations now qualify, but their original launches
+had only one trip. On 40 targeted configurations across six upstream kernels,
+31 had useful lookahead. On a B200, specific variants reached **1.127×** for
+RMSNorm backward and **1.049×** for Hadamard–RoPE. The unchanged static selector
+averaged **0.973×** with equal weight per family in both runs. Keep it opt-in.
+
 ## 2026-12-22 · Testing the frozen prefetch rule across kernels
 
 The [corpus evaluation](semantic_candidate_experiments/results/corpus_final/README.md)

@@ -1776,3 +1776,216 @@ tt.func @prefetch_unsigned_range(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>) {
   }
   tt.return
 }
+
+// -----
+
+// A reduction result can initialize state. Only the clamped read can move.
+// PREFETCH: module attributes {ttg.drf_prefetch_axis = 0
+// PREFETCH-SAME: ttg.drf_prefetch_loads = 1
+// PREFETCH-LABEL: @prefetch_after_reduction
+// PREFETCH: scf.for
+// PREFETCH: %[[INIT:.*]] = tt.extern_elementwise
+// PREFETCH: tt.get_num_programs x
+// PREFETCH: %[[MERGED:.*]]:2 = scf.if
+// PREFETCH: arith.minsi
+// PREFETCH: arith.maxsi
+// PREFETCH: %[[SEED:.*]] = tt.load
+// PREFETCH: %[[FAST:.*]]:3 = scf.for {{.*}} iter_args(%[[SUM:.*]] = %[[INIT]], %{{.*}} = %{{.*}}, %[[NOW:.*]] = %[[SEED]])
+// PREFETCH: %[[NEXT:.*]] = scf.if
+// PREFETCH: scf.yield %[[NOW]]
+// PREFETCH: %[[OLD:.*]] = tt.load
+// PREFETCH: %[[ADD:.*]] = arith.addf %[[SUM]], %[[NOW]]
+// PREFETCH: tt.store
+// PREFETCH-NEXT: scf.yield %[[ADD]], %[[NOW]], %[[NEXT]]
+// PREFETCH: scf.yield %[[FAST]]#0, %[[FAST]]#1
+// PREFETCH: } else {
+// PREFETCH: %[[SLOW:.*]]:2 = scf.for
+// PREFETCH: scf.yield %[[SLOW]]#0, %[[SLOW]]#1
+// PREFETCH: arith.addf %[[MERGED]]#0, %[[MERGED]]#1
+// SHARED-LABEL: @prefetch_after_reduction
+// SHARED: scf.for
+// SHARED: %[[INIT:.*]] = tt.extern_elementwise
+// SHARED: tt.get_num_programs x
+// SHARED: %[[SEED:.*]] = scf.if
+// SHARED: %[[OUT:.*]]:3 = scf.for {{.*}} iter_args(%[[SUM:.*]] = %[[INIT]], %{{.*}} = %{{.*}}, %[[NOW:.*]] = %[[SEED]])
+// SHARED: %[[NEXT:.*]] = scf.if
+// SHARED: scf.yield %[[NOW]]
+// SHARED: %[[READ:.*]] = scf.if
+// SHARED-NEXT: scf.yield %[[NOW]]
+// SHARED-NEXT: } else {
+// SHARED-NEXT: {{.*}} = tt.load
+// SHARED: %[[ADD:.*]] = arith.addf %[[SUM]], %[[READ]]
+// SHARED: scf.yield %[[ADD]], %[[READ]], %[[NEXT]]
+// SHARED-NOT: scf.for
+// SHARED: arith.addf %[[OUT]]#0, %[[OUT]]#1
+tt.func @prefetch_after_reduction(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32, %limit: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %init = arith.constant 1.0 : f32
+  %pid = tt.get_program_id x : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  %r = scf.for %j = %zero to %n step %one iter_args(%v = %init) -> (f32) : i32 {
+    %val = tt.load %state : !tt.ptr<f32>
+    %sum = arith.addf %v, %val : f32
+    scf.yield %sum : f32
+  }
+  %seed = tt.extern_elementwise %r {libname = "", libpath = "", pure = true, symbol = "__nv_rsqrtf"} : (f32) -> f32
+  %out:2 = scf.for %i = %zero to %n step %one iter_args(%acc = %seed, %last = %init) -> (f32, f32) : i32 {
+    %min = arith.minsi %i, %limit : i32
+    %idx = arith.maxsi %min, %zero : i32
+    %p = tt.addptr %a, %idx : !tt.ptr<f32>, i32
+    %x = tt.load %p : !tt.ptr<f32>
+    %old = tt.load %state : !tt.ptr<f32>
+    %sum = arith.addf %acc, %x : f32
+    %next = arith.addf %old, %sum : f32
+    tt.store %state, %next : !tt.ptr<f32>
+    scf.yield %sum, %x : f32, f32
+  }
+  %both = arith.addf %out#0, %out#1 : f32
+  tt.store %state, %both : !tt.ptr<f32>
+  tt.return
+}
+
+// -----
+
+// Both loops transform, but one loop's participation cannot describe both.
+// PREFETCH-NOT: ttg.drf_prefetch
+// PREFETCH-LABEL: @prefetch_two_candidates
+// PREFETCH: tt.get_num_programs x
+// PREFETCH: %[[MERGED:.*]] = scf.if
+// PREFETCH: tt.get_num_programs x
+// PREFETCH: scf.for {{.*}} iter_args(%{{.*}} = %[[MERGED]],
+// SHARED-NOT: ttg.drf_prefetch
+// SHARED-LABEL: @prefetch_two_candidates
+// SHARED: tt.get_num_programs x
+// SHARED: %[[FIRST:.*]]:2 = scf.for
+// SHARED: tt.get_num_programs x
+// SHARED: scf.for {{.*}} iter_args(%{{.*}} = %[[FIRST]]#0,
+tt.func @prefetch_two_candidates(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %init = arith.constant 0.0 : f32
+  %pid = tt.get_program_id x : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  %r = scf.for %i = %zero to %n step %one iter_args(%v = %init) -> (f32) : i32 {
+    %p = tt.addptr %a, %i : !tt.ptr<f32>, i32
+    %x = tt.load %p : !tt.ptr<f32>
+    %old = tt.load %state : !tt.ptr<f32>
+    %sum = arith.addf %old, %x : f32
+    tt.store %state, %v : !tt.ptr<f32>
+    scf.yield %sum : f32
+  }
+  %out = scf.for %j = %zero to %n step %one iter_args(%w = %r) -> (f32) : i32 {
+    %q = tt.addptr %a, %j : !tt.ptr<f32>, i32
+    %y = tt.load %q : !tt.ptr<f32>
+    %prev = tt.load %state : !tt.ptr<f32>
+    %add = arith.addf %prev, %y : f32
+    tt.store %state, %w : !tt.ptr<f32>
+    scf.yield %add : f32
+  }
+  tt.store %state, %out : !tt.ptr<f32>
+  tt.return
+}
+
+// -----
+
+// Even initially equal pointers, masks and padding may change on a backedge.
+// A sibling result also cannot establish pointer equality.
+// PREFETCH-LABEL: @prefetch_dependent_operands
+// PREFETCH-NOT: tt.get_num_programs
+// PREFETCH: tt.return
+// SHARED-LABEL: @prefetch_dependent_operands
+// SHARED-NOT: tt.get_num_programs
+// SHARED: tt.return
+tt.func @prefetch_dependent_operands(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %init = arith.constant 0.0 : f32
+  %on = arith.constant true
+  %pid = tt.get_program_id x : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  %r = scf.for %j = %zero to %n step %one iter_args(%v = %zero) -> (i32) : i32 {
+    %off = arith.addi %v, %pid : i32
+    scf.yield %off : i32
+  }
+  %out:3 = scf.for %i = %zero to %n step %one iter_args(%offset = %zero, %mask = %on, %pad = %init) -> (i32, i1, f32) : i32 {
+    %p = tt.addptr %a, %i : !tt.ptr<f32>, i32
+    %q = tt.addptr %p, %offset : !tt.ptr<f32>, i32
+    %t = tt.addptr %p, %r : !tt.ptr<f32>, i32
+    %x = tt.load %q : !tt.ptr<f32>
+    %y = tt.load %t : !tt.ptr<f32>
+    %z = tt.load %p, %mask, %init : !tt.ptr<f32>
+    %w = tt.load %p, %on, %pad : !tt.ptr<f32>
+    %old = tt.load %state : !tt.ptr<f32>
+    %cond = arith.cmpi slt, %pid, %i : i32
+    tt.store %state, %x : !tt.ptr<f32>
+    scf.yield %pid, %cond, %old : i32, i1, f32
+  }
+  tt.return
+}
+
+// -----
+
+// Preincremented loads need one addptr in the prologue and one more in
+// the lookahead. The yielded pointer advances only once per iteration.
+// PREFETCH-LABEL: @prefetch_advanced_pointer
+// PREFETCH: %[[P1:.*]] = tt.addptr %arg0, %arg3
+// PREFETCH-NEXT: %[[SEED:.*]] = tt.load %[[P1]]
+// PREFETCH: scf.for {{.*}} iter_args(%[[P:.*]] = %arg0, %[[READ:.*]] = %[[SEED]])
+// PREFETCH: %[[NEXT:.*]] = tt.addptr %[[P]], %arg3
+// PREFETCH: scf.if
+// PREFETCH: %[[AHEAD:.*]] = tt.addptr %[[NEXT]], %arg3
+// PREFETCH-NEXT: {{.*}} = tt.load %[[AHEAD]]
+// PREFETCH: scf.yield %[[NEXT]],
+// SHARED-LABEL: @prefetch_advanced_pointer
+// SHARED: %[[P1:.*]] = tt.addptr %arg0, %arg3
+// SHARED-NEXT: {{.*}} = tt.load %[[P1]]
+// SHARED: scf.for {{.*}} iter_args(%[[P:.*]] = %arg0,
+// SHARED: %[[NEXT:.*]] = tt.addptr %[[P]], %arg3
+// SHARED: %[[AHEAD:.*]] = tt.addptr %[[NEXT]], %arg3
+// SHARED-NEXT: {{.*}} = tt.load %[[AHEAD]]
+// SHARED: {{.*}} = tt.load %[[NEXT]]
+// SHARED: scf.yield %[[NEXT]],
+tt.func @prefetch_advanced_pointer(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32, %stride: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %pid = tt.get_program_id x : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  %end = scf.for %i = %zero to %n step %one iter_args(%p = %a) -> (!tt.ptr<f32>) : i32 {
+    %next = tt.addptr %p, %stride : !tt.ptr<f32>, i32
+    %x = tt.load %next : !tt.ptr<f32>
+    %old = tt.load %state : !tt.ptr<f32>
+    %sum = arith.addf %old, %x : f32
+    tt.store %state, %sum : !tt.ptr<f32>
+    scf.yield %next : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// Reject a nonuniform seed, a nonuniform stride and a cross-fed backedge.
+// PREFETCH-LABEL: @prefetch_diverging_pointers
+// PREFETCH-NOT: tt.get_num_programs
+// PREFETCH: tt.return
+// SHARED-LABEL: @prefetch_diverging_pointers
+// SHARED-NOT: tt.get_num_programs
+// SHARED: tt.return
+tt.func @prefetch_diverging_pointers(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %pid = tt.get_program_id x : i32
+  %start = tt.addptr %a, %pid : !tt.ptr<f32>, i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  %out:3 = scf.for %i = %zero to %n step %one iter_args(%p = %start, %q = %a, %r = %a) -> (!tt.ptr<f32>, !tt.ptr<f32>, !tt.ptr<f32>) : i32 {
+    %x = tt.load %p : !tt.ptr<f32>
+    %y = tt.load %q : !tt.ptr<f32>
+    %z = tt.load %r : !tt.ptr<f32>
+    %old = tt.load %state : !tt.ptr<f32>
+    %next = tt.addptr %p, %one : !tt.ptr<f32>, i32
+    %other = tt.addptr %q, %pid : !tt.ptr<f32>, i32
+    tt.store %state, %z : !tt.ptr<f32>
+    scf.yield %next, %other, %next : !tt.ptr<f32>, !tt.ptr<f32>, !tt.ptr<f32>
+  }
+  tt.return
+}

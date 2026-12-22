@@ -55,7 +55,7 @@ def freeze(output, suites):
                                  decision=info, choices=dict(base="base", **controls(info)),
                                  # The LU kernels permute their matrices in place.
                                  repeats=1 if suite is corpus_pivots else 8))
-    if suites != SUITES:
+    if len(suites) == 1 and suites[0].PROVENANCE["repository"] == "constructed":
         for first, second in zip(rows[::2], rows[1::2]):
             if first["decision"] != second["decision"] or first["binaries"] != second["binaries"]:
                 raise ValueError("copy workload changed the binary or analytic selection")
@@ -271,12 +271,20 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check-capture", action="store_true")
     parser.add_argument("--rescore", action="store_true", help="verify archived summary without launching kernels")
-    parser.add_argument("--stress", action="store_true", help="use only the separate constructed stress suite")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--stress", action="store_true", help="use only the separate constructed stress suite")
+    suite.add_argument("--extended", action="store_true", help="use upstream sibling-loop and recurrence fixtures")
     args = parser.parse_args()
     suites = SUITES
     if args.stress:
         import corpus_stress
         suites = (corpus_stress,)
+    elif args.extended:
+        import corpus_layernorm
+        import corpus_mamba
+        import corpus_recurrence
+        import corpus_rms_backward
+        suites = (corpus_layernorm, corpus_rms_backward, corpus_recurrence, corpus_mamba)
     output = args.output
     if args.check_capture:
         return check_capture(suites)

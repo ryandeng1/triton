@@ -148,7 +148,7 @@ bool GlobalMemoryEffects::mayModify(Value pointer) const {
 
 namespace {
 FuncOp unorderedEntry(scf::ForOp loop, scf::IfOp branch = {},
-                      bool allowCTABarriers = false) {
+                      bool forPrefetch = false) {
   // Consumers must prove participation in the optional enclosing branch.
   // Other finite conditionals may initialize or consume carried state, but
   // their results never establish replication.
@@ -158,7 +158,8 @@ FuncOp unorderedEntry(scf::ForOp loop, scf::IfOp branch = {},
     return {};
   auto uses = SymbolTable::getSymbolUses(fn, fn->getParentOp());
   if (!uses || !uses->empty() ||
-      !GlobalMemoryEffects::hasOnlyOrdinaryEffects(fn, allowCTABarriers))
+      !GlobalMemoryEffects::hasOnlyOrdinaryEffects(
+          fn, /*allowImmutableCTABarriers=*/forPrefetch))
     return {};
   if (Attribute attr =
           fn->getParentOfType<ModuleOp>()->getAttr("ttg.num-ctas")) {
@@ -169,6 +170,20 @@ FuncOp unorderedEntry(scf::ForOp loop, scf::IfOp branch = {},
   if (fn.walk([&](Operation *op) {
           if (op == fn || op == loop || isa<ReduceOp, scf::IfOp>(op))
             return WalkResult::advance();
+          // Lookahead stays inside the target loop. Flat sibling for loops
+          // finish on defined executions and cannot order different programs.
+          // Still visit their bodies for disallowed regions and effects. Their
+          // results never seed equality, even when their initial values agree.
+          if (forPrefetch && op->getBlock() == loop->getBlock()) {
+            if (isa<scf::ForOp>(op))
+              return WalkResult::advance();
+            // A pure elementwise call between loops is speculatable and
+            // effect-free. Leave it in place and never infer peer equality
+            // from its result. Opaque operations inside loops still fail.
+            if (auto ext = dyn_cast<ExternElementwiseOp>(op);
+                ext && ext.getPure())
+              return WalkResult::advance();
+          }
           if (op->getNumRegions() ||
               isa<ElementwiseInlineAsmOp, ExternElementwiseOp>(op))
             return WalkResult::interrupt();
@@ -192,7 +207,8 @@ bool propagateEquality(Operation &op, ProgramIDDim axis,
                   AddPtrOp, BroadcastOp, ExpandDimsOp, gpu::ConvertLayoutOp,
                   arith::CmpIOp, arith::AndIOp, arith::OrIOp, arith::AddIOp,
                   arith::SubIOp, arith::MulIOp, arith::DivSIOp, arith::RemSIOp,
-                  arith::ExtSIOp, arith::ExtUIOp, arith::TruncIOp>(op) ||
+                  arith::MinSIOp, arith::MaxSIOp, arith::ExtSIOp,
+                  arith::ExtUIOp, arith::TruncIOp>(op) ||
              !llvm::all_of(op.getOperands(),
                            [&](Value v) { return replicated.contains(v); }))
     return false;
@@ -270,7 +286,7 @@ getProgramRange(scf::IfOp branch, scf::ForOp loop, ProgramIDDim axis) {
 std::optional<GlobalMemoryEffects::PrefetchPlan>
 GlobalMemoryEffects::getPrefetchPlan(scf::ForOp loop) {
   auto branch = dyn_cast<scf::IfOp>(loop->getParentOp());
-  auto fn = unorderedEntry(loop, branch, /*allowCTABarriers=*/true);
+  auto fn = unorderedEntry(loop, branch, /*forPrefetch=*/true);
   if (!fn)
     return std::nullopt;
 
@@ -310,11 +326,28 @@ GlobalMemoryEffects::getPrefetchPlan(scf::ForOp loop) {
         !known.contains(loop.getStep()))
       continue;
 
-    // Only unconditional loads. The IV agrees at corresponding iterations,
-    // but neither loop-carried values nor loaded data seed the proof.
+    // Induct on a carried pointer only if the initial address and the
+    // invariant stride agree, and the backedge advances that exact pointer.
+    // Inspect all strides before admitting the IV or any loop-local data.
+    PrefetchPlan plan{axis, {}, {}, std::nullopt};
+    auto yielded = loop.getBody()->getTerminator()->getOperands();
+    for (auto [i, arg] : llvm::enumerate(loop.getRegionIterArgs())) {
+      auto advance = yielded[i].getDefiningOp<AddPtrOp>();
+      if (advance && advance.getPtr() == arg &&
+          known.contains(loop.getInitArgs()[i]) &&
+          known.contains(advance.getOffset()))
+        plan.advancingArgs.push_back(i);
+    }
+
+    // Only unconditional loads. Loaded data and other carries never seed
+    // the proof, even when their initial values agree.
     known.insert(loop.getInductionVar());
     DenseSet<Value> varying{loop.getInductionVar()};
-    PrefetchPlan plan{axis, {}, std::nullopt};
+    for (unsigned i : plan.advancingArgs) {
+      Value arg = loop.getRegionIterArgs()[i];
+      known.insert(arg);
+      varying.insert(arg);
+    }
     for (Operation &op : loop.getBody()->without_terminator()) {
       if (auto load = dyn_cast<LoadOp>(op)) {
         auto ptr = dyn_cast<PointerType>(

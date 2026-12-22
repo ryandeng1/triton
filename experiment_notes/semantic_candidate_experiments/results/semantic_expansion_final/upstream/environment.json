@@ -1,0 +1,88 @@
+{
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "cuda": "13.0",
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "compiler": "4f0fe5d7ed28204d823325c46a7047345dad35bb1f6aa92e9ab8e0e9e3faf70d",
+  "scripts": {
+    "corpus_capture.py": "f7f2b2a2fb1b0df0fd6654995154bb3a067910e34f9c2b2bb61e797441fbb543",
+    "native.py": "249e41a4ed0bcd7602e8ad72302aebc695280facbc958b3e689d1601b9d2850f",
+    "prefetch.py": "7b6004634cf765653c612c1d74210b793c86aa8083b527e357cc05515e209197",
+    "participation_experiment.py": "495de3c97ff305801440711c54a0959acbf50198cafe3137eb63d5d83e11dd54",
+    "corpus_evaluate.py": "e80e147e8b0a242285202c02355158371113bf651ae05dac712690e0eb05b3b3",
+    "corpus_sources.py": "078461eea39882ecc04bcfd8f6fd086770cf8fa0555a0191bdb6da76e6180ca3",
+    "corpus_layernorm.py": "8bd09ba7d39e4414d6ce304571f770f0f52b909e06b134cbd6f9df485d6e698b",
+    "corpus_rms_backward.py": "82b727e679674261ca28afb6b0b5b316efd43ef16e57487e489f9eaf5449e1a2",
+    "corpus_recurrence.py": "7215f7bfc0a54d757eb478f04e724050ae2fe77b071de0f5b11d4bff5783832d",
+    "corpus_mamba.py": "9d73b3811ce38bebed292ada6ef2c9c183e497ca80c8acfad7c559e59a397566"
+  },
+  "protocol": "370e8379bff10b131f64ec36964a07e60a7ae363a251fa7100614d638fa99658",
+  "checkout": "edba05667828a46bee479a9aca80012c13cd1346",
+  "sources": {
+    "corpus_layernorm": {
+      "repository": "meta-pytorch/tritonbench",
+      "revision": "1456ea53ae184e6d7fc6f1eeafbf8a9e43efead6",
+      "fused": {
+        "path": "tritonbench/operators/layer_norm/fused_triton.py",
+        "source_sha256": "385cd7576ae5ae25253e688f0b37da1a5d5d5d76f367021386f36143271f37ea",
+        "function": "_layer_norm_fwd_fused_no_bias",
+        "wrapper_lines": [
+          137,
+          165
+        ]
+      },
+      "inductor": {
+        "path": "tritonbench/operators/welford/triton_welford.py",
+        "source_sha256": "c0f4d5ee1bb3d98a0ae469ba807ab8aa0344975768904e72fe078cad0b9c30de",
+        "function": "triton_red_fused_native_layer_norm_0",
+        "three_pass": "triton_red_fused_native_layer_norm_no_welford",
+        "wrapper_lines": [
+          228,
+          282
+        ]
+      }
+    },
+    "corpus_rms_backward": {
+      "repository": "flagos-ai/FlagGems",
+      "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+      "path": "src/flag_gems/ops/rms_norm.py",
+      "function": "rms_norm_grad_dx_loop_kernel",
+      "source_sha256": "e6d14cfae83837ab3fb5ad09824565791ff0eaea59b6b4f3d9378a0cfe987898",
+      "wrapper_lines": [
+        329,
+        350
+      ]
+    },
+    "corpus_recurrence": {
+      "repository": "pytorch/ao",
+      "revision": "3e2683f61744f8de603b58414ce5ef837eb593d9",
+      "path": "torchao/prototype/attention/quantization/triton_hadamard_rope_qkv_quantization.py",
+      "function": "hadamard_rope_single_phase1_kernel",
+      "source_sha256": "36df536cdfff83d6caa24a6df1e119e1ef275bff6093f13446a6a9f047b10c5f",
+      "wrapper_lines": [
+        335,
+        453
+      ],
+      "helper": {
+        "path": "torchao/prototype/attention/quantization/triton_hadamard_utils.py",
+        "function": "_apply_hadamard",
+        "source_sha256": "bb2dc0fc21a3b4c676a9e16da661d93d3fabdc3f3537ef0b1f9ea86e152be3e8"
+      }
+    },
+    "corpus_mamba": {
+      "repository": "sgl-project/sglang",
+      "revision": "4d0ad407b968f3793dee60956e82f4d4d848781f",
+      "path": "python/sglang/kernels/ops/mamba/triton_ops/ssd_state_passing.py",
+      "function": "_state_passing_fwd_kernel",
+      "source_sha256": "e5c5ea8e7f8b41176f2d0ab3defcd56d3dbc4d2b2d0fa45adf4aa4b1650eee39",
+      "wrapper_lines": [
+        188,
+        281
+      ]
+    }
+  }
+}

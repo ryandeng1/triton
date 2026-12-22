@@ -104,6 +104,9 @@ public:
   struct PrefetchPlan {
     ProgramIDDim axis;
     SmallVector<Operation *, 4> loads;
+    /// The only iter_args permitted in the slice. Each starts at a
+    /// peer-equal pointer and yields addptr(self, peer-equal invariant).
+    SmallVector<unsigned, 2> advancingArgs;
     /// Exact enclosing control-flow domain when known. Its axis can
     /// differ from the replication axis above.
     std::optional<ProgramRange> programs;

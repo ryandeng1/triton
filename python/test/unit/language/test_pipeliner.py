@@ -509,6 +509,70 @@ def test_drf_prefetch_mixed_recurrence(device, mode, shared_body):
 
 
 @triton.jit
+def _drf_prefetch_carried(X, State, Out, steps, BLOCK: tl.constexpr, MODE: tl.constexpr):
+    pid = tl.program_id(0)
+    cols = tl.arange(0, BLOCK)
+    dst = State + pid * BLOCK + cols
+    acc = tl.full((BLOCK, ), 1., tl.float32)
+    for j in range(steps):
+        acc += tl.load(dst, volatile=MODE == "volatile") + j
+    last = tl.full((BLOCK, ), -1., tl.float32)
+    src = X + cols
+    for i in range(steps):
+        if MODE == "pointer":
+            x = tl.load(src)
+            src += BLOCK
+        else:
+            x = tl.load(X + i * BLOCK + cols)
+        old = tl.load(dst)
+        acc += old + x
+        last = x
+        tl.store(dst, old + acc)
+    tl.store(Out + 2 * pid * BLOCK + cols, acc)
+    tl.store(Out + (2 * pid + 1) * BLOCK + cols, last)
+
+
+@pytest.mark.parametrize("shared_body", [False, True])
+@pytest.mark.parametrize("mode", ["index", "pointer", "volatile"])
+def test_drf_prefetch_carried(device, shared_body, mode):
+    if not is_cuda():
+        pytest.skip("NVIDIA replicated-read prefetch")
+    check_capabilities()
+    steps, width = 5, 128
+    x = torch.arange(steps * width, device=device, dtype=torch.float32).view(steps, width)
+    state = torch.empty_like(x[:2])
+    out = torch.empty((2, 2, width), device=device)
+    kernel = _drf_prefetch_carried.warmup(x, state, out, steps, width, mode, grid=(2, ), num_stages=1,
+                                         enable_drf_prefetch=True, drf_prefetch_shared_body=shared_body)
+    facts = getattr(kernel.metadata, "drf_prefetch", None)
+    if mode == "volatile":
+        # An effect in a sibling still disqualifies the entire entry point.
+        assert facts is None
+    else:
+        assert facts["axis"] == 0 and facts["loads"] == 1 and facts["upper_arg"] == 3
+
+    for peers, n in ((2, steps), (2, 1), (2, 0), (1, steps)):
+        # With a singleton grid, iteration 1 must see the row written by
+        # iteration 0. Keep both the updated state and the last read live.
+        state.fill_(2.)
+        out.fill_(float("nan"))
+        expected_x = x.clone()
+        expected = state.clone() if peers == 2 else expected_x[1:2]
+        acc = torch.ones_like(expected)
+        last = torch.full_like(expected, -1.)
+        for j in range(n):
+            acc += expected + j
+        for i in range(n):
+            last[:] = expected_x[i]
+            acc += expected + last
+            expected += acc
+        dst = state if peers == 2 else x[1:2]
+        kernel[(peers, 1, 1)](x, dst, out, n, width, mode)
+        assert torch.equal(x, expected_x) and torch.equal(dst, expected)
+        assert torch.equal(out[:peers, 0], acc) and torch.equal(out[:peers, 1], last)
+
+
+@triton.jit
 def _drf_prefetch_shifted(X, State, N: tl.constexpr, BLOCK: tl.constexpr):
     cols = tl.arange(0, BLOCK)
     base = tl.program_id(1) * (N + 1) * BLOCK
