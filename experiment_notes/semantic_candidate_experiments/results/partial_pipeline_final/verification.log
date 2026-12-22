@@ -1,0 +1,14 @@
+Verified pinned FlagGems lines 253-419, driver, timing helper and binary hashes.
+f32_n128_k8  48 checks passed, max absolute error 9.989377e-07
+f32_n95_k8  48 checks passed, max absolute error 1.008371e-06
+f64_n128_k8  48 checks passed, max absolute error 1.332268e-15
+f32_n128_k1  48 checks passed, max absolute error 9.452658e-07
+All 12 one-solver alias checks returned 3, including the 16 copy programs in each launch.
+f32_n128_k2  48 checks passed, max absolute error 1.004889e-06
+f64_n95_k2  48 checks passed, max absolute error 1.332268e-15
+All 216 compiler outputs match the per-case hashes. Matching builds have identical TTIR. All K=1 binaries match their baselines.
+All screen choices and all confirmation ratios reproduced from the raw samples.
+base  ()  20 builds with K > 1
+bounded  ('%aa',)  2 builds with K > 1
+bounded  ('%diag',)  18 builds with K > 1
+prefetch  ('%aa', '%diag')  20 builds with K > 1

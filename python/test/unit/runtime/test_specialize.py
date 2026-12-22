@@ -18,6 +18,36 @@ from triton.experimental import gluon
 from triton.experimental.gluon import language as gl
 
 
+def test_drf_prefetch_profitability_counts_loop_participants():
+    from triton.experimental.semantic_contracts.prefetch import _decide
+
+    resources = {name: dict(sm_count=2, blocks_per_sm=blocks, spills=0)
+                 for name, blocks in (("base", 4), ("prefetch", 3), ("shared", 2))}
+    facts = dict(axis=1, program_axis=1, begin=0, end=2, loads=2)
+    choice = _decide((3, 6, 1), facts, 4, resources)
+    assert (choice["participants"], choice["other_programs"], choice["lookahead_loads"]) == (6, 12, 36)
+    assert choice["selected"] == "prefetch"
+    assert choice["shortlist"] == ["base", "prefetch"]
+    assert choice["variants"]["prefetch"]["grid_waves"] == 3
+    assert choice["variants"]["prefetch"]["waves"] == 1
+    # An extra participant wave would be needed at four but no longer at five.
+    assert _decide((4, 6, 1), facts, 4, resources)["selected"] == "base"
+    assert _decide((5, 6, 1), facts, 4, resources)["selected"] == "prefetch"
+    assert _decide((1, 1, 1), facts, 4, resources)["selected"] == "base"
+    for trips in (None, 0, 1):
+        assert _decide((3, 6, 1), facts, trips, resources)["selected"] == "base"
+    suffix = dict(facts, program_axis=0, begin=2, end=2**31 - 1)
+    assert _decide((2, 3, 2), suffix, 4, resources)["selected"] == "base"
+    assert _decide((3, 3, 2), suffix, 4, resources)["participants"] == 6
+    resources["shared"]["blocks_per_sm"] = 3
+    assert _decide((3, 6, 1), facts, 4, resources)["selected"] == "shared"
+    assert _decide((3, 6, 1), facts, 4, resources)["shortlist"] == ["base", "prefetch", "shared"]
+    resources["shared"]["spills"] = 1
+    assert _decide((3, 6, 1), facts, 4, resources)["selected"] == "prefetch"
+    resources["prefetch"]["spills"] = 1
+    assert _decide((3, 6, 1), facts, 4, resources)["selected"] == "base"
+
+
 def mock_tensor_from_tensor(tensor):
     return MockTensor(tensor.dtype, tensor.shape)
 

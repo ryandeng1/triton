@@ -1,5 +1,64 @@
 # Semantic optimization findings
 
+## 2026-12-22 · Testing the frozen prefetch rule across kernels
+
+The [corpus evaluation](semantic_candidate_experiments/results/corpus_final/README.md)
+probed 214 specializations across TritonBench and triton_kernels. All produced
+unchanged binaries. Cold candidate probes nearly doubled compiler time.
+
+On a separate set of 52 configurations in three new upstream families, the
+static rule averaged **0.989×** with equal weight per family. Timing the
+shortlist reached **1.007×**. Every screened gain above 2% came from one LU
+helper. All 21 extra-wave GroupNorm candidates lost, but a separate guarded
+loop gained **1.062×** despite an extra wave in two runs. Keep the policy
+opt-in and prioritize detecting ineligible kernels during baseline compilation.
+
+The [reproduction guide](semantic_candidate_experiments/results/corpus_final/REPRODUCE.md)
+describes launch collection, structural diagnostics, isolated benchmarks and
+offline scoring. The original triangular solve and RWKV cases remain development data.
+
+## 2026-12-22 · Predicting waves of loop participants
+
+The [participation experiment](semantic_candidate_experiments/results/participation_final/README.md)
+uses compiler-inferred program-ID ranges, the concrete grid and CUDA residency
+queries to filter prefetch variants. On one B200 all 34 variants predicted to
+add a wave of loop participants slowed down. The filter kept the fastest
+measured choice in 66/66 cases. Counting the entire grid kept it in 52/66.
+
+The experimental selector alone averaged **0.982×** against baseline.
+Screening the surviving variants on replay-safe benchmark inputs reached
+**1.019×** and chose the fastest in 62/66 cases. Keep the selector opt-in.
+Equal wave counts give little evidence that prefetch will pay for itself.
+
+## 2026-12-22 · Sharing the prefetch loop and measuring occupancy
+
+The [shared-loop study](semantic_candidate_experiments/results/shared_body_final/README.md)
+compares the baseline, duplicated loops and one guarded loop on a B200.
+Sharing reduced machine code size by a median **44.5%** across the 20
+transformed configurations. The largest slowdown coincided with running
+out of room for all solver blocks to reside on the GPU at once. The
+[batch sweep](semantic_candidate_experiments/results/shared_body_final/sweep.png)
+reproduced the slowdown by adding one matrix to an unchanged kernel launch.
+
+The shared loop beat the baseline by **1.088×** on FP32 N=95 K=8 when
+tuning warp count alone. A separate 128-register cap made the baseline
+faster than either prefetch strategy there. Keep prefetch opt-in and
+include grid size and register use when tuning.
+
+## 2026-12-22 · Selective prefetch across a real dependence
+
+The [triangular solve experiment](semantic_candidate_experiments/results/partial_pipeline_final/README.md)
+uses `enable_drf_prefetch=True` to prefetch individual replicated reads
+while preserving dependent reads, stores and CTA barriers. The pass
+checks that two programs actually enter the solver branch. Extra programs
+that copy the matrix do not count.
+
+On a B200, the unchanged FlagGems kernel gained up to **1.053×** over a
+tuned baseline. The full FP32 case with eight right-hand sides regressed
+to **0.773×** at one warp despite gaining **1.067×** at the provider's
+four warps. A two-register payload budget did not fix the regression.
+Keep the pass off by default and include the baseline when tuning.
+
 ## 2026-12-22 · Inferring ownership and carrying private updates across iterations
 
 The [ownership experiment](semantic_candidate_experiments/results/ownership_final/README.md)

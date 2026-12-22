@@ -88,6 +88,28 @@ public:
   static std::optional<SmallVector<ProgramIDDim, 3>>
   getPrivateUpdateAxes(scf::ForOp loop, LoadOp state);
 
+  /// Programs reaching the loop have IDs in [begin, end) on this axis,
+  /// intersected with the launch grid. All other axes are unrestricted.
+  /// Grid extents are at most INT32_MAX.
+  struct ProgramRange {
+    ProgramIDDim axis;
+    int32_t begin;
+    int32_t end;
+  };
+
+  /// Advancing, replicated loads with pure loop-local operand slices.
+  /// Only these loads may cross other effects, including CTA barriers. The
+  /// caller must assume DRF, require grid[axis] > 1 and execute the slice
+  /// only for iterations that actually run, using that iteration's IV.
+  struct PrefetchPlan {
+    ProgramIDDim axis;
+    SmallVector<Operation *, 4> loads;
+    /// Exact enclosing control-flow domain when known. Its axis can
+    /// differ from the replication axis above.
+    std::optional<ProgramRange> programs;
+  };
+  static std::optional<PrefetchPlan> getPrefetchPlan(scf::ForOp loop);
+
   /// Check that overlapping loop iterations may reorder their global accesses.
   /// Ordinary reads must be immutable or disjoint from every ordinary store;
   /// distinct store operations must be pairwise disjoint. A single static

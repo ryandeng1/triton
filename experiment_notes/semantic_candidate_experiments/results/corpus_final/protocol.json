@@ -1,0 +1,16 @@
+{
+  "policy": "Frozen CUDA compile_drf_prefetch on ordinary single-CTA kernels. No new profitability features, guards, thresholds, source annotations or per-family tuning.",
+  "prefetch.py": "7b6004634cf765653c612c1d74210b793c86aa8083b527e357cc05515e209197",
+  "native.py": "249e41a4ed0bcd7602e8ad72302aebc695280facbc958b3e689d1601b9d2850f",
+  "participation_experiment.py": "495de3c97ff305801440711c54a0959acbf50198cafe3137eb63d5d83e11dd54",
+  "development_only": ["FlagGems triangular solve", "FlagGems RWKV key fusion"],
+  "coverage": "Sample upstream triton_kernels tests by parameter order and TritonBench by provider, retaining errors, exclusions and no-ops. Probe compiler eligibility without speculative launches.",
+  "evaluation": "Group related kernels and clones together. Use only new upstream families with reproducible reference-checked inputs in the primary evaluation. Report ineligible cases separately. Any constructed stress workloads are separate. Freeze all cases, options, grids, source identities and analytic decisions before timings.",
+  "controls": "Always baseline, full-grid waves and earlier LICM rule with the same tie break, best measured legal variant, uniform random pruning at the same shortlist size retaining baseline. Retention credits exact fastest and separately within 2% of best.",
+  "screen": "Baseline included. Select fastest surviving variant if median baseline time divided by its median time >= 1.02, else baseline. Only on isolated replay-safe fixtures. Report full tuning as control.",
+  "screen_seed": 240091,
+  "screen_rounds": 7,
+  "confirmation_seeds": [250007, 250013, 250027],
+  "confirmation_rounds": 13,
+  "metric": "Shuffled paired CUDA event samples, median base/variant ratio within seed then median across seeds. Geometric mean within each family then equal weight per family. Count cases below 0.98x and above 1.02x. Report compile and screening costs separately."
+}

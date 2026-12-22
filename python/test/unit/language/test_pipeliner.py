@@ -423,6 +423,262 @@ def test_pipeline_global_recurrence_preserves_iteration_order(device, stages, tr
     assert "ttg.async_copy_global_to_local" not in kernel.asm["ttgir"]
 
 
+@triton.jit
+def _drf_prefetch_mixed(X, State, steps, ROWS: tl.constexpr, BLOCK: tl.constexpr, MODE: tl.constexpr):
+    base = tl.program_id(0) * ROWS
+    tile = tl.program_id(1)
+    cols = tl.arange(0, BLOCK)
+    dst = State + (base + tile) * BLOCK + cols
+    for i in range(steps):
+        src = X + (base + i) * BLOCK + cols
+        if MODE == "mask":
+            x = tl.load(src, cols % 2 == tile, other=0.)
+        else:
+            x = tl.load(src, volatile=MODE == "volatile")
+        old = tl.load(dst)
+        tl.store(dst, old + x)
+        if MODE == "barrier":
+            tl.debug_barrier()
+        if MODE == "atomic":
+            tl.atomic_add(State + (base + ROWS - 1) * BLOCK + tile, 1.)
+
+
+def _check_drf_prefetch(kernel, shared_body, selected, total, trips):
+    facts = dict(axis=1, program_axis=1, begin=0, end=2**31 - 1, trips=trips, loads=selected)
+    if trips == -1:
+        facts.update(upper_arg=2, step=1)
+    assert kernel.metadata.drf_prefetch == facts
+    before, *loops = kernel.asm["ttgir"].split("scf.for")
+    assert "tt.get_num_programs y" in before and "scf.if" in before and before.count("tt.load") == selected
+    assert len(loops) == (1 if shared_body else 2)
+    body = loops[0]
+    assert "iter_args" in body and "scf.if" in body and "tt.store" in body
+    if shared_body:
+        # The lookahead and the original-position fallback both need guards.
+        assert body.count("scf.if") >= 2 and body.count("tt.load") == selected + total
+    else:
+        assert body.count("tt.load") == total
+        assert "iter_args" not in loops[1] and loops[1].count("tt.load") == total and "tt.store" in loops[1]
+
+
+@pytest.mark.parametrize("shared_body", [False, True])
+@pytest.mark.parametrize("mode", ["plain", "barrier", "mask", "volatile", "atomic"])
+def test_drf_prefetch_mixed_recurrence(device, mode, shared_body):
+    if not is_cuda():
+        pytest.skip("NVIDIA replicated-read prefetch")
+    check_capabilities()
+    batches, steps, width = 3, 5, 128
+    x = torch.arange(batches * steps * width, device=device, dtype=torch.float32).view(batches, steps, width)
+    state = torch.full_like(x, 3.)
+    expected = state.clone()
+    update = x.sum(1, keepdim=True)
+    if mode == "mask":
+        # The pointer is replicated but each active lane has just one reader.
+        update = update * (torch.arange(width, device=device) % 2 == torch.arange(2, device=device)[:, None])
+    expected[:, :2] += update
+    if mode == "atomic":
+        expected[:, -1, :2] += steps
+    args = (steps, width, mode)
+    kernel = _drf_prefetch_mixed[(batches, 2)](x, state, steps, *args, num_stages=1, enable_drf_prefetch=True,
+                                              drf_prefetch_shared_body=shared_body)
+    assert torch.equal(state, expected)
+    ir = kernel.asm["ttgir"]
+    if mode in ("mask", "volatile", "atomic"):
+        assert "iter_args" not in ir and "tt.get_num_programs" not in ir
+        assert getattr(kernel.metadata, "drf_prefetch", None) is None
+        return
+
+    # Only the advancing X load may move ahead. The state update stays ordered.
+    _check_drf_prefetch(kernel, shared_body, selected=1, total=2, trips=-1)
+
+    # One trip takes the fallback even with a second reader.
+    state.fill_(3.)
+    kernel[(batches, 2, 1)](x, state, 1, *args)
+    assert torch.all(state[:, :2] == 3. + x[:, :1]) and torch.all(state[:, 2:] == 3.)
+
+    # Reuse the binary with only one reader per batch. Iteration 0 writes
+    # X[batch, 1], so iteration 1 must see that updated row through both pointers.
+    expected = x.clone()
+    for i in range(steps):
+        expected[:, 1] += expected[:, i]
+    kernel[(batches, 1, 1)](x, x[:, 1:], steps, *args)
+    assert torch.equal(x, expected)
+    empty = torch.empty(0, device=device)
+    kernel[(batches, 2, 1)](empty, empty, 0, *args)
+    torch.cuda.synchronize()
+
+
+@triton.jit
+def _drf_prefetch_shifted(X, State, N: tl.constexpr, BLOCK: tl.constexpr):
+    cols = tl.arange(0, BLOCK)
+    base = tl.program_id(1) * (N + 1) * BLOCK
+    for i in range(N):
+        x = tl.load(X + i * BLOCK + cols, cols < i + 1, other=4.)
+        scale = tl.load(X + i + 1)
+        ptr = State + base + i * BLOCK + cols
+        y = tl.load(ptr)
+        tl.store(ptr + BLOCK, y + x * scale)
+        tl.debug_barrier()
+
+
+@pytest.mark.parametrize("shared_body", [False, True])
+@pytest.mark.parametrize("budget", [0, 2])
+def test_drf_prefetch_shifted_state(device, budget, shared_body):
+    if not is_cuda():
+        pytest.skip("NVIDIA replicated-read prefetch")
+    check_capabilities()
+    # Every input advances, but each program consumes its own previous store.
+    # With one warp the vector costs four registers per thread, the scalar one.
+    n, width = 5, 128
+    x = torch.arange(n * width, device=device, dtype=torch.float32).view(n, width)
+    state = torch.full((3, n + 1, width), -1., device=device)
+    state[:, 0] = torch.arange(3, device=device)[:, None]
+    expected = state.clone()
+    for i in range(n):
+        row = torch.where(torch.arange(width, device=device) <= i, x[i], 4.)
+        expected[:, i + 1] = expected[:, i] + row * x[0, i + 1]
+    kernel = _drf_prefetch_shifted[(1, 3)](x, state, n, width, num_warps=1, num_stages=1, enable_drf_prefetch=True,
+                                          drf_prefetch_max_regs=budget, drf_prefetch_shared_body=shared_body)
+    assert torch.equal(state, expected)
+    _check_drf_prefetch(kernel, shared_body, selected=1 if budget else 2, total=3, trips=n)
+
+
+@triton.jit
+def _drf_prefetch_intervening_store(X, Y, Scratch, Out, N: tl.constexpr, BLOCK: tl.constexpr):
+    base = tl.program_id(1) * N * BLOCK
+    cols = tl.arange(0, BLOCK)
+    for i in range(N):
+        offsets = i * BLOCK + cols
+        x = tl.load(X + offsets)
+        tl.store(Scratch + base + offsets, x + 1.)
+        y = tl.load(Y + offsets)
+        dst = Out + base + offsets
+        tl.store(dst, tl.load(dst) + y)
+
+
+@pytest.mark.parametrize("shared_body", [False, True])
+def test_drf_prefetch_preserves_intervening_store(device, shared_body):
+    if not is_cuda():
+        pytest.skip("NVIDIA replicated-read prefetch")
+    check_capabilities()
+    n, width = 5, 128
+    x = torch.arange(n * width, device=device, dtype=torch.float32).view(n, width)
+    y = torch.full_like(x, 7.)
+    scratch = torch.empty((2, n, width), device=device)
+    out = torch.full_like(scratch, 3.)
+    kernel = _drf_prefetch_intervening_store[(1, 2)](x, y, scratch, out, n, width, num_stages=1,
+                                                     enable_drf_prefetch=True, drf_prefetch_shared_body=shared_body)
+    assert torch.all(scratch == x + 1.) and torch.all(out == 10.)
+    _check_drf_prefetch(kernel, shared_body, selected=2, total=3, trips=n)
+    if shared_body:
+        between_stores = kernel.asm["ttgir"].split("tt.store")[1]
+        assert "scf.if" in between_stores and between_stores.count("tt.load") == 2
+
+    # With one program, both candidate loads can alias the intervening store.
+    # The first must see the old row and the second must see the new one.
+    original = x.clone()
+    out.fill_(3.)
+    kernel[(1, 1, 1)](x, x, x, out, n, width)
+    assert torch.equal(x, original + 1.) and torch.equal(out[0], original + 4.)
+    assert torch.all(out[1] == 3.)
+
+
+@triton.jit
+def _drf_prefetch_branch(X, State, MODE: tl.constexpr):
+    x, y = tl.program_id(0), tl.program_id(1)
+    batch = y if MODE == "peer_prefix" else x
+    if MODE == "batch_suffix":
+        active = x >= 2
+    elif MODE == "even_batches":
+        active = x % 2 == 0
+    else:
+        active = x < 3
+    cols = tl.arange(0, 128)
+    dst = State + (x * 5 + y) * 128 + cols
+    if active:
+        for i in range(0, 7, 2):
+            value = tl.load(X + (batch * 7 + i) * 128 + cols)
+            tl.store(dst, tl.load(dst) + value)
+
+
+@pytest.mark.parametrize("mode, axis, begin, end", [
+    ("peer_prefix", 0, 0, 3),
+    ("batch_prefix", 1, 0, 3),
+    ("batch_suffix", 1, 2, 2**31 - 1),
+    ("even_batches", 1, None, None),
+])
+def test_drf_prefetch_participation_metadata(device, mode, axis, begin, end):
+    if not is_cuda():
+        pytest.skip("NVIDIA replicated-read prefetch")
+    check_capabilities()
+    x = torch.arange(5 * 7 * 128, device=device, dtype=torch.float32).view(5, 7, 128)
+    state = torch.full((5, 5, 128), -1., device=device)
+    expected = state.clone()
+    updates = x[:, ::2].sum(1)
+    for pid in range(5):
+        active = pid % 2 == 0 if begin is None else begin <= pid < end
+        if active:
+            expected[pid] += updates if axis == 0 else updates[pid]
+    kernel = _drf_prefetch_branch[(5, 5)](x, state, mode, num_stages=1, enable_drf_prefetch=True)
+    assert torch.equal(state, expected)
+    ir = kernel.asm["ttgir"]
+    assert f"tt.get_num_programs {'xy'[axis]}" in ir and "iter_args" in ir
+    if begin is None:
+        # The predicate agrees across Y peers, but even X IDs are not one interval.
+        assert getattr(kernel.metadata, "drf_prefetch", None) is None
+    else:
+        assert kernel.metadata.drf_prefetch == dict(axis=axis, program_axis=0, begin=begin, end=end, trips=4, loads=1)
+
+
+def test_drf_prefetch_selection_reuses_binaries_across_grids(device):
+    from triton.experimental.semantic_contracts.native import compile_drf_prefetch
+
+    if not is_cuda():
+        pytest.skip("NVIDIA prefetch selection")
+    check_capabilities()
+    x = torch.arange(5 * 128, device=device, dtype=torch.float32).view(5, 128)
+    state = torch.zeros_like(x)
+    args = (x, state, 5, 5, 128, "plain")
+    plan = compile_drf_prefetch(_drf_prefetch_mixed, args, grid=(1, 2), options={"num_stages": 1})
+    assert torch.all(state == 0)
+    info = plan.report()
+    assert info["selected"] in ("prefetch", "shared") and info["trips"] == 5
+    assert info["participants"] == 2 and info["lookahead_loads"] == 8
+    assert plan.report((1, 1))["selected"] == "base"
+    plan(*args)
+    assert torch.all(state[:2] == x.sum(0)) and torch.all(state[2:] == 0)
+    # A different grid must recompute the choice. Keep the shape and
+    # alignment of State while making it alias a later input row.
+    expected = x.clone()
+    for i in range(5):
+        expected[1] += expected[i]
+    storage = torch.zeros((6, 128), dtype=x.dtype, device=device)
+    storage[:5].copy_(x)
+    plan(storage[:5], storage[1:], *args[2:], grid=(1, 1))
+    assert torch.equal(storage[:5], expected)
+    with pytest.raises(ValueError, match="scalar arguments"):
+        plan(x, state, 4, *args[3:])
+    with pytest.raises(ValueError, match="grid"):
+        plan(*args, grid=(0, 2))
+    with pytest.raises(ValueError, match="single-CTA"):
+        compile_drf_prefetch(_drf_prefetch_mixed, args, grid=(1, 2), options={"launch_cooperative_grid": True})
+
+
+def test_drf_prefetch_selection_unknown_branch_keeps_baseline(device):
+    from triton.experimental.semantic_contracts.native import compile_drf_prefetch
+
+    if not is_cuda():
+        pytest.skip("NVIDIA prefetch selection")
+    check_capabilities()
+    x = torch.ones((5, 7, 128), device=device)
+    state = torch.zeros((5, 5, 128), device=device)
+    args = (x, state, "even_batches")
+    plan = compile_drf_prefetch(_drf_prefetch_branch, args, grid=(5, 5), options={"num_stages": 1})
+    assert plan.report()["selected"] == "base" and plan.report()["participants"] is None
+    plan(*args)
+    assert torch.all(state[::2] == 4.) and torch.all(state[1::2] == 0.)
+
+
 @triton.jit(do_not_specialize=["T", "N"])
 def _pipeline_contract_copy(Input, Output, T, N, BLOCK: tl.constexpr):
     cols = tl.arange(0, BLOCK)

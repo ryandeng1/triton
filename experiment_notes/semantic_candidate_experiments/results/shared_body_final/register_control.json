@@ -1,0 +1,1720 @@
+{
+  "f32_n128_k8": {
+    "code": {
+      "base.w1": {
+        "registers": 128,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "53708c6b3624c46557c018af81548e8f39c20ef789628960ba1c4ebdd28ef01e",
+        "cubin_sha256": "82d6835191a6470de9bff53f921f9b8331aca75a5800cdc65c8019c9cac630fe",
+        "options": {},
+        "text_bytes": 48512
+      },
+      "base_128.w1": {
+        "registers": 128,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "1ae49b620d648f6496fafe23d857b83232a973611fc447afbb8374de80651cd0",
+        "cubin_sha256": "b44dc7a131b6c0416ce37622bce9b4e22de1427074bf4465a732c3e2faf7e61f",
+        "options": {
+          "maxnreg": 128
+        },
+        "text_bytes": 48512
+      },
+      "prefetch.w1": {
+        "registers": 168,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "a46dca9a247f54c9767784351ea7e75fc4f914b70e5d27623ada211c91b2ab6c",
+        "cubin_sha256": "4515d4e389bac9408b4af311a8c7fde1e00504fa383fb70ceab9f63722dae54a",
+        "options": {
+          "enable_drf_prefetch": true
+        },
+        "text_bytes": 94336
+      },
+      "prefetch_128.w1": {
+        "registers": 128,
+        "spills": 26,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "c7b2b922be1a4f6252f0da7d25eef0f463a1b4f46718fadb3dd654bf3bf22df3",
+        "cubin_sha256": "fa9e36c392c529a410e8059bf40c1911a02c9935771acd3b7701bfd1146bdd8a",
+        "options": {
+          "enable_drf_prefetch": true,
+          "maxnreg": 128
+        },
+        "text_bytes": 95488
+      },
+      "shared.w1": {
+        "registers": 255,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "f050f33933ece5ed8d4dd336cda4b4b9d2b5c6951d0fd30c3ec6fe53b8eb9ca5",
+        "cubin_sha256": "91a63f6efb78b86be4c9677d7bb19b8288af1a5c625a264fe7465143e5a73e0d",
+        "options": {
+          "enable_drf_prefetch": true,
+          "drf_prefetch_shared_body": true
+        },
+        "text_bytes": 52352
+      },
+      "shared_128.w1": {
+        "registers": 128,
+        "spills": 82,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "d5b7391a81fba3e14c94b296cbb5e40b31879c024a41202ab1b688475799a7ae",
+        "cubin_sha256": "67590dd1a324a993fef58f60a9a90dd93855a2f3d51a32350bfac907abf6ce71",
+        "options": {
+          "enable_drf_prefetch": true,
+          "drf_prefetch_shared_body": true,
+          "maxnreg": 128
+        },
+        "text_bytes": 54656
+      }
+    },
+    "median_us": {
+      "base.w1": 35.22400185465813,
+      "base_128.w1": 35.4279987514019,
+      "prefetch.w1": 45.61600089073181,
+      "prefetch_128.w1": 41.59599915146828,
+      "shared.w1": 40.71599990129471,
+      "shared_128.w1": 49.20800030231476
+    },
+    "trials": [
+      {
+        "seed": 61861,
+        "timing": {
+          "samples_us": {
+            "base.w1": [
+              35.388000309467316,
+              35.14000028371811,
+              35.19599884748459,
+              35.18800064921379,
+              35.14799848198891,
+              35.1720005273819,
+              35.07599979639053,
+              35.27599945664406,
+              35.35600006580353,
+              35.26400029659271,
+              35.332001745700836,
+              35.16799956560135,
+              35.339999943971634
+            ],
+            "base_128.w1": [
+              35.4279987514019,
+              35.335998982191086,
+              35.46399995684624,
+              35.37999838590622,
+              35.48000007867813,
+              35.34799814224243,
+              35.50399839878082,
+              35.48799827694893,
+              35.41199862957001,
+              35.32399982213974,
+              35.44799983501434,
+              35.32800078392029,
+              35.40400043129921
+            ],
+            "prefetch.w1": [
+              45.83600163459778,
+              45.37200182676315,
+              45.795999467372894,
+              45.527998358011246,
+              45.604001730680466,
+              45.763999223709106,
+              45.69600149989128,
+              45.660000294446945,
+              45.57599872350693,
+              45.43999955058098,
+              45.70399969816208,
+              45.64400017261505,
+              45.59599980711937
+            ],
+            "prefetch_128.w1": [
+              41.66800156235695,
+              41.48399829864502,
+              41.58399999141693,
+              41.6640006005764,
+              41.600000113248825,
+              41.62399843335152,
+              41.64399951696396,
+              41.544001549482346,
+              41.48399829864502,
+              41.75199940800667,
+              41.48399829864502,
+              41.56000167131424,
+              41.519999504089355
+            ],
+            "shared.w1": [
+              41.23200103640556,
+              40.86000099778175,
+              40.97200185060501,
+              40.54800048470497,
+              40.4760017991066,
+              43.140001595020294,
+              40.536001324653625,
+              40.87600111961365,
+              40.79600051045418,
+              40.70800170302391,
+              40.79199954867363,
+              40.435999631881714,
+              40.81600159406662
+            ],
+            "shared_128.w1": [
+              49.12799969315529,
+              49.240000545978546,
+              48.98799955844879,
+              48.923999071121216,
+              48.91199991106987,
+              49.52400177717209,
+              49.37199875712395,
+              49.06399920582771,
+              49.03599992394447,
+              49.64800179004669,
+              49.272000789642334,
+              48.73200133442879,
+              49.28800091147423
+            ]
+          },
+          "orders": [
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "base.w1",
+              "prefetch_128.w1",
+              "base_128.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "shared.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "base.w1",
+              "base_128.w1",
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1"
+            ],
+            [
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "shared_128.w1",
+              "shared.w1",
+              "prefetch.w1"
+            ],
+            [
+              "shared_128.w1",
+              "prefetch.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "shared.w1",
+              "base_128.w1",
+              "prefetch.w1"
+            ],
+            [
+              "prefetch.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "shared.w1"
+            ],
+            [
+              "base_128.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "shared.w1",
+              "base.w1",
+              "shared_128.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1"
+            ]
+          ],
+          "median_us": {
+            "base.w1": 35.19599884748459,
+            "base_128.w1": 35.41199862957001,
+            "prefetch.w1": 45.64400017261505,
+            "prefetch_128.w1": 41.58399999141693,
+            "shared.w1": 40.79600051045418,
+            "shared_128.w1": 49.12799969315529
+          }
+        },
+        "validation": {
+          "base.w1": {
+            "max_error": 1.0186897840824827e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "base_128.w1": {
+            "max_error": 1.0186897840824827e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch.w1": {
+            "max_error": 1.0186897840824827e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch_128.w1": {
+            "max_error": 1.0186897840824827e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared.w1": {
+            "max_error": 1.0186897840824827e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared_128.w1": {
+            "max_error": 1.0186897840824827e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          }
+        }
+      },
+      {
+        "seed": 73013,
+        "timing": {
+          "samples_us": {
+            "base.w1": [
+              35.31999886035919,
+              35.151999443769455,
+              35.11599823832512,
+              35.58399900794029,
+              35.14400124549866,
+              35.14799848198891,
+              35.13199836015701,
+              35.22400185465813,
+              35.34799814224243,
+              35.363998264074326,
+              35.255998373031616,
+              35.179998725652695,
+              35.26800125837326
+            ],
+            "base_128.w1": [
+              35.51200032234192,
+              35.30000150203705,
+              35.37600114941597,
+              35.46399995684624,
+              35.37999838590622,
+              35.436000674963,
+              35.4279987514019,
+              35.4279987514019,
+              35.45200079679489,
+              35.40400043129921,
+              35.38399934768677,
+              35.51600128412247,
+              35.4200005531311
+            ],
+            "prefetch.w1": [
+              45.419998466968536,
+              45.75200006365776,
+              45.607998967170715,
+              45.70800065994263,
+              45.423999428749084,
+              45.5159991979599,
+              45.48399895429611,
+              45.51199823617935,
+              45.607998967170715,
+              45.740000903606415,
+              45.72400078177452,
+              45.579999685287476,
+              45.635998249053955
+            ],
+            "prefetch_128.w1": [
+              41.600000113248825,
+              41.783999651670456,
+              41.55600070953369,
+              41.57999902963638,
+              41.55600070953369,
+              41.572000831365585,
+              41.75199940800667,
+              41.50399938225746,
+              41.58800095319748,
+              41.84399917721748,
+              41.703999042510986,
+              41.600000113248825,
+              41.59599915146828
+            ],
+            "shared.w1": [
+              41.18400067090988,
+              40.52799940109253,
+              40.53200036287308,
+              40.58400169014931,
+              40.699999779462814,
+              40.883999317884445,
+              40.720000863075256,
+              40.63199833035469,
+              40.65199941396713,
+              40.83599895238876,
+              40.86799919605255,
+              40.71599990129471,
+              41.08000174164772
+            ],
+            "shared_128.w1": [
+              49.272000789642334,
+              49.4920015335083,
+              49.31199923157692,
+              49.13200065493584,
+              49.20800030231476,
+              49.13200065493584,
+              48.9719994366169,
+              49.295999109745026,
+              48.80800098180771,
+              48.99200052022934,
+              49.27999898791313,
+              49.18000102043152,
+              49.58000034093857
+            ]
+          },
+          "orders": [
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "base.w1",
+              "prefetch.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "shared.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "base_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "shared.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch.w1",
+              "shared.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "base.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "shared.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "shared.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1"
+            ],
+            [
+              "base_128.w1",
+              "shared.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "base_128.w1",
+              "shared_128.w1",
+              "shared.w1",
+              "base.w1",
+              "prefetch.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "base_128.w1"
+            ]
+          ],
+          "median_us": {
+            "base.w1": 35.22400185465813,
+            "base_128.w1": 35.4279987514019,
+            "prefetch.w1": 45.607998967170715,
+            "prefetch_128.w1": 41.59599915146828,
+            "shared.w1": 40.71599990129471,
+            "shared_128.w1": 49.20800030231476
+          }
+        },
+        "validation": {
+          "base.w1": {
+            "max_error": 9.538648302331865e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "base_128.w1": {
+            "max_error": 9.538648302331865e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch.w1": {
+            "max_error": 9.538648302331865e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch_128.w1": {
+            "max_error": 9.538648302331865e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared.w1": {
+            "max_error": 9.538648302331865e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared_128.w1": {
+            "max_error": 9.538648302331865e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          }
+        }
+      },
+      {
+        "seed": 86291,
+        "timing": {
+          "samples_us": {
+            "base.w1": [
+              35.14000028371811,
+              35.37999838590622,
+              35.34400090575218,
+              35.34400090575218,
+              35.16799956560135,
+              35.11999920010567,
+              35.41199862957001,
+              35.26800125837326,
+              35.32800078392029,
+              35.19200161099434,
+              35.26400029659271,
+              35.48799827694893,
+              35.08799895644188
+            ],
+            "base_128.w1": [
+              35.53999960422516,
+              35.68800166249275,
+              35.39599850773811,
+              35.45200079679489,
+              35.440001636743546,
+              35.42400151491165,
+              35.5600006878376,
+              35.53999960422516,
+              35.436000674963,
+              35.48000007867813,
+              35.44799983501434,
+              35.43199971318245,
+              35.46399995684624
+            ],
+            "prefetch.w1": [
+              45.51199823617935,
+              45.62000185251236,
+              45.54000124335289,
+              45.69200053811073,
+              45.46000063419342,
+              45.524001121520996,
+              45.64400017261505,
+              45.763999223709106,
+              45.499999076128006,
+              45.61600089073181,
+              45.41200026869774,
+              45.66400125622749,
+              45.69999873638153
+            ],
+            "prefetch_128.w1": [
+              41.627999395132065,
+              41.6640006005764,
+              41.49999842047691,
+              41.61199927330017,
+              41.79200157523155,
+              41.5400005877018,
+              41.48799926042557,
+              41.55199974775314,
+              41.763998568058014,
+              41.760001331567764,
+              41.51599854230881,
+              41.59199818968773,
+              41.70000180602074
+            ],
+            "shared.w1": [
+              40.89200124144554,
+              40.59600085020065,
+              40.56800156831741,
+              40.92799872159958,
+              40.49599915742874,
+              40.619999170303345,
+              40.39600118994713,
+              40.55999964475632,
+              40.62800109386444,
+              40.81999883055687,
+              40.52399843931198,
+              40.724001824855804,
+              40.98400101065636
+            ],
+            "shared_128.w1": [
+              49.511998891830444,
+              49.12000149488449,
+              49.54800009727478,
+              49.27600175142288,
+              49.267999827861786,
+              48.9719994366169,
+              49.00800064206123,
+              49.01999980211258,
+              49.3680015206337,
+              49.300000071525574,
+              49.28800091147423,
+              49.83599856495857,
+              49.20800030231476
+            ]
+          },
+          "orders": [
+            [
+              "shared.w1",
+              "base_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "shared.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "shared.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "shared_128.w1",
+              "prefetch.w1"
+            ],
+            [
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1"
+            ],
+            [
+              "base.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "shared.w1",
+              "prefetch.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "base.w1"
+            ],
+            [
+              "prefetch.w1",
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "shared.w1",
+              "base.w1",
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ]
+          ],
+          "median_us": {
+            "base.w1": 35.26800125837326,
+            "base_128.w1": 35.45200079679489,
+            "prefetch.w1": 45.61600089073181,
+            "prefetch_128.w1": 41.61199927330017,
+            "shared.w1": 40.619999170303345,
+            "shared_128.w1": 49.27600175142288
+          }
+        },
+        "validation": {
+          "base.w1": {
+            "max_error": 9.478965621312341e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "base_128.w1": {
+            "max_error": 9.478965621312341e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch.w1": {
+            "max_error": 9.478965621312341e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch_128.w1": {
+            "max_error": 9.478965621312341e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared.w1": {
+            "max_error": 9.478965621312341e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared_128.w1": {
+            "max_error": 9.478965621312341e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          }
+        }
+      }
+    ]
+  },
+  "f32_n95_k8": {
+    "code": {
+      "base.w1": {
+        "registers": 154,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "954d6d21b9829dbdfec671b31a81231530df4443cb071b593dbc8c5c61cfbe37",
+        "cubin_sha256": "35a474e2786ee3bab2347f67492435e7219cf685436921dc61fc3ed10cec9754",
+        "options": {},
+        "text_bytes": 49792
+      },
+      "base_128.w1": {
+        "registers": 128,
+        "spills": 8,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "6fd5062316ede43e9e2699e73c3d56ffda9a9efc21d862ac4f9c6fd67ae19c96",
+        "cubin_sha256": "828c39425b4e725f5638fbfd38bd495a207cffac5b3cd717ecbdd609a5b97116",
+        "options": {
+          "maxnreg": 128
+        },
+        "text_bytes": 50560
+      },
+      "prefetch.w1": {
+        "registers": 199,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "86f8f49fc4825a08357126aa489e756005b8c0bccaa7441e54c20375d9a4c26a",
+        "cubin_sha256": "7d29128aeeb877bfcbec536e5345fb93b7a9e976fdaebe52d76d4f0f78def48e",
+        "options": {
+          "enable_drf_prefetch": true
+        },
+        "text_bytes": 92928
+      },
+      "prefetch_128.w1": {
+        "registers": 128,
+        "spills": 50,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "40001e59d7abdb8b2871c6a12b1f2fcb043b72f7be4cc3301165d2e7fa199a49",
+        "cubin_sha256": "7eb5b092851d702c9b7fbcd5a8c5363dc3f6f6de4fd83ab7eb4c6df71c97dce3",
+        "options": {
+          "enable_drf_prefetch": true,
+          "maxnreg": 128
+        },
+        "text_bytes": 98176
+      },
+      "shared.w1": {
+        "registers": 202,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "6dd14c6a3f6d9cc653ad0c0fe79063b19934659f62e93f4815bf2b7d63de4710",
+        "cubin_sha256": "63bc25558d73bfbb83a6b384387108e8e223d0facc845e294dc702f563770bd7",
+        "options": {
+          "enable_drf_prefetch": true,
+          "drf_prefetch_shared_body": true
+        },
+        "text_bytes": 52096
+      },
+      "shared_128.w1": {
+        "registers": 128,
+        "spills": 54,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "05966df756d9f8a63e60804af9ca634db01340da59ce18c9940b6e9041fdca31",
+        "cubin_sha256": "d99074800da71c924dac30462ca57ba3f9ae3190a69378cc4f30b7816d4fe16b",
+        "options": {
+          "enable_drf_prefetch": true,
+          "drf_prefetch_shared_body": true,
+          "maxnreg": 128
+        },
+        "text_bytes": 56448
+      }
+    },
+    "median_us": {
+      "base.w1": 30.54399974644184,
+      "base_128.w1": 25.696000084280968,
+      "prefetch.w1": 28.97999994456768,
+      "prefetch_128.w1": 35.42400151491165,
+      "shared.w1": 27.936000376939774,
+      "shared_128.w1": 30.30399978160858
+    },
+    "trials": [
+      {
+        "seed": 61861,
+        "timing": {
+          "samples_us": {
+            "base.w1": [
+              30.295999720692635,
+              30.427999794483185,
+              30.487999320030212,
+              30.559999868273735,
+              30.567999929189682,
+              30.691999942064285,
+              30.57599999010563,
+              30.740000307559967,
+              30.46399913728237,
+              30.508000403642654,
+              30.556000769138336,
+              30.508000403642654,
+              30.344000086188316
+            ],
+            "base_128.w1": [
+              25.644000619649887,
+              25.71599930524826,
+              25.728000327944756,
+              25.855999439954758,
+              25.836000218987465,
+              25.831999257206917,
+              25.63600055873394,
+              25.776000693440437,
+              25.699999183416367,
+              25.74400044977665,
+              25.787999853491783,
+              25.72000026702881,
+              25.82399919629097
+            ],
+            "prefetch.w1": [
+              29.13600020110607,
+              28.915999457240105,
+              28.783999383449554,
+              28.89999933540821,
+              29.071999713778496,
+              28.84400077164173,
+              28.947999700903893,
+              28.696000576019287,
+              29.03199940919876,
+              28.999999165534973,
+              29.26800027489662,
+              28.996000066399574,
+              28.76400016248226
+            ],
+            "prefetch_128.w1": [
+              35.436000674963,
+              35.42400151491165,
+              35.18399968743324,
+              35.42400151491165,
+              35.440001636743546,
+              35.360001027584076,
+              35.436000674963,
+              35.436000674963,
+              35.360001027584076,
+              35.39599850773811,
+              35.39999946951866,
+              35.4200005531311,
+              35.49199923872948
+            ],
+            "shared.w1": [
+              28.39599922299385,
+              27.752000838518143,
+              28.07999961078167,
+              27.912000194191933,
+              27.89199911057949,
+              28.087999671697617,
+              27.691999450325966,
+              27.752000838518143,
+              27.70799957215786,
+              28.044000267982483,
+              28.10800075531006,
+              27.615999802947044,
+              27.607999742031097
+            ],
+            "shared_128.w1": [
+              30.263999477028847,
+              30.344000086188316,
+              30.076000839471817,
+              30.30800074338913,
+              30.30399978160858,
+              30.33600002527237,
+              30.155999585986137,
+              30.09600006043911,
+              30.060000717639923,
+              30.17999976873398,
+              30.856000259518623,
+              30.33600002527237,
+              30.316000804305077
+            ]
+          },
+          "orders": [
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "base.w1",
+              "prefetch_128.w1",
+              "base_128.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "shared.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "base.w1",
+              "base_128.w1",
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1"
+            ],
+            [
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "shared_128.w1",
+              "shared.w1",
+              "prefetch.w1"
+            ],
+            [
+              "shared_128.w1",
+              "prefetch.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "shared.w1",
+              "base_128.w1",
+              "prefetch.w1"
+            ],
+            [
+              "prefetch.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "shared.w1"
+            ],
+            [
+              "base_128.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "shared.w1",
+              "base.w1",
+              "shared_128.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1"
+            ]
+          ],
+          "median_us": {
+            "base.w1": 30.508000403642654,
+            "base_128.w1": 25.74400044977665,
+            "prefetch.w1": 28.947999700903893,
+            "prefetch_128.w1": 35.42400151491165,
+            "shared.w1": 27.89199911057949,
+            "shared_128.w1": 30.30399978160858
+          }
+        },
+        "validation": {
+          "base.w1": {
+            "max_error": 1.013109129033296e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "base_128.w1": {
+            "max_error": 1.013109129033296e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch.w1": {
+            "max_error": 1.013109129033296e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch_128.w1": {
+            "max_error": 1.013109129033296e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared.w1": {
+            "max_error": 1.013109129033296e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared_128.w1": {
+            "max_error": 1.013109129033296e-06,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          }
+        }
+      },
+      {
+        "seed": 73013,
+        "timing": {
+          "samples_us": {
+            "base.w1": [
+              30.508000403642654,
+              30.427999794483185,
+              30.551999807357788,
+              30.484000220894814,
+              30.804000794887543,
+              30.57599999010563,
+              30.540000647306442,
+              30.57200089097023,
+              30.619999393820763,
+              30.59599921107292,
+              30.44000081717968,
+              30.632000416517258,
+              30.5160004645586
+            ],
+            "base_128.w1": [
+              25.71200020611286,
+              25.87199956178665,
+              25.731999427080154,
+              25.655999779701233,
+              25.69199912250042,
+              25.68800002336502,
+              25.644000619649887,
+              25.679999962449074,
+              25.676000863313675,
+              25.71599930524826,
+              25.696000084280968,
+              25.74799954891205,
+              25.77199973165989
+            ],
+            "prefetch.w1": [
+              28.707999736070633,
+              29.044000431895256,
+              28.783999383449554,
+              28.988000005483627,
+              29.092000797390938,
+              29.131999239325523,
+              28.97999994456768,
+              28.667999431490898,
+              28.915999457240105,
+              28.867999091744423,
+              28.804000467061996,
+              29.128000140190125,
+              29.055999591946602
+            ],
+            "prefetch_128.w1": [
+              35.51999852061272,
+              35.436000674963,
+              35.4279987514019,
+              35.27199849486351,
+              35.24800017476082,
+              35.48400104045868,
+              35.367999225854874,
+              35.50399839878082,
+              35.43199971318245,
+              35.50399839878082,
+              35.37600114941597,
+              35.335998982191086,
+              35.22000089287758
+            ],
+            "shared.w1": [
+              28.003999963402748,
+              27.780000120401382,
+              28.060000389814377,
+              27.796000242233276,
+              27.984000742435455,
+              27.979999780654907,
+              27.70400047302246,
+              28.179999440908432,
+              27.8680007904768,
+              27.879999950528145,
+              28.095999732613564,
+              28.15599925816059,
+              28.071999549865723
+            ],
+            "shared_128.w1": [
+              30.376000329852104,
+              30.260000377893448,
+              30.371999368071556,
+              30.30399978160858,
+              30.33999912440777,
+              30.392000451683998,
+              30.163999646902084,
+              30.263999477028847,
+              30.352000147104263,
+              30.09600006043911,
+              30.38799948990345,
+              30.2520003169775,
+              30.392000451683998
+            ]
+          },
+          "orders": [
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "base.w1",
+              "prefetch.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1"
+            ],
+            [
+              "base.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "shared.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "base_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "shared.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch.w1",
+              "shared.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "base.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "shared.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "shared.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base.w1"
+            ],
+            [
+              "base_128.w1",
+              "shared.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "base_128.w1",
+              "shared_128.w1",
+              "shared.w1",
+              "base.w1",
+              "prefetch.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "base_128.w1"
+            ]
+          ],
+          "median_us": {
+            "base.w1": 30.551999807357788,
+            "base_128.w1": 25.696000084280968,
+            "prefetch.w1": 28.97999994456768,
+            "prefetch_128.w1": 35.4279987514019,
+            "shared.w1": 27.984000742435455,
+            "shared_128.w1": 30.33999912440777
+          }
+        },
+        "validation": {
+          "base.w1": {
+            "max_error": 9.229253510323332e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "base_128.w1": {
+            "max_error": 9.229253510323332e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch.w1": {
+            "max_error": 9.229253510323332e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch_128.w1": {
+            "max_error": 9.229253510323332e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared.w1": {
+            "max_error": 9.229253510323332e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared_128.w1": {
+            "max_error": 9.229253510323332e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          }
+        }
+      },
+      {
+        "seed": 86291,
+        "timing": {
+          "samples_us": {
+            "base.w1": [
+              30.52400052547455,
+              30.319999903440475,
+              30.27999959886074,
+              30.592000111937523,
+              30.616000294685364,
+              30.54399974644184,
+              30.47199919819832,
+              30.659999698400497,
+              30.540000647306442,
+              30.319999903440475,
+              30.584000051021576,
+              30.608000233769417,
+              30.587999150156975
+            ],
+            "base_128.w1": [
+              25.836000218987465,
+              25.68800002336502,
+              25.676000863313675,
+              25.69199912250042,
+              25.90000070631504,
+              25.615999475121498,
+              25.655999779701233,
+              25.800000876188278,
+              25.676000863313675,
+              25.671999901533127,
+              25.71200020611286,
+              25.652000680565834,
+              25.72000026702881
+            ],
+            "prefetch.w1": [
+              28.61200086772442,
+              28.79600040614605,
+              28.97999994456768,
+              28.783999383449554,
+              28.855999931693077,
+              28.97999994456768,
+              29.03199940919876,
+              28.667999431490898,
+              29.152000322937965,
+              29.015999287366867,
+              29.047999531030655,
+              29.047999531030655,
+              29.052000492811203
+            ],
+            "prefetch_128.w1": [
+              35.30000150203705,
+              35.53999960422516,
+              35.307999700307846,
+              35.42400151491165,
+              35.548001527786255,
+              35.360001027584076,
+              35.37600114941597,
+              35.45600175857544,
+              35.53200140595436,
+              35.388000309467316,
+              35.43199971318245,
+              35.255998373031616,
+              35.415999591350555
+            ],
+            "shared.w1": [
+              28.271999210119247,
+              27.767999097704887,
+              27.97199971973896,
+              27.992000803351402,
+              27.76399999856949,
+              27.936000376939774,
+              27.928000316023827,
+              27.775999158620834,
+              27.70400047302246,
+              27.96800062060356,
+              27.643999084830284,
+              27.97199971973896,
+              28.12799997627735
+            ],
+            "shared_128.w1": [
+              30.139999464154243,
+              30.300000682473183,
+              30.31199984252453,
+              30.036000534892082,
+              30.38400039076805,
+              30.287999659776688,
+              30.347999185323715,
+              30.112000182271004,
+              30.403999611735344,
+              30.060000717639923,
+              30.187999829649925,
+              30.33600002527237,
+              30.12000024318695
+            ]
+          },
+          "orders": [
+            [
+              "shared.w1",
+              "base_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "shared_128.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1",
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "base.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "prefetch_128.w1",
+              "shared_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "shared.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ],
+            [
+              "shared.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "shared_128.w1",
+              "prefetch.w1"
+            ],
+            [
+              "shared.w1",
+              "shared_128.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "prefetch_128.w1",
+              "base.w1"
+            ],
+            [
+              "base.w1",
+              "shared_128.w1",
+              "base_128.w1",
+              "shared.w1",
+              "prefetch.w1",
+              "prefetch_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "shared_128.w1",
+              "base.w1"
+            ],
+            [
+              "prefetch.w1",
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "base_128.w1",
+              "base.w1",
+              "shared.w1"
+            ],
+            [
+              "shared.w1",
+              "base.w1",
+              "shared_128.w1",
+              "prefetch_128.w1",
+              "prefetch.w1",
+              "base_128.w1"
+            ],
+            [
+              "shared.w1",
+              "prefetch_128.w1",
+              "base.w1",
+              "prefetch.w1",
+              "base_128.w1",
+              "shared_128.w1"
+            ]
+          ],
+          "median_us": {
+            "base.w1": 30.54399974644184,
+            "base_128.w1": 25.68800002336502,
+            "prefetch.w1": 28.97999994456768,
+            "prefetch_128.w1": 35.415999591350555,
+            "shared.w1": 27.936000376939774,
+            "shared_128.w1": 30.287999659776688
+          }
+        },
+        "validation": {
+          "base.w1": {
+            "max_error": 8.871035084290213e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "base_128.w1": {
+            "max_error": 8.871035084290213e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch.w1": {
+            "max_error": 8.871035084290213e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "prefetch_128.w1": {
+            "max_error": 8.871035084290213e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared.w1": {
+            "max_error": 8.871035084290213e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          },
+          "shared_128.w1": {
+            "max_error": 8.871035084290213e-07,
+            "bitwise_vs_same_launch": true,
+            "coefficient_bitwise": true,
+            "guards": true,
+            "inputs_unchanged": true
+          }
+        }
+      }
+    ]
+  }
+}

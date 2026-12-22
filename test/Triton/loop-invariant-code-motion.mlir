@@ -2,6 +2,9 @@
 // RUN: triton-opt --split-input-file %s -triton-licm="enable-memory-contracts=false" | FileCheck %s --check-prefix=NO-CONTRACT
 // RUN: triton-opt --split-input-file %s -triton-licm="enable-drf-licm=true enable-memory-contracts=false" | FileCheck %s --check-prefix=DRF
 // RUN: triton-opt --split-input-file %s -triton-promote-private-state | FileCheck %s --check-prefix=PROMOTE
+// RUN: triton-opt --split-input-file %s -triton-prefetch-replicated | FileCheck %s --check-prefix=PREFETCH
+// RUN: triton-opt --split-input-file %s -triton-prefetch-replicated=max-registers=1 | FileCheck %s --check-prefix=BUDGET
+// RUN: triton-opt --split-input-file %s -triton-prefetch-replicated=shared-body | FileCheck %s --check-prefix=SHARED
 
 tt.func @hoist_load_without_mask(%arg0: tensor<1024x!tt.ptr<f32>>, %arg1: tensor<1024xi32>, %arg2: tensor<1024xi32>, %arg3: i32, %arg4 : i32, %arg5: tensor<1024x!tt.ptr<f32>>) {
   %cst = arith.constant dense<0.000000e+00> : tensor<1024xf32>
@@ -1561,6 +1564,215 @@ tt.func @promote_nested_observer(%p: !tt.ptr<f32>, %n: i32) {
     }) : (tensor<16xf32>) -> f32
     %y = tt.splat %sum : f32 -> tensor<16xf32>
     tt.store %ptr, %y : tensor<16x!tt.ptr<f32>>
+  }
+  tt.return
+}
+
+// -----
+
+// Two readers reach the else arm. Keep the masked read's padding, the
+// dependent state read and write, and the CTA barrier on both paths.
+// PREFETCH: module attributes {ttg.drf_prefetch_axis = 1 : i32, ttg.drf_prefetch_begin = 0 : i32, ttg.drf_prefetch_end = 2 : i32
+// PREFETCH-SAME: ttg.drf_prefetch_loads = 1 : i32, ttg.drf_prefetch_program_axis = 1 : i32
+// PREFETCH-SAME: ttg.drf_prefetch_step = 4 : i32, ttg.drf_prefetch_trips = -1 : i32, ttg.drf_prefetch_upper_arg = 2 : i32
+// PREFETCH-LABEL: @prefetch_two_readers
+// PREFETCH: scf.if
+// PREFETCH: } else {
+// PREFETCH: tt.get_num_programs y
+// PREFETCH: scf.if
+// PREFETCH: %[[FIRST:.*]] = tt.load {{.*}}, {{.*}}, {{.*}} :
+// PREFETCH: scf.for {{.*}} iter_args(%[[CUR:.*]] = %[[FIRST]])
+// PREFETCH: arith.cmpi ult
+// PREFETCH: scf.if
+// PREFETCH: tt.load {{.*}}, {{.*}}, {{.*}} :
+// PREFETCH: scf.yield
+// PREFETCH: } else {
+// PREFETCH: scf.yield %[[CUR]]
+// PREFETCH: %[[OLD:.*]] = tt.load
+// PREFETCH: arith.addf %[[OLD]], %[[CUR]]
+// PREFETCH: tt.store
+// PREFETCH-NEXT: ttg.barrier all
+// PREFETCH-NEXT: scf.yield
+// PREFETCH: } else {
+// PREFETCH: scf.for
+// PREFETCH: tt.load
+// PREFETCH: tt.load
+// PREFETCH: tt.store
+// PREFETCH-NEXT: ttg.barrier all
+// SHARED-LABEL: @prefetch_two_readers
+// SHARED: %[[GRID:.*]] = tt.get_num_programs y
+// SHARED: %[[PEERS:.*]] = arith.cmpi sgt, %[[GRID]], %c1_i32
+// SHARED: %[[TRIPS:.*]] = arith.cmpi sgt, %arg2, %c4_i32
+// SHARED: %[[GUARD:.*]] = arith.andi %[[PEERS]], %[[TRIPS]]
+// SHARED-NOT: tt.load
+// SHARED: %[[SEED:.*]] = scf.if %[[GUARD]] -> (f32)
+// SHARED: %[[FIRST:.*]] = tt.load {{.*}}, {{.*}}, %cst
+// SHARED-NEXT: scf.yield %[[FIRST]]
+// SHARED-NEXT: } else {
+// SHARED-NOT: tt.load
+// SHARED: scf.for %[[IV:.*]] = {{.*}} iter_args(%[[CUR:.*]] = %[[SEED]])
+// SHARED: %[[NEXT:.*]] = arith.addi %[[IV]], %c4_i32
+// SHARED: %[[MORE:.*]] = arith.cmpi ult, %[[NEXT]], %arg2
+// SHARED: %[[ISSUE:.*]] = arith.andi %[[GUARD]], %[[MORE]]
+// SHARED: %[[CARRY:.*]] = scf.if %[[ISSUE]]
+// SHARED: %[[FUTURE:.*]] = tt.load {{.*}}, {{.*}}, %cst
+// SHARED-NEXT: scf.yield %[[FUTURE]]
+// SHARED-NEXT: } else {
+// SHARED-NEXT: scf.yield %[[CUR]]
+// SHARED: %[[PTR:.*]] = tt.addptr %arg0, %[[IV]]
+// SHARED: %[[MASK:.*]] = arith.cmpi slt, %[[IV]], %arg3
+// SHARED: %[[READ:.*]] = scf.if %[[GUARD]]
+// SHARED-NEXT: scf.yield %[[CUR]]
+// SHARED-NEXT: } else {
+// SHARED-NEXT: %[[FALLBACK:.*]] = tt.load %[[PTR]], %[[MASK]], %cst
+// SHARED-NEXT: scf.yield %[[FALLBACK]]
+// SHARED: %[[OLD:.*]] = tt.load
+// SHARED-NEXT: arith.addf %[[OLD]], %[[READ]]
+// SHARED-NEXT: tt.store
+// SHARED-NEXT: ttg.barrier all
+// SHARED-NEXT: scf.yield %[[CARRY]]
+// SHARED-NOT: scf.for
+// SHARED-NOT: ttg.barrier
+// SHARED: tt.return
+tt.func @prefetch_two_readers(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32, %lim: i32) {
+  %zero = arith.constant 0 : i32
+  %two = arith.constant 2 : i32
+  %step = arith.constant 4 : i32
+  %fill = arith.constant 3.0 : f32
+  %pid = tt.get_program_id y : i32
+  %copy = arith.cmpi sge, %pid, %two : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  scf.if %copy {
+    tt.store %state, %fill : !tt.ptr<f32>
+  } else {
+    scf.for %i = %zero to %n step %step : i32 {
+      %p = tt.addptr %a, %i : !tt.ptr<f32>, i32
+      %mask = arith.cmpi slt, %i, %lim : i32
+      %x = tt.load %p, %mask, %fill : !tt.ptr<f32>
+      %old = tt.load %state : !tt.ptr<f32>
+      %new = arith.addf %old, %x : f32
+      tt.store %state, %new : !tt.ptr<f32>
+      ttg.barrier all
+    }
+  }
+  tt.return
+}
+
+// -----
+
+// Even a large grid has no peer for the program in this branch.
+// PREFETCH-NOT: ttg.drf_prefetch
+// SHARED-LABEL: @prefetch_one_reader
+// SHARED-NOT: tt.get_num_programs
+// SHARED-NOT: iter_args
+// SHARED: tt.return
+// PREFETCH-LABEL: @prefetch_one_reader
+// PREFETCH-NOT: tt.get_num_programs
+// PREFETCH: scf.for
+// PREFETCH-NOT: iter_args
+// PREFETCH: tt.load
+// PREFETCH: tt.load
+// PREFETCH: tt.return
+tt.func @prefetch_one_reader(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %pid = tt.get_program_id y : i32
+  %solve = arith.cmpi slt, %pid, %one : i32
+  scf.if %solve {
+    scf.for %i = %zero to %n step %one : i32 {
+      %p = tt.addptr %a, %i : !tt.ptr<f32>, i32
+      %x = tt.load %p : !tt.ptr<f32>
+      %old = tt.load %s : !tt.ptr<f32>
+      %new = arith.addf %old, %x : f32
+      tt.store %s, %new : !tt.ptr<f32>
+    }
+  }
+  tt.return
+}
+
+// -----
+
+// The last iteration can run in just one program.
+// PREFETCH-LABEL: @prefetch_varying_bound
+// PREFETCH-NOT: tt.get_num_programs
+// PREFETCH: scf.for
+// PREFETCH-NOT: iter_args
+// PREFETCH: tt.load
+// PREFETCH: tt.return
+tt.func @prefetch_varying_bound(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %pid = tt.get_program_id x : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<f32>, i32
+  scf.for %i = %zero to %pid step %one : i32 {
+    %p = tt.addptr %a, %i : !tt.ptr<f32>, i32
+    %x = tt.load %p : !tt.ptr<f32>
+    %old = tt.load %state : !tt.ptr<f32>
+    %new = arith.addf %old, %x : f32
+    tt.store %state, %new : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// Packed FP4 scalar loads use a single value, with no tensor layout.
+// SHARED-LABEL: @prefetch_packed_scalar
+// SHARED: scf.if {{.*}} -> (!tt.fp4e2m1x2)
+// SHARED: scf.for {{.*}} iter_args({{.*}}) -> (!tt.fp4e2m1x2)
+// SHARED: tt.store
+// SHARED-NOT: scf.for
+// SHARED: tt.return
+// BUDGET-LABEL: @prefetch_packed_scalar
+// BUDGET: tt.get_num_programs x
+// BUDGET: %[[FIRST:.*]] = tt.load {{.*}} : !tt.ptr<!tt.fp4e2m1x2>
+// BUDGET: scf.for {{.*}} iter_args({{.*}} = %[[FIRST]]) -> (!tt.fp4e2m1x2)
+// BUDGET: tt.store
+// BUDGET: tt.return
+tt.func @prefetch_packed_scalar(%a: !tt.ptr<!tt.fp4e2m1x2>, %s: !tt.ptr<!tt.fp4e2m1x2>, %n: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %pid = tt.get_program_id x : i32
+  %state = tt.addptr %s, %pid : !tt.ptr<!tt.fp4e2m1x2>, i32
+  scf.for %i = %zero to %n step %one : i32 {
+    %p = tt.addptr %a, %i : !tt.ptr<!tt.fp4e2m1x2>, i32
+    %x = tt.load %p : !tt.ptr<!tt.fp4e2m1x2>
+    %old = tt.load %state : !tt.ptr<!tt.fp4e2m1x2>
+    %cond = arith.cmpi eq, %i, %zero : i32
+    %out = arith.select %cond, %old, %x : !tt.fp4e2m1x2
+    tt.store %state, %out : !tt.ptr<!tt.fp4e2m1x2>
+  }
+  tt.return
+}
+
+// -----
+
+// A condition on Y is uniform over the X peers. Unsigned -1 is UINT32_MAX.
+// A reversed inclusive comparison must widen before forming the exclusive end.
+// PREFETCH: module attributes {ttg.drf_prefetch_axis = 0 : i32, ttg.drf_prefetch_begin = 0 : i32, ttg.drf_prefetch_end = 2147483647 : i32
+// PREFETCH-SAME: ttg.drf_prefetch_program_axis = 1 : i32, ttg.drf_prefetch_trips = 3 : i32
+// PREFETCH-LABEL: @prefetch_unsigned_range
+// PREFETCH: tt.get_num_programs x
+tt.func @prefetch_unsigned_range(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>) {
+  %zero = arith.constant 0 : i32
+  %two = arith.constant 2 : i32
+  %five = arith.constant 5 : i32
+  %limit = arith.constant -1 : i32
+  %x = tt.get_program_id x : i32
+  %y = tt.get_program_id y : i32
+  %test = arith.cmpi uge, %limit, %y : i32
+  %row = arith.muli %y, %five : i32
+  %src = tt.addptr %a, %row : !tt.ptr<f32>, i32
+  %width = tt.get_num_programs x : i32
+  %offset = arith.muli %y, %width : i32
+  %index = arith.addi %offset, %x : i32
+  %state = tt.addptr %s, %index : !tt.ptr<f32>, i32
+  scf.if %test {
+    scf.for %i = %zero to %five step %two : i32 {
+      %p = tt.addptr %src, %i : !tt.ptr<f32>, i32
+      %v = tt.load %p : !tt.ptr<f32>
+      %old = tt.load %state : !tt.ptr<f32>
+      %new = arith.addf %old, %v : f32
+      tt.store %state, %new : !tt.ptr<f32>
+    }
   }
   tt.return
 }

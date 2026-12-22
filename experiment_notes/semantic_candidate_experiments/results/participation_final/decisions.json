@@ -1,0 +1,5547 @@
+{
+  "code": {
+    "f32_n128_k8": {
+      "base": {
+        "registers": 128,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "53708c6b3624c46557c018af81548e8f39c20ef789628960ba1c4ebdd28ef01e",
+        "cubin_sha256": "82d6835191a6470de9bff53f921f9b8331aca75a5800cdc65c8019c9cac630fe"
+      },
+      "prefetch": {
+        "registers": 168,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "a46dca9a247f54c9767784351ea7e75fc4f914b70e5d27623ada211c91b2ab6c",
+        "cubin_sha256": "4515d4e389bac9408b4af311a8c7fde1e00504fa383fb70ceab9f63722dae54a"
+      },
+      "shared": {
+        "registers": 255,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "f050f33933ece5ed8d4dd336cda4b4b9d2b5c6951d0fd30c3ec6fe53b8eb9ca5",
+        "cubin_sha256": "91a63f6efb78b86be4c9677d7bb19b8288af1a5c625a264fe7465143e5a73e0d"
+      }
+    },
+    "f32_n95_k8": {
+      "base": {
+        "registers": 154,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "954d6d21b9829dbdfec671b31a81231530df4443cb071b593dbc8c5c61cfbe37",
+        "cubin_sha256": "35a474e2786ee3bab2347f67492435e7219cf685436921dc61fc3ed10cec9754"
+      },
+      "prefetch": {
+        "registers": 199,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "86f8f49fc4825a08357126aa489e756005b8c0bccaa7441e54c20375d9a4c26a",
+        "cubin_sha256": "7d29128aeeb877bfcbec536e5345fb93b7a9e976fdaebe52d76d4f0f78def48e"
+      },
+      "shared": {
+        "registers": 202,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "6dd14c6a3f6d9cc653ad0c0fe79063b19934659f62e93f4815bf2b7d63de4710",
+        "cubin_sha256": "63bc25558d73bfbb83a6b384387108e8e223d0facc845e294dc702f563770bd7"
+      }
+    },
+    "f64_n128_k8": {
+      "base": {
+        "registers": 210,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "afbeeb66cd5fed11a4d2907ae7a82aa478dfdbb2085762e40fefe406a3bf6281",
+        "cubin_sha256": "6e8ed18889081cc8bb1abaa092e7d82a2a060ca04086e3e74dec781e0f0179f6"
+      },
+      "prefetch": {
+        "registers": 226,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "5c0ab1db9569f2787dc8b8bbb1eb710a0cae0745cf1d8bec962f211efb7f6d6e",
+        "cubin_sha256": "af0dbe69bf587251ca7fe6463b1d7497acd4e0e00b11efba6a4877eedcf0e865"
+      },
+      "shared": {
+        "registers": 242,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "89239cea615f5f29fb0a0528a7b6261ecff1f5a7f76b2c8cce717e48806409f2",
+        "cubin_sha256": "1d51a6157bd813cec0d5f498e9c6145b851f06fb06c14823bdfc5dd65959544f"
+      }
+    },
+    "f32_n128_k1": {
+      "base": {
+        "registers": 132,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "7ed99958e6892911d02126d66a211da05d1d1437e8cf806caad5ace50536152c",
+        "cubin_sha256": "b4ffc54f7e9134471f0f71ad3893ea050851092c1674183daea89bcea8e83a95"
+      }
+    },
+    "f32_n128_k2": {
+      "base": {
+        "registers": 128,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "c372f75be833278bc1d7772e9bffda2d23fcbc61a81e6317e23da390a8895658",
+        "cubin_sha256": "48fba335bc0e7ba24cb9c128326364470b4adcc049d4df628f35343ccd626265"
+      },
+      "prefetch": {
+        "registers": 168,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "94d23fe055461f263d0a19eef50f60d5da1ab9cd4fd58eecf88becdf07d3d4a5",
+        "cubin_sha256": "fde9877b597ecc3a142c6be3d2df55ecba98d211621ee1f4466d5724ea428770"
+      },
+      "shared": {
+        "registers": 255,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "49ccc9dcea13ce8538d6b3fd3429897793bc9032123a0e4a24017c7429d1ab50",
+        "cubin_sha256": "aae609eb91d31cb9e3a377b6b82c1e3a20526fcfb9ab161cde527013f034f12f"
+      }
+    },
+    "f64_n95_k2": {
+      "base": {
+        "registers": 156,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "fc540f78e3dc189169b07b78d1a5b417c7713c05f2b8ec510042c90dd0103497",
+        "cubin_sha256": "f01c429b72c9850d8ba769ec181d24319c457f9ffc62711a21ad0ef11c78a8a2"
+      },
+      "prefetch": {
+        "registers": 206,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "25ccf5d39c3d25f4b9417f859b8af5fedc918b0b78f510094c921a5297392fda",
+        "cubin_sha256": "e7379ecaab7ea72d5a9f8deaf754925d9490ea86d7f9f764fe444cd129a6ffc5"
+      },
+      "shared": {
+        "registers": 208,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "6142bd3e6ef75e8ece93cb72ebf5b5e16b400a78da04a682ed7ac1b427e7859d",
+        "cubin_sha256": "05dbf9c133508fe33e6ca2bc7d0962d1b9f0d39feef3a44678e59822df218664"
+      }
+    },
+    "f32_n111_k5": {
+      "base": {
+        "registers": 228,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "5c0af02d2f64afd0e2417d02e306cb2d61d20c9d14602037b417c47b4e5e6e59",
+        "cubin_sha256": "c88a6f4c4adcb1fc204a8c456236a26b419b88d8c69e1b888d82cd8aec859e54"
+      },
+      "prefetch": {
+        "registers": 246,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "b3078804edfb11db279b3977bf774e0f30cb3a061c729fb8b65023c74c11e3ff",
+        "cubin_sha256": "52e335feec0a2ea216484ba9f3cf0d81bc2879d402156ff5c8dc65a912fc83af"
+      },
+      "shared": {
+        "registers": 244,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "f42e0ad926439bda55395a8aa24e25524562810a4836489219fa999e7345bde4",
+        "cubin_sha256": "cd354a7c605bcecf1e7b74787003158a2b6e8a36c851e8f4aef5dd556febb68f"
+      }
+    },
+    "f32_n80_k11": {
+      "base": {
+        "registers": 131,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "2cf16ad543380714a5090ed3f1b6f852b6cd4bc9ff2ca346c105881ce2692a20",
+        "cubin_sha256": "1d3cc9fe0623a06f6754a3c3694997256640ffe69441721693d652b45ce854ed"
+      },
+      "prefetch": {
+        "registers": 172,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "23357ff4c277a54e7dff3323611743d08f335eb56929b9c063984843ed6ea48d",
+        "cubin_sha256": "884187795cc1fc1b792cee0498e56e7c063d389c0f35a5fe6f20a51cfb70fd31"
+      },
+      "shared": {
+        "registers": 255,
+        "spills": 0,
+        "shared": 4096,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "4c16c39d8e6403efc1bdb3fea4b6470502e598811015accc8d558bf4a692fcc4",
+        "cubin_sha256": "cec1e0f3ab9884775d12da6471edfa5f6403c36308adc7638e0251358885083f"
+      }
+    },
+    "f64_n119_k5": {
+      "base": {
+        "registers": 244,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "ff062f0d12afd952b0e7f8cc03cf0e1f0070800be010ffa335335967ba495e80",
+        "cubin_sha256": "133726fb679c966719418146d67678cf9f78f566c1ce87e3788f6dfdb9c0e758"
+      },
+      "prefetch": {
+        "registers": 255,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "2c88f3b13af5c9401ff8f74e48851b6f9fbe77a93e6f81955624a180f65bcb23",
+        "cubin_sha256": "7dc1a16d8fbe5c5e9933250f330757089e34c7940f02967d335f7da4fa6e7eea"
+      },
+      "shared": {
+        "registers": 254,
+        "spills": 0,
+        "shared": 8192,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "87de5f58c688eb4c6e10f88df1a1f8c6c3460679ec97d18511e07c4533c2f1f3",
+        "cubin_sha256": "116cf7d753f04531b6c85319271a17da5df06a3541e7514e94fee5a6ce939db9"
+      }
+    },
+    "rwkv_t1_h32_n64": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "afb431ee85039ed0bbac5cbe29c47c40d437acf1ee56b63e442faf4af71b1fc7",
+        "cubin_sha256": "d6635fc17842107be2b0612cc0e9fcfb72fd6ec025ac3f30e25b90feee95b9f9"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "5785e03468fe1e7efdd2efd4d31ac43e113b79b9f4fd44aae2e206ccddf835be",
+        "cubin_sha256": "83a5b2b170c2df123dd53a72b3d127a36650a4603ea142ee6c8a7b049a8f6144"
+      },
+      "shared": {
+        "registers": 29,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "a318f73480759b3be0cf6158a94d382c26ee5ddb1172783bab6654e9911ef69f",
+        "cubin_sha256": "b07500905ebe1a270602d8c4c18b6c91ec76d43ca88f34a4e23bee327615e37d"
+      }
+    },
+    "rwkv_t256_h32_n64": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "506bdf46ce2bcca17c5b232da8446c3904a2f6e674f8ab8ea2a21c4096547d24",
+        "cubin_sha256": "00e489f2e82c9c05c679f5646491c38d8c3750cd1f158adb028965795748f640"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "fe0140158e53388e43220332271dd0fcbe35e441fb5408f6876d171e259d1076",
+        "cubin_sha256": "3393bcd142dc41568c55902853755418ce0963b0a05af2c8055e76b02611326d"
+      },
+      "shared": {
+        "registers": 29,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "2fa9d67b14fc7dfa9e1e862dca223be94cd522e428eee16543297e6e192ae733",
+        "cubin_sha256": "8d05a49d04ce05e23445b02adf5edeeec637390d416e5171555ec22ac4f73ddd"
+      }
+    },
+    "rwkv_t1024_h32_n64": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "506bdf46ce2bcca17c5b232da8446c3904a2f6e674f8ab8ea2a21c4096547d24",
+        "cubin_sha256": "00e489f2e82c9c05c679f5646491c38d8c3750cd1f158adb028965795748f640"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "fe0140158e53388e43220332271dd0fcbe35e441fb5408f6876d171e259d1076",
+        "cubin_sha256": "3393bcd142dc41568c55902853755418ce0963b0a05af2c8055e76b02611326d"
+      },
+      "shared": {
+        "registers": 29,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "2fa9d67b14fc7dfa9e1e862dca223be94cd522e428eee16543297e6e192ae733",
+        "cubin_sha256": "8d05a49d04ce05e23445b02adf5edeeec637390d416e5171555ec22ac4f73ddd"
+      }
+    },
+    "rwkv_t2048_h32_n64": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "506bdf46ce2bcca17c5b232da8446c3904a2f6e674f8ab8ea2a21c4096547d24",
+        "cubin_sha256": "00e489f2e82c9c05c679f5646491c38d8c3750cd1f158adb028965795748f640"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "fe0140158e53388e43220332271dd0fcbe35e441fb5408f6876d171e259d1076",
+        "cubin_sha256": "3393bcd142dc41568c55902853755418ce0963b0a05af2c8055e76b02611326d"
+      },
+      "shared": {
+        "registers": 29,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "2fa9d67b14fc7dfa9e1e862dca223be94cd522e428eee16543297e6e192ae733",
+        "cubin_sha256": "8d05a49d04ce05e23445b02adf5edeeec637390d416e5171555ec22ac4f73ddd"
+      }
+    },
+    "rwkv_t4096_h32_n64": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "506bdf46ce2bcca17c5b232da8446c3904a2f6e674f8ab8ea2a21c4096547d24",
+        "cubin_sha256": "00e489f2e82c9c05c679f5646491c38d8c3750cd1f158adb028965795748f640"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "fe0140158e53388e43220332271dd0fcbe35e441fb5408f6876d171e259d1076",
+        "cubin_sha256": "3393bcd142dc41568c55902853755418ce0963b0a05af2c8055e76b02611326d"
+      },
+      "shared": {
+        "registers": 29,
+        "spills": 0,
+        "shared": 8,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "2fa9d67b14fc7dfa9e1e862dca223be94cd522e428eee16543297e6e192ae733",
+        "cubin_sha256": "8d05a49d04ce05e23445b02adf5edeeec637390d416e5171555ec22ac4f73ddd"
+      }
+    },
+    "rwkv_t256_h32_n128": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 16,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "ec0f845ccd69b150e5bc431764dc2bf5207d7d64d3aa6e37c25230617afe2f23",
+        "cubin_sha256": "215685ef21ecef405208c9c38b7d9883a5677fcd60d8f4fbbdebd11c5b5d9b96"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 16,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "d375a0a3ebe8f8a1c0b1458fb05d8510c6919ee8b1c7f90f5ab7eede1b6c2f23",
+        "cubin_sha256": "4770b33d0b467f8a0b841ce065ebf4272c69d58e336ccc21654af88fca6d3ec5"
+      },
+      "shared": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 16,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "b6a27cd3ea2157ba894b6af1be95a17bd8c2d327660ce4df9f10d253be5a1df9",
+        "cubin_sha256": "a4ae1fed2ea2887f960635959dc0983f1c79b6ee79d9fb967bbe09732aaa0ee8"
+      }
+    },
+    "rwkv_t4096_h32_n128": {
+      "base": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 16,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "ec0f845ccd69b150e5bc431764dc2bf5207d7d64d3aa6e37c25230617afe2f23",
+        "cubin_sha256": "215685ef21ecef405208c9c38b7d9883a5677fcd60d8f4fbbdebd11c5b5d9b96"
+      },
+      "prefetch": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 16,
+        "async_copies": 0,
+        "loops": 2,
+        "ptx_sha256": "d375a0a3ebe8f8a1c0b1458fb05d8510c6919ee8b1c7f90f5ab7eede1b6c2f23",
+        "cubin_sha256": "4770b33d0b467f8a0b841ce065ebf4272c69d58e336ccc21654af88fca6d3ec5"
+      },
+      "shared": {
+        "registers": 32,
+        "spills": 0,
+        "shared": 16,
+        "async_copies": 0,
+        "loops": 1,
+        "ptx_sha256": "b6a27cd3ea2157ba894b6af1be95a17bd8c2d327660ce4df9f10d253be5a1df9",
+        "cubin_sha256": "a4ae1fed2ea2887f960635959dc0983f1c79b6ee79d9fb967bbe09732aaa0ee8"
+      }
+    }
+  },
+  "launches": [
+    {
+      "case": "f32_n128_k8",
+      "group": "original",
+      "grid": [
+        256,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          24,
+          1
+        ],
+        "launched": 6144,
+        "participants": 2048,
+        "other_programs": 4096,
+        "trips": 4,
+        "lookahead_loads": 12288,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 6,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        73,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          73,
+          24,
+          1
+        ],
+        "launched": 1752,
+        "participants": 584,
+        "other_programs": 1168,
+        "trips": 4,
+        "lookahead_loads": 3504,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "prefetch",
+        "grid_waves": "prefetch",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        115,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          115,
+          24,
+          1
+        ],
+        "launched": 2760,
+        "participants": 920,
+        "other_programs": 1840,
+        "trips": 4,
+        "lookahead_loads": 5520,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "prefetch",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        139,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          139,
+          24,
+          1
+        ],
+        "launched": 3336,
+        "participants": 1112,
+        "other_programs": 2224,
+        "trips": 4,
+        "lookahead_loads": 6672,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "prefetch",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        151,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          151,
+          24,
+          1
+        ],
+        "launched": 3624,
+        "participants": 1208,
+        "other_programs": 2416,
+        "trips": 4,
+        "lookahead_loads": 7248,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        171,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          171,
+          24,
+          1
+        ],
+        "launched": 4104,
+        "participants": 1368,
+        "other_programs": 2736,
+        "trips": 4,
+        "lookahead_loads": 8208,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        197,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          197,
+          24,
+          1
+        ],
+        "launched": 4728,
+        "participants": 1576,
+        "other_programs": 3152,
+        "trips": 4,
+        "lookahead_loads": 9456,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        213,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          213,
+          24,
+          1
+        ],
+        "launched": 5112,
+        "participants": 1704,
+        "other_programs": 3408,
+        "trips": 4,
+        "lookahead_loads": 10224,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "prefetch",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        225,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          225,
+          24,
+          1
+        ],
+        "launched": 5400,
+        "participants": 1800,
+        "other_programs": 3600,
+        "trips": 4,
+        "lookahead_loads": 10800,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        237,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          237,
+          24,
+          1
+        ],
+        "launched": 5688,
+        "participants": 1896,
+        "other_programs": 3792,
+        "trips": 4,
+        "lookahead_loads": 11376,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k8",
+      "group": "new_grids",
+      "grid": [
+        251,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          251,
+          24,
+          1
+        ],
+        "launched": 6024,
+        "participants": 2008,
+        "other_programs": 4016,
+        "trips": 4,
+        "lookahead_loads": 12048,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 6,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "original",
+      "grid": [
+        256,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          17,
+          1
+        ],
+        "launched": 4352,
+        "participants": 2048,
+        "other_programs": 2304,
+        "trips": 3,
+        "lookahead_loads": 8192,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        73,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          73,
+          17,
+          1
+        ],
+        "launched": 1241,
+        "participants": 584,
+        "other_programs": 657,
+        "trips": 3,
+        "lookahead_loads": 2336,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        115,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          115,
+          17,
+          1
+        ],
+        "launched": 1955,
+        "participants": 920,
+        "other_programs": 1035,
+        "trips": 3,
+        "lookahead_loads": 3680,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        139,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          139,
+          17,
+          1
+        ],
+        "launched": 2363,
+        "participants": 1112,
+        "other_programs": 1251,
+        "trips": 3,
+        "lookahead_loads": 4448,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        151,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          151,
+          17,
+          1
+        ],
+        "launched": 2567,
+        "participants": 1208,
+        "other_programs": 1359,
+        "trips": 3,
+        "lookahead_loads": 4832,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        171,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          171,
+          17,
+          1
+        ],
+        "launched": 2907,
+        "participants": 1368,
+        "other_programs": 1539,
+        "trips": 3,
+        "lookahead_loads": 5472,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        197,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          197,
+          17,
+          1
+        ],
+        "launched": 3349,
+        "participants": 1576,
+        "other_programs": 1773,
+        "trips": 3,
+        "lookahead_loads": 6304,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        213,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          213,
+          17,
+          1
+        ],
+        "launched": 3621,
+        "participants": 1704,
+        "other_programs": 1917,
+        "trips": 3,
+        "lookahead_loads": 6816,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        225,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          225,
+          17,
+          1
+        ],
+        "launched": 3825,
+        "participants": 1800,
+        "other_programs": 2025,
+        "trips": 3,
+        "lookahead_loads": 7200,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        237,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          237,
+          17,
+          1
+        ],
+        "launched": 4029,
+        "participants": 1896,
+        "other_programs": 2133,
+        "trips": 3,
+        "lookahead_loads": 7584,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n95_k8",
+      "group": "new_grids",
+      "grid": [
+        251,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          251,
+          17,
+          1
+        ],
+        "launched": 4267,
+        "participants": 2008,
+        "other_programs": 2259,
+        "trips": 3,
+        "lookahead_loads": 8032,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 154,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 199,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 202,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n128_k8",
+      "group": "original",
+      "grid": [
+        256,
+        24,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          24,
+          1
+        ],
+        "launched": 6144,
+        "participants": 2048,
+        "other_programs": 4096,
+        "trips": 8,
+        "lookahead_loads": 28672,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 210,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 6,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 226,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 6,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 242,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 6,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 8,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n128_k1",
+      "group": "original",
+      "grid": [
+        256,
+        17,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          17,
+          1
+        ],
+        "launched": 4352,
+        "participants": null,
+        "other_programs": null,
+        "trips": null,
+        "lookahead_loads": null,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "unknown participation or trip count",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 132,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": null
+          }
+        },
+        "facts": null
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "base",
+        "always_shared": "base"
+      }
+    },
+    {
+      "case": "f32_n128_k2",
+      "group": "original",
+      "grid": [
+        256,
+        18,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          18,
+          1
+        ],
+        "launched": 4608,
+        "participants": 512,
+        "other_programs": 4096,
+        "trips": 4,
+        "lookahead_loads": 3072,
+        "selected": "prefetch",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 168,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 2,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "prefetch",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n95_k2",
+      "group": "original",
+      "grid": [
+        256,
+        11,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          11,
+          1
+        ],
+        "launched": 2816,
+        "participants": 512,
+        "other_programs": 2304,
+        "trips": 6,
+        "lookahead_loads": 5120,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 156,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 206,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 208,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 2,
+          "trips": 6,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        256,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          21,
+          1
+        ],
+        "launched": 5376,
+        "participants": 1280,
+        "other_programs": 4096,
+        "trips": 4,
+        "lookahead_loads": 7680,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        73,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          73,
+          21,
+          1
+        ],
+        "launched": 1533,
+        "participants": 365,
+        "other_programs": 1168,
+        "trips": 4,
+        "lookahead_loads": 2190,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        115,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          115,
+          21,
+          1
+        ],
+        "launched": 2415,
+        "participants": 575,
+        "other_programs": 1840,
+        "trips": 4,
+        "lookahead_loads": 3450,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        139,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          139,
+          21,
+          1
+        ],
+        "launched": 2919,
+        "participants": 695,
+        "other_programs": 2224,
+        "trips": 4,
+        "lookahead_loads": 4170,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        151,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          151,
+          21,
+          1
+        ],
+        "launched": 3171,
+        "participants": 755,
+        "other_programs": 2416,
+        "trips": 4,
+        "lookahead_loads": 4530,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        171,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          171,
+          21,
+          1
+        ],
+        "launched": 3591,
+        "participants": 855,
+        "other_programs": 2736,
+        "trips": 4,
+        "lookahead_loads": 5130,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        197,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          197,
+          21,
+          1
+        ],
+        "launched": 4137,
+        "participants": 985,
+        "other_programs": 3152,
+        "trips": 4,
+        "lookahead_loads": 5910,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        213,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          213,
+          21,
+          1
+        ],
+        "launched": 4473,
+        "participants": 1065,
+        "other_programs": 3408,
+        "trips": 4,
+        "lookahead_loads": 6390,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        225,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          225,
+          21,
+          1
+        ],
+        "launched": 4725,
+        "participants": 1125,
+        "other_programs": 3600,
+        "trips": 4,
+        "lookahead_loads": 6750,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        237,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          237,
+          21,
+          1
+        ],
+        "launched": 4977,
+        "participants": 1185,
+        "other_programs": 3792,
+        "trips": 4,
+        "lookahead_loads": 7110,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n111_k5",
+      "group": "new_shapes",
+      "grid": [
+        251,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          251,
+          21,
+          1
+        ],
+        "launched": 5271,
+        "participants": 1255,
+        "other_programs": 4016,
+        "trips": 4,
+        "lookahead_loads": 7530,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 228,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 246,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 4,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        256,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          20,
+          1
+        ],
+        "launched": 5120,
+        "participants": 2816,
+        "other_programs": 2304,
+        "trips": 3,
+        "lookahead_loads": 11264,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 3
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 3
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        73,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          73,
+          20,
+          1
+        ],
+        "launched": 1460,
+        "participants": 803,
+        "other_programs": 657,
+        "trips": 3,
+        "lookahead_loads": 3212,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        115,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          115,
+          20,
+          1
+        ],
+        "launched": 2300,
+        "participants": 1265,
+        "other_programs": 1035,
+        "trips": 3,
+        "lookahead_loads": 5060,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        139,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          139,
+          20,
+          1
+        ],
+        "launched": 2780,
+        "participants": 1529,
+        "other_programs": 1251,
+        "trips": 3,
+        "lookahead_loads": 6116,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        151,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          151,
+          20,
+          1
+        ],
+        "launched": 3020,
+        "participants": 1661,
+        "other_programs": 1359,
+        "trips": 3,
+        "lookahead_loads": 6644,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        171,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          171,
+          20,
+          1
+        ],
+        "launched": 3420,
+        "participants": 1881,
+        "other_programs": 1539,
+        "trips": 3,
+        "lookahead_loads": 7524,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 2,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        197,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          197,
+          20,
+          1
+        ],
+        "launched": 3940,
+        "participants": 2167,
+        "other_programs": 1773,
+        "trips": 3,
+        "lookahead_loads": 8668,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        213,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          213,
+          20,
+          1
+        ],
+        "launched": 4260,
+        "participants": 2343,
+        "other_programs": 1917,
+        "trips": 3,
+        "lookahead_loads": 9372,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        225,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          225,
+          20,
+          1
+        ],
+        "launched": 4500,
+        "participants": 2475,
+        "other_programs": 2025,
+        "trips": 3,
+        "lookahead_loads": 9900,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 3
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 3
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        237,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          237,
+          20,
+          1
+        ],
+        "launched": 4740,
+        "participants": 2607,
+        "other_programs": 2133,
+        "trips": 3,
+        "lookahead_loads": 10428,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 3
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 3
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f32_n80_k11",
+      "group": "new_shapes",
+      "grid": [
+        251,
+        20,
+        1
+      ],
+      "decision": {
+        "grid": [
+          251,
+          20,
+          1
+        ],
+        "launched": 5020,
+        "participants": 2761,
+        "other_programs": 2259,
+        "trips": 3,
+        "lookahead_loads": 11044,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no candidate without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 12,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 131,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1776,
+            "grid_waves": 3,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 172,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 3
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 4096,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 3
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 11,
+          "trips": 3,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        256,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          21,
+          1
+        ],
+        "launched": 5376,
+        "participants": 1280,
+        "other_programs": 4096,
+        "trips": 8,
+        "lookahead_loads": 17920,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        73,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          73,
+          21,
+          1
+        ],
+        "launched": 1533,
+        "participants": 365,
+        "other_programs": 1168,
+        "trips": 8,
+        "lookahead_loads": 5110,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 2,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        115,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          115,
+          21,
+          1
+        ],
+        "launched": 2415,
+        "participants": 575,
+        "other_programs": 1840,
+        "trips": 8,
+        "lookahead_loads": 8050,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        139,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          139,
+          21,
+          1
+        ],
+        "launched": 2919,
+        "participants": 695,
+        "other_programs": 2224,
+        "trips": 8,
+        "lookahead_loads": 9730,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        151,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          151,
+          21,
+          1
+        ],
+        "launched": 3171,
+        "participants": 755,
+        "other_programs": 2416,
+        "trips": 8,
+        "lookahead_loads": 10570,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 3,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        171,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          171,
+          21,
+          1
+        ],
+        "launched": 3591,
+        "participants": 855,
+        "other_programs": 2736,
+        "trips": 8,
+        "lookahead_loads": 11970,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        197,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          197,
+          21,
+          1
+        ],
+        "launched": 4137,
+        "participants": 985,
+        "other_programs": 3152,
+        "trips": 8,
+        "lookahead_loads": 13790,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        213,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          213,
+          21,
+          1
+        ],
+        "launched": 4473,
+        "participants": 1065,
+        "other_programs": 3408,
+        "trips": 8,
+        "lookahead_loads": 14910,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        225,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          225,
+          21,
+          1
+        ],
+        "launched": 4725,
+        "participants": 1125,
+        "other_programs": 3600,
+        "trips": 8,
+        "lookahead_loads": 15750,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 4,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        237,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          237,
+          21,
+          1
+        ],
+        "launched": 4977,
+        "participants": 1185,
+        "other_programs": 3792,
+        "trips": 8,
+        "lookahead_loads": 16590,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "f64_n119_k5",
+      "group": "new_shapes",
+      "grid": [
+        251,
+        21,
+        1
+      ],
+      "decision": {
+        "grid": [
+          251,
+          21,
+          1
+        ],
+        "launched": 5271,
+        "participants": 1255,
+        "other_programs": 4016,
+        "trips": 8,
+        "lookahead_loads": 17570,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 244,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 255,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 8,
+            "sm_count": 148,
+            "threads_per_block": 32,
+            "registers": 254,
+            "spills": 0,
+            "shared_bytes": 8192,
+            "capacity": 1184,
+            "grid_waves": 5,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 1,
+          "program_axis": 1,
+          "begin": 0,
+          "end": 5,
+          "trips": 8,
+          "loads": 2
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t1_h32_n64",
+      "group": "rwkv",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "launched": 1,
+        "participants": 1,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 0,
+        "selected": "base",
+        "shortlist": [
+          "base"
+        ],
+        "reason": "no participating peers or no next iteration",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 29,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 8,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t256_h32_n64",
+      "group": "rwkv",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          1,
+          1
+        ],
+        "launched": 256,
+        "participants": 256,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 15872,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 29,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 9,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t1024_h32_n64",
+      "group": "rwkv",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "launched": 1024,
+        "participants": 1024,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 63488,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 29,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 9,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t2048_h32_n64",
+      "group": "rwkv",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          2048,
+          1,
+          1
+        ],
+        "launched": 2048,
+        "participants": 2048,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 126976,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 29,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 9,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t4096_h32_n64",
+      "group": "rwkv",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "launched": 4096,
+        "participants": 4096,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 253952,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 29,
+            "spills": 0,
+            "shared_bytes": 8,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 9,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t256_h32_n128",
+      "group": "rwkv",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          256,
+          1,
+          1
+        ],
+        "launched": 256,
+        "participants": 256,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 15872,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 16,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 16,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 16,
+            "capacity": 2368,
+            "grid_waves": 1,
+            "waves": 1
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 9,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    },
+    {
+      "case": "rwkv_t4096_h32_n128",
+      "group": "rwkv",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "decision": {
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "launched": 4096,
+        "participants": 4096,
+        "other_programs": 0,
+        "trips": 32,
+        "lookahead_loads": 253952,
+        "selected": "shared",
+        "shortlist": [
+          "base",
+          "prefetch",
+          "shared"
+        ],
+        "reason": "lookahead without extra participant waves or local memory",
+        "variants": {
+          "base": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 16,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 2
+          },
+          "prefetch": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 16,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 2
+          },
+          "shared": {
+            "blocks_per_sm": 16,
+            "sm_count": 148,
+            "threads_per_block": 128,
+            "registers": 32,
+            "spills": 0,
+            "shared_bytes": 16,
+            "capacity": 2368,
+            "grid_waves": 2,
+            "waves": 2
+          }
+        },
+        "facts": {
+          "axis": 0,
+          "program_axis": 0,
+          "begin": 0,
+          "end": 2147483647,
+          "trips": -1,
+          "loads": 2,
+          "upper_arg": 9,
+          "step": 1
+        }
+      },
+      "choices": {
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared"
+      }
+    }
+  ]
+}

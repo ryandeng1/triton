@@ -1,0 +1,70 @@
+{
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "cuda": "13.0",
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "compiler": "541d26392771e653edb922004c0979f4dcaf8a660320b43a3da0add54348f10c",
+  "scripts": {
+    "corpus_capture.py": "f7f2b2a2fb1b0df0fd6654995154bb3a067910e34f9c2b2bb61e797441fbb543",
+    "native.py": "249e41a4ed0bcd7602e8ad72302aebc695280facbc958b3e689d1601b9d2850f",
+    "prefetch.py": "7b6004634cf765653c612c1d74210b793c86aa8083b527e357cc05515e209197",
+    "participation_experiment.py": "495de3c97ff305801440711c54a0959acbf50198cafe3137eb63d5d83e11dd54",
+    "corpus_evaluate.py": "3c93b5488e1ee1e270c97fb3dc5d03377a8a0bdbd6848be5e470d01cb5aa06ed",
+    "corpus_sources.py": "470d0f7fccb3cb7cb38ec06bb632cb360c18445c36241336ea82431b27e69c3c",
+    "corpus_pivots.py": "c1f03f99a374fb2320e844ebb7fb7413aeb182613f14a93e40a27538cfdf8959",
+    "corpus_external.py": "18848bc6677460409a3ebdda8fbf29629b9d44203f1275f7aa25f08637c6a53d",
+    "corpus_rotary.py": "1efd55f0bc3c0e185a0b5f649ba0730191821e6685e7c7850a66d26ba28ba0d7"
+  },
+  "protocol": "370e8379bff10b131f64ec36964a07e60a7ae363a251fa7100614d638fa99658",
+  "checkout": "0cd9eb0f42fb9a106630eb6ef61ef0eed696b03e",
+  "sources": {
+    "corpus_pivots": {
+      "repository": "flagos-ai/FlagGems",
+      "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+      "factor": {
+        "path": "src/flag_gems/ops/linalg_lu_factor.py",
+        "function": "_lu_factor_apply_panel_pivots_kernel",
+        "source_sha256": "d289a4631b85025d474ffe5e7f4a0c584ac5e769a8807780c6ed4cc2b695dd7f",
+        "wrapper_lines": [
+          1236,
+          1253
+        ]
+      },
+      "power": {
+        "path": "src/flag_gems/ops/linalg_matrix_power.py",
+        "function": "_lu_apply_left_par",
+        "source_sha256": "08070bcef826bfd8e76e345e998cebf54eb30a60afba07895b12430356baa0a9",
+        "wrapper_lines": [
+          2324,
+          2372
+        ]
+      }
+    },
+    "corpus_external": {
+      "repository": "sgl-project/sglang",
+      "revision": "4d0ad407b968f3793dee60956e82f4d4d848781f",
+      "path": "python/sglang/kernels/ops/diffusion/norm/group_norm_silu_triton.py",
+      "function": "_group_norm_apply_kernel",
+      "source_sha256": "d3e79c4d05d7dd1b31cf6f09327747a4726b51a079d988ff37c9340371dcbbcf",
+      "wrapper_lines": [
+        258,
+        333
+      ]
+    },
+    "corpus_rotary": {
+      "repository": "sgl-project/sglang",
+      "revision": "4d0ad407b968f3793dee60956e82f4d4d848781f",
+      "path": "python/sglang/kernels/ops/diffusion/rope/rotary_triton.py",
+      "function": "_rotary_embedding_kernel",
+      "source_sha256": "de6176c23794601b5bc6a30d61879986f837973a8a206f36e35853e95170f478",
+      "wrapper_lines": [
+        84,
+        125
+      ]
+    }
+  }
+}

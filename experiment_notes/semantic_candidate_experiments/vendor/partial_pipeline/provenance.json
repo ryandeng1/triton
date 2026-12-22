@@ -1,0 +1,20 @@
+{
+  "repository": "flagos-ai/FlagGems",
+  "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+  "path": "src/flag_gems/ops/triangular_solve.py",
+  "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/ops/triangular_solve.py#L253-L419",
+  "source_sha256": "038b32848a6bba2b2a11536d9c0178240314c7fc259de694169ce0f64e7b442b",
+  "function": "_panel_solve_kernel",
+  "extraction": "Pinned lines 253 through 419 match the local file from @triton.jit to EOF. Removed provider imports, unrelated helpers and wrappers.",
+  "upstream_lines_253_419_sha256": "89743172d78e03189a84a4540f52cd94ac22171b3b10456281989a707d69fcca",
+  "wrapper_lines": [
+    758,
+    794
+  ],
+  "local_file": "triangular_solve.py",
+  "local_sha256": "90001c597582e202c42eae6178be0dfc71bfb90e5b34dc853a5cd6bac618f70f",
+  "license": "Apache-2.0",
+  "license_path": "../../results/semantic_funnel_final/LICENSE.FlagGems",
+  "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+  "host_adaptation": "The local compiler lowers ordinary tuple arguments to language tuples without .value. Wrap each fixed tuple in tl.constexpr at the launch site so the unmodified kernel can access .value."
+}

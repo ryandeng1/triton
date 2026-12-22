@@ -49,6 +49,16 @@ void init_triton_passes_ttir(py::module_ &m) {
   ADD_PASS_WRAPPER_0("add_rewrite_tensor_descriptor_to_pointer",
                      createTritonRewriteTensorDescriptorToPointer);
   ADD_PASS_WRAPPER_0("add_promote_private_state", createTritonPromotePrivateState);
+  m.def(
+      "add_prefetch_replicated",
+      [](mlir::PassManager &pm, unsigned maxRegisters, bool sharedBody) {
+        TritonPrefetchReplicatedOptions options;
+        options.maxRegisters = maxRegisters;
+        options.sharedBody = sharedBody;
+        pm.addPass(createTritonPrefetchReplicated(options));
+      },
+      py::arg("pm"), py::arg("max_registers") = 0,
+      py::arg("shared_body") = false);
   ADD_PASS_WRAPPER_0("add_loop_unroll", createTritonLoopUnroll);
   m.def(
       "add_triton_licm",

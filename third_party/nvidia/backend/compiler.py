@@ -170,6 +170,12 @@ class CUDAOptions:
     enable_drf_licm: bool = False
     # Assume data-race freedom for private loop-carried global state.
     enable_drf_promotion: bool = False
+    # Assume data-race freedom for selective one-iteration lookahead.
+    enable_drf_prefetch: bool = False
+    # Share the loop body and guard each selected load when prefetch is enabled.
+    drf_prefetch_shared_body: bool = False
+    # Estimated extra registers per thread for the carried loads. Zero is unlimited.
+    drf_prefetch_max_regs: int = 0
     # Opt-in stage inference; the compiler must establish memory independence.
     contract_pipeline_stages: int = 0
     # Opt-in guarded prefetch for dense per-program slices. "drf" assumes
@@ -185,6 +191,12 @@ class CUDAOptions:
             raise ValueError("enable_contract_licm must be a boolean")
         if type(self.enable_drf_promotion) is not bool:
             raise ValueError("enable_drf_promotion must be a boolean")
+        if type(self.enable_drf_prefetch) is not bool:
+            raise ValueError("enable_drf_prefetch must be a boolean")
+        if type(self.drf_prefetch_shared_body) is not bool:
+            raise ValueError("drf_prefetch_shared_body must be a boolean")
+        if type(self.drf_prefetch_max_regs) is not int or not 0 <= self.drf_prefetch_max_regs < 2**32:
+            raise ValueError("drf_prefetch_max_regs must be a nonnegative 32-bit integer")
         if type(self.enable_drf_licm) is not bool:
             raise ValueError("enable_drf_licm must be a boolean")
         if type(self.dense_pipeline_stages) is not int or self.dense_pipeline_stages not in (0, 2, 3, 4):
@@ -376,6 +388,7 @@ class CUDABackend(BaseBackend):
         nvidia.passes.ttnvgpuir.add_optimize_descriptor_encoding(pm)
         passes.ttir.add_loop_aware_cse(pm, opt.enable_contract_load_reuse)
         promote = opt.enable_drf_promotion and opt.num_ctas == 1 and not opt.clc
+        prefetch = opt.enable_drf_prefetch and opt.num_ctas == 1 and not opt.clc
         drf_licm = opt.enable_drf_licm and opt.num_ctas == 1 and not opt.clc
         dense_stages = opt.dense_pipeline_stages if opt.num_ctas == 1 and not opt.clc else 0
         dense_guard = opt.dense_pipeline_guard if dense_stages else "none"
@@ -385,6 +398,8 @@ class CUDABackend(BaseBackend):
             passes.ttir.add_triton_licm(pm, opt.enable_contract_licm, drf_licm)
             if promote:
                 passes.ttir.add_promote_private_state(pm)
+            if prefetch:
+                passes.ttir.add_prefetch_replicated(pm, opt.drf_prefetch_max_regs, opt.drf_prefetch_shared_body)
             passes.common.add_canonicalizer(pm)
             passes.ttgpuir.add_combine_tensor_select_and_if(pm)
             nvidia.passes.hopper.add_hopper_warpspec(pm, opt.num_stages, dump_enabled)
@@ -397,6 +412,8 @@ class CUDABackend(BaseBackend):
             passes.ttir.add_triton_licm(pm, opt.enable_contract_licm, drf_licm)
             if promote:
                 passes.ttir.add_promote_private_state(pm)
+            if prefetch:
+                passes.ttir.add_prefetch_replicated(pm, opt.drf_prefetch_max_regs, opt.drf_prefetch_shared_body)
             passes.ttgpuir.add_optimize_accumulator_init(pm)
             passes.ttgpuir.add_hoist_tmem_alloc(pm, False)
             nvidia.passes.ttnvgpuir.add_promote_lhs_to_tmem(pm)
@@ -443,6 +460,12 @@ class CUDABackend(BaseBackend):
             passes.common.add_cse(pm)
 
         pm.run(mod, 'make_ttgir')
+        if prefetch:
+            # Only the transformed, unambiguous single-loop case has a range.
+            fields = ("axis", "program_axis", "begin", "end", "trips", "loads", "upper_arg", "step")
+            facts = {key: value for key in fields if (value := mod.get_int_attr("ttg.drf_prefetch_" + key)) is not None}
+            if facts:
+                metadata["drf_prefetch"] = facts
         metadata["tensordesc_meta"] = mod.get_tensordesc_metadata()
         return mod
 

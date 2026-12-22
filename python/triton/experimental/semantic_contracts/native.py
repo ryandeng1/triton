@@ -56,6 +56,12 @@ def compile_pipeline(*args, **kwargs):
     return compile_with_profitability(*args, **kwargs)
 
 
+def compile_drf_prefetch(*args, **kwargs):
+    """Choose a prefetch variant using program participation. See prefetch.compile_drf_prefetch."""
+    from .prefetch import compile_drf_prefetch as compile_with_participation
+    return compile_with_participation(*args, **kwargs)
+
+
 def _grid_tuple(grid):
     if not isinstance(grid, (tuple, list)) or not 1 <= len(grid) <= 3:
         raise ValueError("grid must contain one to three concrete positive dimensions")
@@ -403,15 +409,17 @@ def _cuda_kernel_residency(kernel, device):
         raise RuntimeError(f"cuDeviceGetAttribute(MULTIPROCESSOR_COUNT) failed with CUDA status {status}")
     blocks = ctypes.c_int()
     threads = kernel.metadata.num_warps * 32
+    # Include any extra shared memory the launcher reserves to limit occupancy.
+    shared = getattr(kernel.run, "shared", kernel.metadata.shared)
     status = cuda.cuOccupancyMaxActiveBlocksPerMultiprocessor(ctypes.byref(blocks), ctypes.c_void_p(kernel.function),
-                                                              threads, kernel.metadata.shared)
+                                                              threads, shared)
     if status:
         raise RuntimeError(f"cuOccupancyMaxActiveBlocksPerMultiprocessor failed with CUDA status {status}")
     if blocks.value <= 0 or sms.value <= 0:
         raise RuntimeError("CUDA reported no resident capacity for the compiled kernel")
     return {
         "blocks_per_sm": blocks.value, "sm_count": sms.value, "threads_per_block": threads, "registers": kernel.n_regs,
-        "spills": kernel.n_spills, "shared_bytes": kernel.metadata.shared
+        "spills": kernel.n_spills, "shared_bytes": shared
     }
 
 

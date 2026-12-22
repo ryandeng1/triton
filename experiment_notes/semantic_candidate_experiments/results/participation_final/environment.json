@@ -1,0 +1,79 @@
+{
+  "device": "NVIDIA B200",
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "cuda": "13.0",
+  "compiler": "541d26392771e653edb922004c0979f4dcaf8a660320b43a3da0add54348f10c",
+  "scripts": {
+    "participation_experiment.py": "495de3c97ff305801440711c54a0959acbf50198cafe3137eb63d5d83e11dd54",
+    "native.py": "249e41a4ed0bcd7602e8ad72302aebc695280facbc958b3e689d1601b9d2850f",
+    "prefetch.py": "7b6004634cf765653c612c1d74210b793c86aa8083b527e357cc05515e209197",
+    "partial_pipeline_experiment.py": "0e0e88ff2ddfa5f80c79e382ab7f655665a2ae63bb31fb7266d9141a60202738",
+    "rwkv_participation.py": "48be9154e8cd066e33148c3b17e30cafb177a5df62484004e56b9f24aac37aef",
+    "cross_kernel_pipeline_experiment.py": "cadaf55ba6b1c480ed22088c1e603d0199818e20acf1b48216d860843ac93070"
+  },
+  "sources": {
+    "_panel_solve_kernel": {
+      "repository": "flagos-ai/FlagGems",
+      "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+      "path": "src/flag_gems/ops/triangular_solve.py",
+      "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/ops/triangular_solve.py#L253-L419",
+      "source_sha256": "038b32848a6bba2b2a11536d9c0178240314c7fc259de694169ce0f64e7b442b",
+      "function": "_panel_solve_kernel",
+      "extraction": "Pinned lines 253 through 419 match the local file from @triton.jit to EOF. Removed provider imports, unrelated helpers and wrappers.",
+      "upstream_lines_253_419_sha256": "89743172d78e03189a84a4540f52cd94ac22171b3b10456281989a707d69fcca",
+      "wrapper_lines": [
+        758,
+        794
+      ],
+      "local_file": "triangular_solve.py",
+      "local_sha256": "90001c597582e202c42eae6178be0dfc71bfb90e5b34dc853a5cd6bac618f70f",
+      "license": "Apache-2.0",
+      "license_path": "../../results/semantic_funnel_final/LICENSE.FlagGems",
+      "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "host_adaptation": "The local compiler lowers ordinary tuple arguments to language tuples without .value. Wrap each fixed tuple in tl.constexpr at the launch site so the unmodified kernel can access .value."
+    },
+    "rwkv_ka_fusion_kernel": {
+      "repository": "flagos-ai/FlagGems",
+      "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+      "path": "src/flag_gems/fused/rwkv_ka_fusion.py",
+      "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/fused/rwkv_ka_fusion.py#L24-L62",
+      "source_sha256": "019f925648982cf640100c8203dcdc7ada751ca27f3fd2422de431110cf9c116",
+      "function": "rwkv_ka_fusion_kernel",
+      "extraction": "Pinned lines 24 through 62 match the local file from @triton.jit to EOF. Removed provider imports, logger and wrapper.",
+      "upstream_lines_24_62_sha256": "a85a69623da6b1b785b530753dbabb957c7d409d82e57a9d788924a92534463e",
+      "wrapper_lines": [
+        65,
+        86
+      ],
+      "local_file": "rwkv_ka_fusion.py",
+      "local_sha256": "ae0bf4855f395ea65f13ac73e39403e0248248e538e85222f0b2219fafdd2236",
+      "license": "Apache-2.0",
+      "license_path": "../../results/semantic_funnel_final/LICENSE.FlagGems",
+      "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "host_adaptation": "Use the provider launch for 2-D inputs with C = H * N and power-of-two N. Pad grid dimensions y and z with ones."
+    }
+  },
+  "seeds": [
+    157007,
+    157013,
+    157019
+  ],
+  "repeats": 8,
+  "rounds": 13,
+  "grids": [
+    73,
+    115,
+    139,
+    151,
+    171,
+    197,
+    213,
+    225,
+    237,
+    251
+  ],
+  "screen": 145007,
+  "screen_rounds": 7,
+  "screen_min_speedup": 1.02
+}

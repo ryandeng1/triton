@@ -1,0 +1,82 @@
+{
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "compiler_sha256": "3852ecaf5f771a116fd532f66c68569462a77cb1bd02c5303f86423dc19b8286",
+  "source": {
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "path": "src/flag_gems/ops/triangular_solve.py",
+    "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/ops/triangular_solve.py#L253-L419",
+    "source_sha256": "038b32848a6bba2b2a11536d9c0178240314c7fc259de694169ce0f64e7b442b",
+    "function": "_panel_solve_kernel",
+    "extraction": "Pinned lines 253 through 419 match the local file from @triton.jit to EOF. Removed provider imports, unrelated helpers and wrappers.",
+    "upstream_lines_253_419_sha256": "89743172d78e03189a84a4540f52cd94ac22171b3b10456281989a707d69fcca",
+    "wrapper_lines": [
+      758,
+      794
+    ],
+    "local_file": "triangular_solve.py",
+    "local_sha256": "90001c597582e202c42eae6178be0dfc71bfb90e5b34dc853a5cd6bac618f70f",
+    "license": "Apache-2.0",
+    "license_path": "../../results/semantic_funnel_final/LICENSE.FlagGems",
+    "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "host_adaptation": "The local compiler lowers ordinary tuple arguments to language tuples without .value. Wrap each fixed tuple in tl.constexpr at the launch site so the unmodified kernel can access .value."
+  },
+  "driver_sha256": "0e0e88ff2ddfa5f80c79e382ab7f655665a2ae63bb31fb7266d9141a60202738",
+  "common_sha256": "cadaf55ba6b1c480ed22088c1e603d0199818e20acf1b48216d860843ac93070",
+  "cases": [
+    "f32_n128_k8",
+    "f32_n95_k8",
+    "f64_n128_k8",
+    "f32_n128_k1",
+    "f32_n128_k2",
+    "f64_n95_k2"
+  ],
+  "families": {
+    "base": {},
+    "prefetch": {
+      "enable_drf_prefetch": true
+    },
+    "shared": {
+      "enable_drf_prefetch": true,
+      "drf_prefetch_shared_body": true
+    }
+  },
+  "shared_body_study": true,
+  "baseline_only": false,
+  "screen_only": false,
+  "warps": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "provider": 4,
+  "screen_seed": 20353,
+  "confirmation_seeds": [
+    31513,
+    42701,
+    53917
+  ],
+  "graph_repeats": 8,
+  "screen_rounds": 7,
+  "confirmation_rounds": 13,
+  "tolerances": {
+    "torch.float32": [
+      3e-06,
+      2e-05
+    ],
+    "torch.float64": [
+      2e-13,
+      2e-12
+    ]
+  },
+  "oracle": "CPU FP64 torch.linalg.solve_triangular on actual inputs, plus exact coefficient copy and guard checks.",
+  "timing": "Shuffled graph timings on identical buffers, including coefficient copy and solution. Minimize screen medians per family and jointly across all families including base. Freeze before taking median paired baseline/candidate per fresh seed and median over seeds. When joint selects the baseline, use the same measurement and report 1.0."
+}

@@ -1,0 +1,3589 @@
+{
+  "compiler_sha256": "3852ecaf5f771a116fd532f66c68569462a77cb1bd02c5303f86423dc19b8286",
+  "records": [
+    {
+      "id": "f32_n128_k8",
+      "selection": {
+        "base": "base.w1",
+        "prefetch": "prefetch.w1",
+        "shared": "shared.w1",
+        "joint": "base.w1"
+      },
+      "pairs": {
+        "tuned": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_baseline_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_prefetch_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "shared_tuned": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "joint": [
+          "base.w1",
+          "base.w1"
+        ],
+        "provider": [
+          "base.w4",
+          "prefetch.w4"
+        ],
+        "shared_provider": [
+          "base.w4",
+          "shared.w4"
+        ]
+      },
+      "screen_us": {
+        "base.w1": 35.50799936056137,
+        "prefetch.w1": 45.67600041627884,
+        "shared.w1": 40.800001472234726,
+        "base.w2": 92.79199689626694,
+        "prefetch.w2": 83.93999934196472,
+        "shared.w2": 90.58400243520737,
+        "base.w4": 88.77599984407425,
+        "prefetch.w4": 83.20000022649765,
+        "shared.w4": 91.47600084543228,
+        "base.w8": 129.01200354099274,
+        "prefetch.w8": 94.22799944877625,
+        "shared.w8": 129.75600361824036
+      },
+      "paired_speedups": {
+        "tuned": [
+          0.7771839425391985,
+          0.7773496175434847,
+          0.7748188360866561
+        ],
+        "at_baseline_choice": [
+          0.7771839425391985,
+          0.7773496175434847,
+          0.7748188360866561
+        ],
+        "at_prefetch_choice": [
+          0.7771839425391985,
+          0.7773496175434847,
+          0.7748188360866561
+        ],
+        "shared_tuned": [
+          0.8695651620037147,
+          0.870805371595139,
+          0.8658143796866059
+        ],
+        "joint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "provider": [
+          1.0677043517519968,
+          1.0665992983372623,
+          1.0675065138398443
+        ],
+        "shared_provider": [
+          0.9705881753504912,
+          0.970634603627471,
+          0.9688196929009898
+        ]
+      },
+      "median_speedup": {
+        "tuned": 0.7771839425391985,
+        "at_baseline_choice": 0.7771839425391985,
+        "at_prefetch_choice": 0.7771839425391985,
+        "shared_tuned": 0.8695651620037147,
+        "joint": 1.0,
+        "provider": 1.0675065138398443,
+        "shared_provider": 0.9705881753504912
+      },
+      "median_us": {
+        "base.w1": 35.43199971318245,
+        "base.w4": 88.69999647140503,
+        "prefetch.w1": 45.6559993326664,
+        "prefetch.w4": 83.08400213718414,
+        "shared.w1": 40.803998708724976,
+        "shared.w4": 91.43199771642685
+      },
+      "evidence": {
+        "base.w1": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "53708c6b3624c46557c018af81548e8f39c20ef789628960ba1c4ebdd28ef01e",
+          "cubin_sha256": "82d6835191a6470de9bff53f921f9b8331aca75a5800cdc65c8019c9cac630fe",
+          "warps": 1,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "6d92efc0baebff9bcda35728f418618d4d83c33e86350ce210e8870b6da833a8",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "d5c39f38e6d274506d93aabb63378141b91a068c0f712462c4effbea2d0d4f16",
+          "ttgir_sha256": "9a13dcf3cbe51f851d1c8a5a778631385eb36b44c5a71f985ef4d25cb23fc1b8",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 378,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              289
+            ],
+            "memory_lines": [
+              289,
+              298,
+              403,
+              408,
+              417,
+              428,
+              446,
+              1711,
+              1712
+            ]
+          },
+          "ptx_bar_sync": 4,
+          "text_bytes": 48512
+        },
+        "base.w4": {
+          "registers": 122,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "a1ab20293ff95dd287eb0a5250311b7fd2ba3b900ef640ef8d9b28aa5ff5c92c",
+          "cubin_sha256": "849dce3c9a51ee4a2d34a38ee8102fcdb3e49da230101d7aa33b3bbf572bcaf8",
+          "warps": 4,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "5946f00f61b31df235d889f2c5d731dd4c3cc9eafc6569cf7be25adbb72d7c05",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "d5c39f38e6d274506d93aabb63378141b91a068c0f712462c4effbea2d0d4f16",
+          "ttgir_sha256": "41b11044f9dc4ac102b4ff2994d3a54c71e9045c90495882954d05014b639f4f",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 384,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              292
+            ],
+            "memory_lines": [
+              292,
+              301,
+              411,
+              421,
+              422,
+              429,
+              440,
+              458,
+              1723,
+              1724
+            ]
+          },
+          "ptx_bar_sync": 137,
+          "text_bytes": 46336
+        },
+        "prefetch.w1": {
+          "registers": 168,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "a46dca9a247f54c9767784351ea7e75fc4f914b70e5d27623ada211c91b2ab6c",
+          "cubin_sha256": "4515d4e389bac9408b4af311a8c7fde1e00504fa383fb70ceab9f63722dae54a",
+          "warps": 1,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "4c6f45fb2a463bfddd7a74eb256d715553491598334e8843fb41d45e9cdeb26a",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "d5c39f38e6d274506d93aabb63378141b91a068c0f712462c4effbea2d0d4f16",
+          "ttgir_sha256": "efcb16bfc6dd7aa1e9a8d6681e1ebe6106274d1a83912b7d005a062b0a1872eb",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 398,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_258": 393,
+                  "%diag_262": 397
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    401,
+                    420
+                  ],
+                  [
+                    401,
+                    424
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 1682,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 13,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 69,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              289,
+              393,
+              397
+            ],
+            "memory_lines": [
+              289,
+              298,
+              393,
+              397,
+              420,
+              424,
+              441,
+              450,
+              461,
+              1677,
+              1678,
+              1707,
+              1712,
+              1721,
+              1732,
+              1750,
+              3015,
+              3016
+            ]
+          },
+          "ptx_bar_sync": 8,
+          "text_bytes": 94336,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "prefetch.w4": {
+          "registers": 80,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "51e605f24453eae88037742535e91b3f00214254f36e726dc0517270288bdc37",
+          "cubin_sha256": "a71caa841acebf5877f5949d3870e2fd870b2d58abd3f3783455859ff4d10d8f",
+          "warps": 4,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "1d090ebab0380e1eaa493832ba3df96fe5a532552eab4f036b3d2b8e14742ded",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "d5c39f38e6d274506d93aabb63378141b91a068c0f712462c4effbea2d0d4f16",
+          "ttgir_sha256": "eba2082fff0d57928e7cdf6d8470ae422ba4b002bd6f76c42e58ebe20b59b8e0",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 404,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_265": 399,
+                  "%diag_269": 403
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    407,
+                    426
+                  ],
+                  [
+                    407,
+                    430
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 1694,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 15,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 69,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              292,
+              399,
+              403
+            ],
+            "memory_lines": [
+              292,
+              301,
+              399,
+              403,
+              426,
+              430,
+              454,
+              455,
+              462,
+              473,
+              1689,
+              1690,
+              1721,
+              1731,
+              1732,
+              1739,
+              1750,
+              1768,
+              3033,
+              3034
+            ]
+          },
+          "ptx_bar_sync": 273,
+          "text_bytes": 92672,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w1": {
+          "registers": 255,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "f050f33933ece5ed8d4dd336cda4b4b9d2b5c6951d0fd30c3ec6fe53b8eb9ca5",
+          "cubin_sha256": "91a63f6efb78b86be4c9677d7bb19b8288af1a5c625a264fe7465143e5a73e0d",
+          "warps": 1,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "6bd9d1df8dfd09f8095ca89b0841a2b2c5551b00c72c1d494a9b25355bde2711",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "d5c39f38e6d274506d93aabb63378141b91a068c0f712462c4effbea2d0d4f16",
+          "ttgir_sha256": "61b9ad65ce14fab98201fc1fa4bfc65d950c97a5711ac505b6124f20c33021ec",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 405,
+                "loads": 7,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_258": 395,
+                  "%diag_262": 399
+                },
+                "conditional_prologue": [
+                  382,
+                  382
+                ],
+                "conditional_reads": [
+                  [
+                    409,
+                    428
+                  ],
+                  [
+                    409,
+                    432
+                  ],
+                  [
+                    462,
+                    465
+                  ],
+                  [
+                    511,
+                    514
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 10,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 38,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              291,
+              395,
+              399
+            ],
+            "memory_lines": [
+              291,
+              300,
+              395,
+              399,
+              428,
+              432,
+              465,
+              473,
+              482,
+              493,
+              514,
+              1780,
+              1781
+            ]
+          },
+          "ptx_bar_sync": 6,
+          "text_bytes": 52352,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "e640363ddf85985e16d94e0d5596c13a27116c97b9cb72c50b0ee627b309b342",
+          "cubin_sha256": "efaa22a34b069e7ddee0c65d80770365c9099f7142a6caa52ac962b605ab6d12",
+          "warps": 4,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "7c8b34f44cbd4525116021db03dfb27a3215566f5b10e816c8ae24b67bc46e19",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "d5c39f38e6d274506d93aabb63378141b91a068c0f712462c4effbea2d0d4f16",
+          "ttgir_sha256": "323cbcd77866814fd26c334295017a1683147b26910875ebeb203b28d8d39cd8",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 411,
+                "loads": 8,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_265": 401,
+                  "%diag_269": 405
+                },
+                "conditional_prologue": [
+                  388,
+                  388
+                ],
+                "conditional_reads": [
+                  [
+                    415,
+                    434
+                  ],
+                  [
+                    415,
+                    438
+                  ],
+                  [
+                    470,
+                    473
+                  ],
+                  [
+                    523,
+                    526
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 11,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 38,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              294,
+              401,
+              405
+            ],
+            "memory_lines": [
+              294,
+              303,
+              401,
+              405,
+              434,
+              438,
+              473,
+              486,
+              487,
+              494,
+              505,
+              526,
+              1792,
+              1793
+            ]
+          },
+          "ptx_bar_sync": 145,
+          "text_bytes": 47872,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        }
+      },
+      "failures": [],
+      "alias_negative": null,
+      "validation_count": 48
+    },
+    {
+      "id": "f32_n95_k8",
+      "selection": {
+        "base": "base.w1",
+        "prefetch": "prefetch.w1",
+        "shared": "shared.w1",
+        "joint": "shared.w1"
+      },
+      "pairs": {
+        "tuned": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_baseline_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_prefetch_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "shared_tuned": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "joint": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "provider": [
+          "base.w4",
+          "prefetch.w4"
+        ],
+        "shared_provider": [
+          "base.w4",
+          "shared.w4"
+        ]
+      },
+      "screen_us": {
+        "base.w1": 30.59599921107292,
+        "prefetch.w1": 29.03199940919876,
+        "shared.w1": 27.823999524116516,
+        "base.w2": 68.340003490448,
+        "prefetch.w2": 69.78800147771835,
+        "shared.w2": 65.73600322008133,
+        "base.w4": 86.19599789381027,
+        "prefetch.w4": 86.50799840688705,
+        "shared.w4": 87.39600330591202,
+        "base.w8": 100.04399716854095,
+        "prefetch.w8": 109.04400050640106,
+        "shared.w8": 111.28000169992447
+      },
+      "paired_speedups": {
+        "tuned": [
+          1.0507565682902211,
+          1.0526967382117953,
+          1.0542201588348927
+        ],
+        "at_baseline_choice": [
+          1.0507565682902211,
+          1.0526967382117953,
+          1.0542201588348927
+        ],
+        "at_prefetch_choice": [
+          1.0507565682902211,
+          1.0526967382117953,
+          1.0542201588348927
+        ],
+        "shared_tuned": [
+          1.0877142191532336,
+          1.088964942622216,
+          1.0882479007007726
+        ],
+        "joint": [
+          1.0877142191532336,
+          1.088964942622216,
+          1.0882479007007726
+        ],
+        "provider": [
+          0.9966194809194018,
+          0.9975935339348091,
+          0.9968982359067027
+        ],
+        "shared_provider": [
+          0.9870004473519908,
+          0.9872006591292685,
+          0.9869155522438833
+        ]
+      },
+      "median_speedup": {
+        "tuned": 1.0526967382117953,
+        "at_baseline_choice": 1.0526967382117953,
+        "at_prefetch_choice": 1.0526967382117953,
+        "shared_tuned": 1.0882479007007726,
+        "joint": 1.0882479007007726,
+        "provider": 0.9968982359067027,
+        "shared_provider": 0.9870004473519908
+      },
+      "median_us": {
+        "base.w1": 30.556000769138336,
+        "base.w4": 86.13599836826324,
+        "prefetch.w1": 29.055999591946602,
+        "prefetch.w4": 86.3960012793541,
+        "shared.w1": 28.036000207066536,
+        "shared.w4": 87.3199999332428
+      },
+      "evidence": {
+        "base.w1": {
+          "registers": 154,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "954d6d21b9829dbdfec671b31a81231530df4443cb071b593dbc8c5c61cfbe37",
+          "cubin_sha256": "35a474e2786ee3bab2347f67492435e7219cf685436921dc61fc3ed10cec9754",
+          "warps": 1,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "6330e5c12d1f98c72c107999df11952e5d963b4d6571363791c4a926dfb21493",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "862a6e83628b4c0c2aea18df29ba03a5159e64ff3c08a81ced07b6696ebe77ef",
+          "ttgir_sha256": "b34705432922c3c3d7d41f088de3d0ea6548d3b961e9a22261f13e0fa01bc930",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 344,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              257
+            ],
+            "memory_lines": [
+              257,
+              266,
+              369,
+              374,
+              382,
+              396,
+              413,
+              1709,
+              1710
+            ]
+          },
+          "ptx_bar_sync": 2,
+          "text_bytes": 49792
+        },
+        "base.w4": {
+          "registers": 119,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "81f6d50d228c8ccec5c2881946847865c639034ad793dbc58b77bb61890a6f5f",
+          "cubin_sha256": "632bd0c4c3533a0c8fd4fe7c05763f1dd099fd7477092bbec544faf55bdba6ab",
+          "warps": 4,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "cee5f481ba2986edda685dab194681b7ceb5fb2b1986d7aea2a9e501b99738c5",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "862a6e83628b4c0c2aea18df29ba03a5159e64ff3c08a81ced07b6696ebe77ef",
+          "ttgir_sha256": "d1a8a68fd7598573a007d46792cf2ac1d63e424efedb1c9163fb2dc0309e13b9",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 349,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              260
+            ],
+            "memory_lines": [
+              260,
+              269,
+              382,
+              387,
+              396,
+              410,
+              428,
+              1724,
+              1725
+            ]
+          },
+          "ptx_bar_sync": 207,
+          "text_bytes": 49280
+        },
+        "prefetch.w1": {
+          "registers": 199,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "86f8f49fc4825a08357126aa489e756005b8c0bccaa7441e54c20375d9a4c26a",
+          "cubin_sha256": "7d29128aeeb877bfcbec536e5345fb93b7a9e976fdaebe52d76d4f0f78def48e",
+          "warps": 1,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "3406efa1bcbf6e37214e3ea058fa439959f70e282047a886ff36061f6eaa0ea2",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "862a6e83628b4c0c2aea18df29ba03a5159e64ff3c08a81ced07b6696ebe77ef",
+          "ttgir_sha256": "b3e1c5784e5be1fcbfe5cd99a111d208f4cd266a385c912fed50f2c22414372c",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 371,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_231": 366,
+                  "%diag_235": 370
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    374,
+                    399
+                  ],
+                  [
+                    374,
+                    403
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 1664,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 13,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 69,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              257,
+              366,
+              370
+            ],
+            "memory_lines": [
+              257,
+              266,
+              366,
+              370,
+              399,
+              403,
+              423,
+              431,
+              445,
+              1659,
+              1660,
+              1689,
+              1694,
+              1702,
+              1716,
+              1733,
+              3029,
+              3030
+            ]
+          },
+          "ptx_bar_sync": 4,
+          "text_bytes": 92928,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "prefetch.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "f27acb5167f6174f59a22876eae006154b81b8e2e98dc68dbbf51c6342238e83",
+          "cubin_sha256": "241c5a9aa6d3f8e7fe5867865b35bf3e7719d202e14a2fff83dc04d224045e52",
+          "warps": 4,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "8e7f3e2d12b9cabb7a89b59d72aac7ad27d4af028a0b9425b342de73fde0d113",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "862a6e83628b4c0c2aea18df29ba03a5159e64ff3c08a81ced07b6696ebe77ef",
+          "ttgir_sha256": "78371995c205abe4cc3d3ba19399bc6b33f6baa8e583928737f7b519967248dc",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 376,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_235": 371,
+                  "%diag_239": 375
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    379,
+                    404
+                  ],
+                  [
+                    379,
+                    408
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 1671,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 13,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 69,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              260,
+              371,
+              375
+            ],
+            "memory_lines": [
+              260,
+              269,
+              371,
+              375,
+              404,
+              408,
+              428,
+              437,
+              451,
+              1666,
+              1667,
+              1704,
+              1709,
+              1718,
+              1732,
+              1750,
+              3046,
+              3047
+            ]
+          },
+          "ptx_bar_sync": 413,
+          "text_bytes": 97280,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w1": {
+          "registers": 202,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "6dd14c6a3f6d9cc653ad0c0fe79063b19934659f62e93f4815bf2b7d63de4710",
+          "cubin_sha256": "63bc25558d73bfbb83a6b384387108e8e223d0facc845e294dc702f563770bd7",
+          "warps": 1,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "5be8521160d637d9f0c15165f6d7f685154b0a876ab8bc446a50d22342aa18b5",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "862a6e83628b4c0c2aea18df29ba03a5159e64ff3c08a81ced07b6696ebe77ef",
+          "ttgir_sha256": "db28cca742f32a2c9da490c5ca1c47d5c93b1eb61a46ef4a170e9969baaf4bd4",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 377,
+                "loads": 7,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_231": 368,
+                  "%diag_235": 372
+                },
+                "conditional_prologue": [
+                  348,
+                  348
+                ],
+                "conditional_reads": [
+                  [
+                    381,
+                    406
+                  ],
+                  [
+                    381,
+                    410
+                  ],
+                  [
+                    439,
+                    442
+                  ],
+                  [
+                    488,
+                    491
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 10,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 38,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              259,
+              368,
+              372
+            ],
+            "memory_lines": [
+              259,
+              268,
+              368,
+              372,
+              406,
+              410,
+              442,
+              449,
+              457,
+              471,
+              491,
+              1789,
+              1790
+            ]
+          },
+          "ptx_bar_sync": 2,
+          "text_bytes": 52096,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "54043775366f8cf5131e4af7547ec7eefa912cea9d0b653f4ee6341e9b2ae3ca",
+          "cubin_sha256": "61aad07566ac42a96299ae78710c10cd14b57bbc211c91b134dbf07695da1218",
+          "warps": 4,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "e7fbab2d584a1e0997b954894b43c979d9e10e58d4d87800d5f4ac8797189a67",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "862a6e83628b4c0c2aea18df29ba03a5159e64ff3c08a81ced07b6696ebe77ef",
+          "ttgir_sha256": "de6ee91e42f79d2b2cd30ad2580d6605d6b6f3a53851d2124e46e8dd8194c764",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 382,
+                "loads": 7,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_235": 373,
+                  "%diag_239": 377
+                },
+                "conditional_prologue": [
+                  353,
+                  353
+                ],
+                "conditional_reads": [
+                  [
+                    386,
+                    411
+                  ],
+                  [
+                    386,
+                    415
+                  ],
+                  [
+                    452,
+                    455
+                  ],
+                  [
+                    503,
+                    506
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 10,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 38,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              262,
+              373,
+              377
+            ],
+            "memory_lines": [
+              262,
+              271,
+              373,
+              377,
+              411,
+              415,
+              455,
+              462,
+              471,
+              485,
+              506,
+              1804,
+              1805
+            ]
+          },
+          "ptx_bar_sync": 207,
+          "text_bytes": 51200,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        }
+      },
+      "failures": [],
+      "alias_negative": null,
+      "validation_count": 48
+    },
+    {
+      "id": "f64_n128_k8",
+      "selection": {
+        "base": "base.w1",
+        "prefetch": "prefetch.w1",
+        "shared": "shared.w1",
+        "joint": "base.w1"
+      },
+      "pairs": {
+        "tuned": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_baseline_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_prefetch_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "shared_tuned": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "joint": [
+          "base.w1",
+          "base.w1"
+        ],
+        "provider": [
+          "base.w4",
+          "prefetch.w4"
+        ],
+        "shared_provider": [
+          "base.w4",
+          "shared.w4"
+        ]
+      },
+      "screen_us": {
+        "base.w1": 54.232001304626465,
+        "prefetch.w1": 54.420001804828644,
+        "shared.w1": 56.49999901652336,
+        "base.w2": 104.10399734973907,
+        "prefetch.w2": 101.72399878501892,
+        "shared.w2": 109.41199958324432,
+        "base.w4": 118.55600029230118,
+        "prefetch.w4": 115.3160035610199,
+        "shared.w4": 133.87200236320496,
+        "base.w8": 134.54799354076385,
+        "prefetch.w8": 165.55200517177582,
+        "shared.w8": 148.56399595737457
+      },
+      "paired_speedups": {
+        "tuned": [
+          0.9953707606994315,
+          0.9977985057285872,
+          0.9974353313626811
+        ],
+        "at_baseline_choice": [
+          0.9953707606994315,
+          0.9977985057285872,
+          0.9974353313626811
+        ],
+        "at_prefetch_choice": [
+          0.9953707606994315,
+          0.9977985057285872,
+          0.9974353313626811
+        ],
+        "shared_tuned": [
+          0.9609137175224612,
+          0.9617427997845851,
+          0.9609911988861316
+        ],
+        "joint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "provider": [
+          1.0178829024402671,
+          1.0191050107239048,
+          1.0175702051150854
+        ],
+        "shared_provider": [
+          0.8840091996236417,
+          0.8870928768155503,
+          0.8851873107674205
+        ]
+      },
+      "median_speedup": {
+        "tuned": 0.9974353313626811,
+        "at_baseline_choice": 0.9974353313626811,
+        "at_prefetch_choice": 0.9974353313626811,
+        "shared_tuned": 0.9609911988861316,
+        "joint": 1.0,
+        "provider": 1.0178829024402671,
+        "shared_provider": 0.8851873107674205
+      },
+      "median_us": {
+        "base.w1": 54.35999855399132,
+        "base.w4": 118.80400031805038,
+        "prefetch.w1": 54.46400120854378,
+        "prefetch.w4": 116.72800034284592,
+        "shared.w1": 56.50399997830391,
+        "shared.w4": 134.22800600528717
+      },
+      "evidence": {
+        "base.w1": {
+          "registers": 210,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "afbeeb66cd5fed11a4d2907ae7a82aa478dfdbb2085762e40fefe406a3bf6281",
+          "cubin_sha256": "6e8ed18889081cc8bb1abaa092e7d82a2a060ca04086e3e74dec781e0f0179f6",
+          "warps": 1,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "e1920c59117643ed3461272b5f24da39f020eee77b11a57f3f31ebc8849c6a65",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "5c3db2697cb19ab5f0efe4c8e5ec9d0a9838c1a815fc3915bab9be40b7c81a69",
+          "ttgir_sha256": "4a12b8076203ad7e24c2050ad81398a04e5f1394f916d1a9005ed1d558596943",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 264,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 18,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              203
+            ],
+            "memory_lines": [
+              203,
+              212,
+              293,
+              303,
+              304,
+              311,
+              322,
+              340,
+              981,
+              982
+            ]
+          },
+          "ptx_bar_sync": 1,
+          "text_bytes": 39040
+        },
+        "base.w4": {
+          "registers": 126,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "5657017a6ae350eb6296696092075d6436e26be04e2acf8806d734bc99ed1ab8",
+          "cubin_sha256": "9a7296dbf00ea3b5224138780b5cc3fe764a1a90a0658f6cb408e9ca4e2bcbaa",
+          "warps": 4,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "21eaebe2db07dc578a250287e5728af0ac0040ef77600925277509b1361617ae",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "5c3db2697cb19ab5f0efe4c8e5ec9d0a9838c1a815fc3915bab9be40b7c81a69",
+          "ttgir_sha256": "4f6f8c24c14cdf1fc221fbc36d1dd21f9c92ee23f8d889507a29cef9d8f640c3",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 261,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 18,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              201
+            ],
+            "memory_lines": [
+              201,
+              210,
+              288,
+              298,
+              299,
+              306,
+              317,
+              335,
+              976,
+              977
+            ]
+          },
+          "ptx_bar_sync": 75,
+          "text_bytes": 32384
+        },
+        "prefetch.w1": {
+          "registers": 226,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "5c0ab1db9569f2787dc8b8bbb1eb710a0cae0745cf1d8bec962f211efb7f6d6e",
+          "cubin_sha256": "af0dbe69bf587251ca7fe6463b1d7497acd4e0e00b11efba6a4877eedcf0e865",
+          "warps": 1,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "6f677719f030d7fe24b6d41e06eeb631101614e8907fb467ea7802fba9b0dfc7",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "5c3db2697cb19ab5f0efe4c8e5ec9d0a9838c1a815fc3915bab9be40b7c81a69",
+          "ttgir_sha256": "4942e2d94c13d8a22c5f32eae1f63cc40b4e2fc35981fc28ee3e4773f192dbcf",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 284,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_157": 279,
+                  "%diag_161": 283
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    287,
+                    306
+                  ],
+                  [
+                    287,
+                    310
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 984,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 15,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 37,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              203,
+              279,
+              283
+            ],
+            "memory_lines": [
+              203,
+              212,
+              279,
+              283,
+              306,
+              310,
+              336,
+              337,
+              344,
+              355,
+              979,
+              980,
+              1013,
+              1023,
+              1024,
+              1031,
+              1042,
+              1060,
+              1701,
+              1702
+            ]
+          },
+          "ptx_bar_sync": 2,
+          "text_bytes": 69248,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "prefetch.w4": {
+          "registers": 120,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "7ca4a4f6aedf66241afbc5ef7b57c14cefc056201cac42673593b0e5a6a38fea",
+          "cubin_sha256": "87d9c39ff0e4b5dbbd2d5405c86342bfe0d465e9ff8366acc0f7957bc08dc742",
+          "warps": 4,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "fd04ee5b193c65dc58e1e9df734cb0233bfd33679d27e668780bd2220d587054",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "5c3db2697cb19ab5f0efe4c8e5ec9d0a9838c1a815fc3915bab9be40b7c81a69",
+          "ttgir_sha256": "9a25a6587bbd4c1ce89516508bed31e7febd77ca21e3504db5c7060c62ed8e78",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 281,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_156": 276,
+                  "%diag_160": 280
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    284,
+                    303
+                  ],
+                  [
+                    284,
+                    307
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 979,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 15,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 37,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              201,
+              276,
+              280
+            ],
+            "memory_lines": [
+              201,
+              210,
+              276,
+              280,
+              303,
+              307,
+              331,
+              332,
+              339,
+              350,
+              974,
+              975,
+              1006,
+              1016,
+              1017,
+              1024,
+              1035,
+              1053,
+              1694,
+              1695
+            ]
+          },
+          "ptx_bar_sync": 149,
+          "text_bytes": 61952,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w1": {
+          "registers": 242,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "89239cea615f5f29fb0a0528a7b6261ecff1f5a7f76b2c8cce717e48806409f2",
+          "cubin_sha256": "1d51a6157bd813cec0d5f498e9c6145b851f06fb06c14823bdfc5dd65959544f",
+          "warps": 1,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "8b83f9b4e59a873476af06e07d063451b511f007518eb0db3d42cd92ecafd6b4",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "5c3db2697cb19ab5f0efe4c8e5ec9d0a9838c1a815fc3915bab9be40b7c81a69",
+          "ttgir_sha256": "fe309bbdee7b153b607b160e0ab1b86f4fb8e7859b1d3a45487135fae6186c5c",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 291,
+                "loads": 8,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_157": 281,
+                  "%diag_161": 285
+                },
+                "conditional_prologue": [
+                  268,
+                  268
+                ],
+                "conditional_reads": [
+                  [
+                    295,
+                    314
+                  ],
+                  [
+                    295,
+                    318
+                  ],
+                  [
+                    352,
+                    355
+                  ],
+                  [
+                    405,
+                    408
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 11,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 22,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              205,
+              281,
+              285
+            ],
+            "memory_lines": [
+              205,
+              214,
+              281,
+              285,
+              314,
+              318,
+              355,
+              368,
+              369,
+              376,
+              387,
+              408,
+              1050,
+              1051
+            ]
+          },
+          "ptx_bar_sync": 1,
+          "text_bytes": 42240,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w4": {
+          "registers": 142,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "92f32abf43f0e96cf6c25ed3d70f1c85b9160d3acf4d136ae3514b0582ec8f4a",
+          "cubin_sha256": "20667cf9e81f822caab36d41fec67c79eae518b17e9b9d31e73c01833ba86f67",
+          "warps": 4,
+          "grid": [
+            256,
+            24,
+            1
+          ],
+          "hash": "25a4c2e057d93bf833cff356d70635e4c6887f44c46fe6bd69f9a227deb468b3",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "5c3db2697cb19ab5f0efe4c8e5ec9d0a9838c1a815fc3915bab9be40b7c81a69",
+          "ttgir_sha256": "c952d67a037fe266cb0d5cff313d1ed73e70a3e612ce9568aeb25569dc26ecaf",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 288,
+                "loads": 8,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_156": 278,
+                  "%diag_160": 282
+                },
+                "conditional_prologue": [
+                  265,
+                  265
+                ],
+                "conditional_reads": [
+                  [
+                    292,
+                    311
+                  ],
+                  [
+                    292,
+                    315
+                  ],
+                  [
+                    347,
+                    350
+                  ],
+                  [
+                    400,
+                    403
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 11,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 22,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              203,
+              278,
+              282
+            ],
+            "memory_lines": [
+              203,
+              212,
+              278,
+              282,
+              311,
+              315,
+              350,
+              363,
+              364,
+              371,
+              382,
+              403,
+              1045,
+              1046
+            ]
+          },
+          "ptx_bar_sync": 79,
+          "text_bytes": 33408,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        }
+      },
+      "failures": [],
+      "alias_negative": null,
+      "validation_count": 48
+    },
+    {
+      "id": "f32_n128_k1",
+      "selection": {
+        "base": "base.w1",
+        "prefetch": "prefetch.w1",
+        "shared": "shared.w1",
+        "joint": "shared.w1"
+      },
+      "pairs": {
+        "tuned": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_baseline_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_prefetch_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "shared_tuned": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "joint": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "provider": [
+          "base.w4",
+          "prefetch.w4"
+        ],
+        "shared_provider": [
+          "base.w4",
+          "shared.w4"
+        ]
+      },
+      "screen_us": {
+        "base.w1": 20.99199965596199,
+        "prefetch.w1": 20.99199965596199,
+        "shared.w1": 20.927999168634415,
+        "base.w2": 23.679999634623528,
+        "prefetch.w2": 23.6200001090765,
+        "shared.w2": 23.631999269127846,
+        "base.w4": 21.131999790668488,
+        "prefetch.w4": 21.07200026512146,
+        "shared.w4": 21.091999486088753,
+        "base.w8": 24.375999346375465,
+        "prefetch.w8": 24.351999163627625,
+        "shared.w8": 24.507999420166016
+      },
+      "paired_speedups": {
+        "tuned": [
+          1.0013389097487362,
+          0.9963608672555827,
+          1.0024903957362554
+        ],
+        "at_baseline_choice": [
+          1.0013389097487362,
+          0.9963608672555827,
+          1.0024903957362554
+        ],
+        "at_prefetch_choice": [
+          1.0013389097487362,
+          0.9963608672555827,
+          1.0024903957362554
+        ],
+        "shared_tuned": [
+          1.0032362261597918,
+          0.9996164144260328,
+          1.003076946497757
+        ],
+        "joint": [
+          1.0032362261597918,
+          0.9996164144260328,
+          1.003076946497757
+        ],
+        "provider": [
+          1.0022731751396323,
+          0.999622424918162,
+          0.9988638428775382
+        ],
+        "shared_provider": [
+          1.0022744676051207,
+          1.0,
+          0.9967784921486611
+        ]
+      },
+      "median_speedup": {
+        "tuned": 1.0013389097487362,
+        "at_baseline_choice": 1.0013389097487362,
+        "at_prefetch_choice": 1.0013389097487362,
+        "shared_tuned": 1.003076946497757,
+        "joint": 1.003076946497757,
+        "provider": 0.999622424918162,
+        "shared_provider": 1.0
+      },
+      "median_us": {
+        "base.w1": 20.932000130414963,
+        "base.w4": 21.112000569701195,
+        "prefetch.w1": 20.924000069499016,
+        "prefetch.w4": 21.083999425172806,
+        "shared.w1": 20.880000665783882,
+        "shared.w4": 21.091999486088753
+      },
+      "evidence": {
+        "base.w1": {
+          "registers": 132,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "7ed99958e6892911d02126d66a211da05d1d1437e8cf806caad5ace50536152c",
+          "cubin_sha256": "b4ffc54f7e9134471f0f71ad3893ea050851092c1674183daea89bcea8e83a95",
+          "warps": 1,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "eda20fb5b37c808b9cb687a6983afc73e3330bf4b974ca1c221325f81865aaed",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c5267c32829653c4bb36e31415af33317c0fb92abc447a50f0be261caf15d393",
+          "ttgir_sha256": "08375b81e626d144ccfcedd8b76ade67aabeee8543f1754e4cc9952cf87cabcd",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 377,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              288
+            ],
+            "memory_lines": [
+              288,
+              297,
+              402,
+              406,
+              415,
+              426,
+              444,
+              1709,
+              1710
+            ]
+          },
+          "ptx_bar_sync": 4,
+          "text_bytes": 48384
+        },
+        "base.w4": {
+          "registers": 122,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "54ffcea679fd0a00f990097936ca3f329b88d75e1424813d7595112e1b77a2d3",
+          "cubin_sha256": "332d85a57e4c216089033e9713829a97c6f1cfcfddb913648d800561c58d25d1",
+          "warps": 4,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "568f3fdd6f8846bfc24a896c23a03c30f90516fbdde01508793c3d5f20ac7086",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c5267c32829653c4bb36e31415af33317c0fb92abc447a50f0be261caf15d393",
+          "ttgir_sha256": "38f6615a66db7cfe212aee85c4d34b8e2186dd18de9009b2ff9d4d472da0bbb5",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 383,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              291
+            ],
+            "memory_lines": [
+              291,
+              300,
+              410,
+              418,
+              419,
+              426,
+              437,
+              455,
+              1720,
+              1721
+            ]
+          },
+          "ptx_bar_sync": 137,
+          "text_bytes": 46208
+        },
+        "prefetch.w1": {
+          "registers": 132,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "7ed99958e6892911d02126d66a211da05d1d1437e8cf806caad5ace50536152c",
+          "cubin_sha256": "b4ffc54f7e9134471f0f71ad3893ea050851092c1674183daea89bcea8e83a95",
+          "warps": 1,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "6c3e1ca50497243a36cf1cdb81ed3b34d72a12da43863bfcbefff39b527b6ae0",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c5267c32829653c4bb36e31415af33317c0fb92abc447a50f0be261caf15d393",
+          "ttgir_sha256": "08375b81e626d144ccfcedd8b76ade67aabeee8543f1754e4cc9952cf87cabcd",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 377,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              288
+            ],
+            "memory_lines": [
+              288,
+              297,
+              402,
+              406,
+              415,
+              426,
+              444,
+              1709,
+              1710
+            ]
+          },
+          "ptx_bar_sync": 4,
+          "text_bytes": 48384,
+          "same_cubin_as_base": true,
+          "same_ttgir_as_base": true
+        },
+        "prefetch.w4": {
+          "registers": 122,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "54ffcea679fd0a00f990097936ca3f329b88d75e1424813d7595112e1b77a2d3",
+          "cubin_sha256": "332d85a57e4c216089033e9713829a97c6f1cfcfddb913648d800561c58d25d1",
+          "warps": 4,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "6ba29c3265dbb7bc0c5d238efeb0076b5fadd2e4b49593782d5aa518d72321f8",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c5267c32829653c4bb36e31415af33317c0fb92abc447a50f0be261caf15d393",
+          "ttgir_sha256": "38f6615a66db7cfe212aee85c4d34b8e2186dd18de9009b2ff9d4d472da0bbb5",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 383,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              291
+            ],
+            "memory_lines": [
+              291,
+              300,
+              410,
+              418,
+              419,
+              426,
+              437,
+              455,
+              1720,
+              1721
+            ]
+          },
+          "ptx_bar_sync": 137,
+          "text_bytes": 46208,
+          "same_cubin_as_base": true,
+          "same_ttgir_as_base": true
+        },
+        "shared.w1": {
+          "registers": 132,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "7ed99958e6892911d02126d66a211da05d1d1437e8cf806caad5ace50536152c",
+          "cubin_sha256": "b4ffc54f7e9134471f0f71ad3893ea050851092c1674183daea89bcea8e83a95",
+          "warps": 1,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "4b447e168f6c7332da0d4b23d4dcbf318d5ce2c40747902dcd35dcef5af116bd",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "c5267c32829653c4bb36e31415af33317c0fb92abc447a50f0be261caf15d393",
+          "ttgir_sha256": "08375b81e626d144ccfcedd8b76ade67aabeee8543f1754e4cc9952cf87cabcd",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 377,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              288
+            ],
+            "memory_lines": [
+              288,
+              297,
+              402,
+              406,
+              415,
+              426,
+              444,
+              1709,
+              1710
+            ]
+          },
+          "ptx_bar_sync": 4,
+          "text_bytes": 48384,
+          "same_cubin_as_base": true,
+          "same_ttgir_as_base": true
+        },
+        "shared.w4": {
+          "registers": 122,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "54ffcea679fd0a00f990097936ca3f329b88d75e1424813d7595112e1b77a2d3",
+          "cubin_sha256": "332d85a57e4c216089033e9713829a97c6f1cfcfddb913648d800561c58d25d1",
+          "warps": 4,
+          "grid": [
+            256,
+            17,
+            1
+          ],
+          "hash": "aa11107ab66359b52f7cf2613b091d06670fafe5df27ec395e3bdbe87b6e5acf",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "c5267c32829653c4bb36e31415af33317c0fb92abc447a50f0be261caf15d393",
+          "ttgir_sha256": "38f6615a66db7cfe212aee85c4d34b8e2186dd18de9009b2ff9d4d472da0bbb5",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 383,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              291
+            ],
+            "memory_lines": [
+              291,
+              300,
+              410,
+              418,
+              419,
+              426,
+              437,
+              455,
+              1720,
+              1721
+            ]
+          },
+          "ptx_bar_sync": 137,
+          "text_bytes": 46208,
+          "same_cubin_as_base": true,
+          "same_ttgir_as_base": true
+        }
+      },
+      "failures": [],
+      "alias_negative": {
+        "base.w1": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "prefetch.w1": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "shared.w1": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "base.w2": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "prefetch.w2": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "shared.w2": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "base.w4": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "prefetch.w4": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "shared.w4": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "base.w8": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "prefetch.w8": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        },
+        "shared.w8": {
+          "grid": [
+            1,
+            17,
+            1
+          ],
+          "last": 3.0,
+          "exact": true
+        }
+      },
+      "validation_count": 48
+    },
+    {
+      "id": "f32_n128_k2",
+      "selection": {
+        "base": "base.w1",
+        "prefetch": "prefetch.w1",
+        "shared": "shared.w1",
+        "joint": "prefetch.w1"
+      },
+      "pairs": {
+        "tuned": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_baseline_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_prefetch_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "shared_tuned": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "joint": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "provider": [
+          "base.w4",
+          "prefetch.w4"
+        ],
+        "shared_provider": [
+          "base.w4",
+          "shared.w4"
+        ]
+      },
+      "screen_us": {
+        "base.w1": 21.536000072956085,
+        "prefetch.w1": 21.04800008237362,
+        "shared.w1": 21.60000056028366,
+        "base.w2": 34.88000109791756,
+        "prefetch.w2": 29.64000031352043,
+        "shared.w2": 26.839999482035637,
+        "base.w4": 27.036000043153763,
+        "prefetch.w4": 31.4520001411438,
+        "shared.w4": 27.775999158620834,
+        "base.w8": 39.24800083041191,
+        "prefetch.w8": 29.61999922990799,
+        "shared.w8": 39.62799906730652
+      },
+      "paired_speedups": {
+        "tuned": [
+          1.0197755953650633,
+          1.0203036270595682,
+          1.0226236135953266
+        ],
+        "at_baseline_choice": [
+          1.0197755953650633,
+          1.0203036270595682,
+          1.0226236135953266
+        ],
+        "at_prefetch_choice": [
+          1.0197755953650633,
+          1.0203036270595682,
+          1.0226236135953266
+        ],
+        "shared_tuned": [
+          0.9987058937877306,
+          1.0046677416174445,
+          0.9985168593296325
+        ],
+        "joint": [
+          1.0197755953650633,
+          1.0203036270595682,
+          1.0226236135953266
+        ],
+        "provider": [
+          0.8606870032279924,
+          0.8631391707746183,
+          0.8627776833985739
+        ],
+        "shared_provider": [
+          0.9743515247420796,
+          0.9742341868301578,
+          0.9752944678943528
+        ]
+      },
+      "median_speedup": {
+        "tuned": 1.0203036270595682,
+        "at_baseline_choice": 1.0203036270595682,
+        "at_prefetch_choice": 1.0203036270595682,
+        "shared_tuned": 0.9987058937877306,
+        "joint": 1.0203036270595682,
+        "provider": 0.8627776833985739,
+        "shared_provider": 0.9743515247420796
+      },
+      "median_us": {
+        "base.w1": 21.563999354839325,
+        "base.w4": 27.087999507784843,
+        "prefetch.w1": 21.107999607920647,
+        "prefetch.w4": 31.36799857020378,
+        "shared.w1": 21.536000072956085,
+        "shared.w4": 27.780000120401382
+      },
+      "evidence": {
+        "base.w1": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "c372f75be833278bc1d7772e9bffda2d23fcbc61a81e6317e23da390a8895658",
+          "cubin_sha256": "48fba335bc0e7ba24cb9c128326364470b4adcc049d4df628f35343ccd626265",
+          "warps": 1,
+          "grid": [
+            256,
+            18,
+            1
+          ],
+          "hash": "c556890a679b7ab5ab979f27173d9fb0d2c97ca1f8954ac639fc0d0b6481f728",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c2df82c3ee74decaf61418dd3fd7e78e62bcb354c762556a41edbcc2f2eb8979",
+          "ttgir_sha256": "320d69977854eca764ab349b63e2d332232bc85dcafbddadfe09624251a3a906",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 377,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 6,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              288
+            ],
+            "memory_lines": [
+              288,
+              297,
+              402,
+              407,
+              416,
+              427,
+              445,
+              1710,
+              1711
+            ]
+          },
+          "ptx_bar_sync": 4,
+          "text_bytes": 48512
+        },
+        "base.w4": {
+          "registers": 122,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "bee5fbabfecdfa081927373bc666e712405c6df2df5e6da7582fe692d26c9e0e",
+          "cubin_sha256": "9b0d90e6e79c970c4fbd40ea2442592fdab4169fcfb0561d9ae9cdaa97f256dc",
+          "warps": 4,
+          "grid": [
+            256,
+            18,
+            1
+          ],
+          "hash": "73e24de28b19c19cf5a173e95d22c224b530f54fb771f450443f254ca93eff0c",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c2df82c3ee74decaf61418dd3fd7e78e62bcb354c762556a41edbcc2f2eb8979",
+          "ttgir_sha256": "c5c7cfee87517712186ada29d700b07aa151a3f0337564930bbac9d00aa9d2b4",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 383,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 34,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              291
+            ],
+            "memory_lines": [
+              291,
+              300,
+              410,
+              420,
+              421,
+              428,
+              439,
+              457,
+              1722,
+              1723
+            ]
+          },
+          "ptx_bar_sync": 137,
+          "text_bytes": 46336
+        },
+        "prefetch.w1": {
+          "registers": 168,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "94d23fe055461f263d0a19eef50f60d5da1ab9cd4fd58eecf88becdf07d3d4a5",
+          "cubin_sha256": "fde9877b597ecc3a142c6be3d2df55ecba98d211621ee1f4466d5724ea428770",
+          "warps": 1,
+          "grid": [
+            256,
+            18,
+            1
+          ],
+          "hash": "2ce9725718cff894344274a025e832a43037a659eaae90e8b866cb603b619003",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c2df82c3ee74decaf61418dd3fd7e78e62bcb354c762556a41edbcc2f2eb8979",
+          "ttgir_sha256": "1a5b5495f513c8702a69f3911067cb8865337d728e9a29b0553faa3f124e79a2",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 397,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_258": 392,
+                  "%diag_262": 396
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    400,
+                    419
+                  ],
+                  [
+                    400,
+                    423
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 1681,
+                "loads": 5,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 13,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 69,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              288,
+              392,
+              396
+            ],
+            "memory_lines": [
+              288,
+              297,
+              392,
+              396,
+              419,
+              423,
+              440,
+              449,
+              460,
+              1676,
+              1677,
+              1706,
+              1711,
+              1720,
+              1731,
+              1749,
+              3014,
+              3015
+            ]
+          },
+          "ptx_bar_sync": 8,
+          "text_bytes": 94336,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "prefetch.w4": {
+          "registers": 80,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "e95a4c474e923e99a31116df4a0366677ff9d64cc1dda3ea338922740825b909",
+          "cubin_sha256": "4a2cb6640f48578a88f1c05b15d81fb5189ba2ec34de1d2082d17ddfc62cbce6",
+          "warps": 4,
+          "grid": [
+            256,
+            18,
+            1
+          ],
+          "hash": "0a42dacd3ff64b2e45346c3ed83f49543a60e44e964229d0712b159170e4110e",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "c2df82c3ee74decaf61418dd3fd7e78e62bcb354c762556a41edbcc2f2eb8979",
+          "ttgir_sha256": "fa57952b10102b21b618e6cdd9f60c7f4fd00749b2f395e627d0537325c9b6be",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 403,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_265": 398,
+                  "%diag_269": 402
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    406,
+                    425
+                  ],
+                  [
+                    406,
+                    429
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 1693,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 15,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 69,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              291,
+              398,
+              402
+            ],
+            "memory_lines": [
+              291,
+              300,
+              398,
+              402,
+              425,
+              429,
+              453,
+              454,
+              461,
+              472,
+              1688,
+              1689,
+              1720,
+              1730,
+              1731,
+              1738,
+              1749,
+              1767,
+              3032,
+              3033
+            ]
+          },
+          "ptx_bar_sync": 273,
+          "text_bytes": 92672,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w1": {
+          "registers": 255,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "49ccc9dcea13ce8538d6b3fd3429897793bc9032123a0e4a24017c7429d1ab50",
+          "cubin_sha256": "aae609eb91d31cb9e3a377b6b82c1e3a20526fcfb9ab161cde527013f034f12f",
+          "warps": 1,
+          "grid": [
+            256,
+            18,
+            1
+          ],
+          "hash": "5310a50991c0ddc7a586bdb806374a728baf15d56a4c382925a09f198c40ef48",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "c2df82c3ee74decaf61418dd3fd7e78e62bcb354c762556a41edbcc2f2eb8979",
+          "ttgir_sha256": "a4899690a8a486076137163a2697776b4698307982642eb770f93205d3540da0",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 404,
+                "loads": 7,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_258": 394,
+                  "%diag_262": 398
+                },
+                "conditional_prologue": [
+                  381,
+                  381
+                ],
+                "conditional_reads": [
+                  [
+                    408,
+                    427
+                  ],
+                  [
+                    408,
+                    431
+                  ],
+                  [
+                    461,
+                    464
+                  ],
+                  [
+                    510,
+                    513
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 10,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 38,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              290,
+              394,
+              398
+            ],
+            "memory_lines": [
+              290,
+              299,
+              394,
+              398,
+              427,
+              431,
+              464,
+              472,
+              481,
+              492,
+              513,
+              1779,
+              1780
+            ]
+          },
+          "ptx_bar_sync": 6,
+          "text_bytes": 52352,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 4096,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "a12bac9111c28b5087568f2050a20eb06fdc5c2cedc7aa6dc9ee22c54f6a4409",
+          "cubin_sha256": "e136a9f06096af8a759b4d3cfe8732ed76820f0c75b675e4bc47a04b19c5c5ef",
+          "warps": 4,
+          "grid": [
+            256,
+            18,
+            1
+          ],
+          "hash": "64f816ace89fac4bcd2577aa7e502d1ad25eec9a8693387cb291b829fbf82190",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "c2df82c3ee74decaf61418dd3fd7e78e62bcb354c762556a41edbcc2f2eb8979",
+          "ttgir_sha256": "9172a6568011324a55709acab86e76d6af27fee2a9d54bb33bd37302e70e9666",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 410,
+                "loads": 8,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_265": 400,
+                  "%diag_269": 404
+                },
+                "conditional_prologue": [
+                  387,
+                  387
+                ],
+                "conditional_reads": [
+                  [
+                    414,
+                    433
+                  ],
+                  [
+                    414,
+                    437
+                  ],
+                  [
+                    469,
+                    472
+                  ],
+                  [
+                    522,
+                    525
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 11,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 38,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              293,
+              400,
+              404
+            ],
+            "memory_lines": [
+              293,
+              302,
+              400,
+              404,
+              433,
+              437,
+              472,
+              485,
+              486,
+              493,
+              504,
+              525,
+              1791,
+              1792
+            ]
+          },
+          "ptx_bar_sync": 145,
+          "text_bytes": 47872,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        }
+      },
+      "failures": [],
+      "alias_negative": null,
+      "validation_count": 48
+    },
+    {
+      "id": "f64_n95_k2",
+      "selection": {
+        "base": "base.w1",
+        "prefetch": "prefetch.w1",
+        "shared": "shared.w1",
+        "joint": "prefetch.w1"
+      },
+      "pairs": {
+        "tuned": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_baseline_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "at_prefetch_choice": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "shared_tuned": [
+          "base.w1",
+          "shared.w1"
+        ],
+        "joint": [
+          "base.w1",
+          "prefetch.w1"
+        ],
+        "provider": [
+          "base.w4",
+          "prefetch.w4"
+        ],
+        "shared_provider": [
+          "base.w4",
+          "shared.w4"
+        ]
+      },
+      "screen_us": {
+        "base.w1": 19.58799920976162,
+        "prefetch.w1": 18.959999084472656,
+        "shared.w1": 19.303999841213226,
+        "base.w2": 28.248000890016556,
+        "prefetch.w2": 27.92000025510788,
+        "shared.w2": 27.68000029027462,
+        "base.w4": 33.04800018668175,
+        "prefetch.w4": 32.83600136637688,
+        "shared.w4": 32.9120010137558,
+        "base.w8": 45.7880012691021,
+        "prefetch.w8": 70.33199816942215,
+        "shared.w8": 45.61600089073181
+      },
+      "paired_speedups": {
+        "tuned": [
+          1.0385343779416378,
+          1.048249430623673,
+          1.0389747955025856
+        ],
+        "at_baseline_choice": [
+          1.0385343779416378,
+          1.048249430623673,
+          1.0389747955025856
+        ],
+        "at_prefetch_choice": [
+          1.0385343779416378,
+          1.048249430623673,
+          1.0389747955025856
+        ],
+        "shared_tuned": [
+          1.015343070606916,
+          1.0248382820820805,
+          1.019538512346267
+        ],
+        "joint": [
+          1.0385343779416378,
+          1.048249430623673,
+          1.0389747955025856
+        ],
+        "provider": [
+          1.0079316410347443,
+          1.0056029094473093,
+          1.0106734749607806
+        ],
+        "shared_provider": [
+          1.008657404468463,
+          1.0107435811110812,
+          1.012244492088205
+        ]
+      },
+      "median_speedup": {
+        "tuned": 1.0389747955025856,
+        "at_baseline_choice": 1.0389747955025856,
+        "at_prefetch_choice": 1.0389747955025856,
+        "shared_tuned": 1.019538512346267,
+        "joint": 1.0389747955025856,
+        "provider": 1.0079316410347443,
+        "shared_provider": 1.0107435811110812
+      },
+      "median_us": {
+        "base.w1": 19.61600035429001,
+        "base.w4": 33.02399814128876,
+        "prefetch.w1": 18.81599985063076,
+        "prefetch.w4": 32.708000391721725,
+        "shared.w1": 19.260000437498093,
+        "shared.w4": 32.66799822449684
+      },
+      "evidence": {
+        "base.w1": {
+          "registers": 156,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "fc540f78e3dc189169b07b78d1a5b417c7713c05f2b8ec510042c90dd0103497",
+          "cubin_sha256": "f01c429b72c9850d8ba769ec181d24319c457f9ffc62711a21ad0ef11c78a8a2",
+          "warps": 1,
+          "grid": [
+            256,
+            11,
+            1
+          ],
+          "hash": "fdec77606cc3f90a9d35a54a764980941947f4df8bdc5ed325aa4465100d9f96",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "1b5f6fc2b649b7b6c01dbb4136c842b39904bf72d2d97ae994240d6a1f7e4148",
+          "ttgir_sha256": "e4d702c674a40a84b531462d8371be735eb90fbca663f35f874b8fe23a14fadf",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 247,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 18,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              188
+            ],
+            "memory_lines": [
+              188,
+              197,
+              280,
+              290,
+              291,
+              298,
+              312,
+              330,
+              986,
+              987
+            ]
+          },
+          "ptx_bar_sync": 1,
+          "text_bytes": 41088
+        },
+        "base.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "aaa4359c5c0278c9a2f7b0f64e67b1f9b709369b07789c147d672914c9dcdaf4",
+          "cubin_sha256": "b99934fb49b7ba12da1517e627dcd5f202a9aa4e0746618f436efd872e69d8e5",
+          "warps": 4,
+          "grid": [
+            256,
+            11,
+            1
+          ],
+          "hash": "2ce2ff2d0fa09d829bdba386cb3db585ded48ce8a65661ff024807af5b763ad1",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "1b5f6fc2b649b7b6c01dbb4136c842b39904bf72d2d97ae994240d6a1f7e4148",
+          "ttgir_sha256": "3de3246ee03b63362579268f9768a3f78808e985d17fec6079816ee6a57ad2a3",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 248,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 7,
+            "total_stores": 2,
+            "carried_loads": 0,
+            "barriers": 1,
+            "ifs": 18,
+            "grid_y_queries": 0,
+            "load_lines_outside_loops": [
+              189
+            ],
+            "memory_lines": [
+              189,
+              198,
+              281,
+              291,
+              292,
+              299,
+              313,
+              331,
+              987,
+              988
+            ]
+          },
+          "ptx_bar_sync": 107,
+          "text_bytes": 34944
+        },
+        "prefetch.w1": {
+          "registers": 206,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "25ccf5d39c3d25f4b9417f859b8af5fedc918b0b78f510094c921a5297392fda",
+          "cubin_sha256": "e7379ecaab7ea72d5a9f8deaf754925d9490ea86d7f9f764fe444cd129a6ffc5",
+          "warps": 1,
+          "grid": [
+            256,
+            11,
+            1
+          ],
+          "hash": "17e39a8cc9598d8357fd5e9af6feb9e25ae6c450e8c911f8ac4f77857c79703a",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "1b5f6fc2b649b7b6c01dbb4136c842b39904bf72d2d97ae994240d6a1f7e4148",
+          "ttgir_sha256": "f569c98b24c97734bc57bcb1e9b5321e8022672d786df1a4036a60d2345346c5",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 274,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_148": 269,
+                  "%diag_152": 273
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    277,
+                    302
+                  ],
+                  [
+                    277,
+                    306
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 984,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 15,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 37,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              188,
+              269,
+              273
+            ],
+            "memory_lines": [
+              188,
+              197,
+              269,
+              273,
+              302,
+              306,
+              334,
+              335,
+              342,
+              356,
+              979,
+              980,
+              1017,
+              1027,
+              1028,
+              1035,
+              1049,
+              1067,
+              1723,
+              1724
+            ]
+          },
+          "ptx_bar_sync": 2,
+          "text_bytes": 71424,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "prefetch.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "fcf5c8c062669cc1d32796e88a281654ab64fa702dac3621d178486eb955da80",
+          "cubin_sha256": "8e2f45845898be26806c2077c980a45cdb08a59c2969adfd1a49bc2fc324c862",
+          "warps": 4,
+          "grid": [
+            256,
+            11,
+            1
+          ],
+          "hash": "c41979ea45b8d3dcafb7f70753268f1fd20cb739f8fa2d7d6730c7e2f6cae859",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": false,
+          "ttir_sha256": "1b5f6fc2b649b7b6c01dbb4136c842b39904bf72d2d97ae994240d6a1f7e4148",
+          "ttgir_sha256": "212f0802ba2202ee968751a7d750819d6e0a7261ad9114d0baf15b5463682fdc",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 275,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_148": 270,
+                  "%diag_152": 274
+                },
+                "conditional_prologue": [],
+                "conditional_reads": [
+                  [
+                    278,
+                    303
+                  ],
+                  [
+                    278,
+                    307
+                  ]
+                ],
+                "async_copies": 0
+              },
+              {
+                "line": 985,
+                "loads": 6,
+                "stores": 1,
+                "iter_args": false,
+                "barriers": 1,
+                "carried_loads": 0,
+                "prologue_loads": {},
+                "conditional_prologue": [],
+                "conditional_reads": [],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 15,
+            "total_stores": 3,
+            "carried_loads": 2,
+            "barriers": 2,
+            "ifs": 37,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              189,
+              270,
+              274
+            ],
+            "memory_lines": [
+              189,
+              198,
+              270,
+              274,
+              303,
+              307,
+              335,
+              336,
+              343,
+              357,
+              980,
+              981,
+              1018,
+              1028,
+              1029,
+              1036,
+              1050,
+              1068,
+              1724,
+              1725
+            ]
+          },
+          "ptx_bar_sync": 213,
+          "text_bytes": 65792,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w1": {
+          "registers": 208,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "6142bd3e6ef75e8ece93cb72ebf5b5e16b400a78da04a682ed7ac1b427e7859d",
+          "cubin_sha256": "05dbf9c133508fe33e6ca2bc7d0962d1b9f0d39feef3a44678e59822df218664",
+          "warps": 1,
+          "grid": [
+            256,
+            11,
+            1
+          ],
+          "hash": "b433f5f4575552f7b902f49501ed8d26ffcdc274def07ed3b9b25303f0f9de9d",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "1b5f6fc2b649b7b6c01dbb4136c842b39904bf72d2d97ae994240d6a1f7e4148",
+          "ttgir_sha256": "6b1859fd125b4142503139a03c77320bda81157f1323870fe2dba67b47ca8fd9",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 280,
+                "loads": 8,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_148": 271,
+                  "%diag_152": 275
+                },
+                "conditional_prologue": [
+                  251,
+                  251
+                ],
+                "conditional_reads": [
+                  [
+                    284,
+                    309
+                  ],
+                  [
+                    284,
+                    313
+                  ],
+                  [
+                    350,
+                    353
+                  ],
+                  [
+                    405,
+                    408
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 11,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 22,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              190,
+              271,
+              275
+            ],
+            "memory_lines": [
+              190,
+              199,
+              271,
+              275,
+              309,
+              313,
+              353,
+              365,
+              366,
+              373,
+              387,
+              408,
+              1066,
+              1067
+            ]
+          },
+          "ptx_bar_sync": 1,
+          "text_bytes": 43008,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        },
+        "shared.w4": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 8192,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "77519abc17926caae425e2e241bc345f8523315f2ce465ef76e883cf6525fef8",
+          "cubin_sha256": "10e71c93b350a4a1379270fd0b57b04a46fe376ab62d3102c6a58068a746a6bb",
+          "warps": 4,
+          "grid": [
+            256,
+            11,
+            1
+          ],
+          "hash": "1c500a9b560b5846d7ffce1e5698213f19e12a1c519b98069e7e6b60bb036ee3",
+          "drf_prefetch_max_regs": 0,
+          "drf_prefetch_shared_body": true,
+          "ttir_sha256": "1b5f6fc2b649b7b6c01dbb4136c842b39904bf72d2d97ae994240d6a1f7e4148",
+          "ttgir_sha256": "498dd6eb7d0a4f37299d54189f302db9eaaead8992e5a642be3b2475530a5c6b",
+          "ttgir": {
+            "loops": [
+              {
+                "line": 281,
+                "loads": 8,
+                "stores": 1,
+                "iter_args": true,
+                "barriers": 1,
+                "carried_loads": 2,
+                "prologue_loads": {
+                  "%aa_148": 272,
+                  "%diag_152": 276
+                },
+                "conditional_prologue": [
+                  252,
+                  252
+                ],
+                "conditional_reads": [
+                  [
+                    285,
+                    310
+                  ],
+                  [
+                    285,
+                    314
+                  ],
+                  [
+                    351,
+                    354
+                  ],
+                  [
+                    406,
+                    409
+                  ]
+                ],
+                "async_copies": 0
+              }
+            ],
+            "total_loads": 11,
+            "total_stores": 2,
+            "carried_loads": 2,
+            "barriers": 1,
+            "ifs": 22,
+            "grid_y_queries": 1,
+            "load_lines_outside_loops": [
+              191,
+              272,
+              276
+            ],
+            "memory_lines": [
+              191,
+              200,
+              272,
+              276,
+              310,
+              314,
+              354,
+              366,
+              367,
+              374,
+              388,
+              409,
+              1067,
+              1068
+            ]
+          },
+          "ptx_bar_sync": 107,
+          "text_bytes": 37632,
+          "same_cubin_as_base": false,
+          "same_ttgir_as_base": false
+        }
+      },
+      "failures": [],
+      "alias_negative": null,
+      "validation_count": 48
+    }
+  ]
+}

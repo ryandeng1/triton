@@ -13,6 +13,8 @@
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/STLExtras.h"
 
+#include <algorithm>
+
 namespace mlir::triton {
 
 GlobalMemoryEffects::GlobalMemoryEffects(FuncOp func)
@@ -145,15 +147,18 @@ bool GlobalMemoryEffects::mayModify(Value pointer) const {
 }
 
 namespace {
-FuncOp unorderedEntry(scf::ForOp loop) {
-  // Only direct entry-block loops. Other finite conditionals may initialize
-  // or consume carried state, but their results never establish replication.
-  auto fn = dyn_cast<FuncOp>(loop->getParentOp());
+FuncOp unorderedEntry(scf::ForOp loop, scf::IfOp branch = {},
+                      bool allowCTABarriers = false) {
+  // Consumers must prove participation in the optional enclosing branch.
+  // Other finite conditionals may initialize or consume carried state, but
+  // their results never establish replication.
+  auto fn =
+      dyn_cast<FuncOp>(branch ? branch->getParentOp() : loop->getParentOp());
   if (!fn || !fn.isPublic() || !llvm::hasSingleElement(fn.getBody()))
     return {};
   auto uses = SymbolTable::getSymbolUses(fn, fn->getParentOp());
   if (!uses || !uses->empty() ||
-      !GlobalMemoryEffects::hasOnlyOrdinaryEffects(fn))
+      !GlobalMemoryEffects::hasOnlyOrdinaryEffects(fn, allowCTABarriers))
     return {};
   if (Attribute attr =
           fn->getParentOfType<ModuleOp>()->getAttr("ttg.num-ctas")) {
@@ -194,7 +199,148 @@ bool propagateEquality(Operation &op, ProgramIDDim axis,
   replicated.insert(op.getResults().begin(), op.getResults().end());
   return true;
 }
+
+// A grid can include programs assigned to a different branch. Exhibit
+// two distinct participants, not merely two launched programs. The runtime
+// grid guard establishes that IDs zero and one exist on this axis.
+bool hasTwoParticipants(scf::IfOp branch, scf::ForOp loop, ProgramIDDim axis,
+                        const DenseSet<Value> &replicated) {
+  if (!branch || replicated.contains(branch.getCondition()))
+    return true;
+  auto cmp = branch.getCondition().getDefiningOp<arith::CmpIOp>();
+  APInt limit;
+  if (!cmp || !matchPattern(cmp.getRhs(), m_ConstantInt(&limit)))
+    return false;
+  auto pid = cmp.getLhs().getDefiningOp<GetProgramIdOp>();
+  if (!pid || pid.getAxis() != axis)
+    return false;
+  bool thenArm = loop->getParentRegion() == &branch.getThenRegion();
+  for (unsigned id : {0u, 1u})
+    if (arith::applyCmpPredicate(cmp.getPredicate(), APInt(32, id), limit) !=
+        thenArm)
+      return false;
+  return true;
+}
+
+// Describe the enclosing arm independently of the peer proof. A condition
+// uniform across peers can still restrict a different grid dimension.
+std::optional<GlobalMemoryEffects::ProgramRange>
+getProgramRange(scf::IfOp branch, scf::ForOp loop, ProgramIDDim axis) {
+  using Range = GlobalMemoryEffects::ProgramRange;
+  using Pred = arith::CmpIPredicate;
+  if (!branch)
+    return Range{axis, 0, INT32_MAX};
+  auto cmp = branch.getCondition().getDefiningOp<arith::CmpIOp>();
+  if (!cmp)
+    return std::nullopt;
+  Pred pred = cmp.getPredicate();
+  if (pred == Pred::eq || pred == Pred::ne)
+    return std::nullopt;
+  if (loop->getParentRegion() == &branch.getElseRegion())
+    pred = arith::invertPredicate(pred);
+
+  auto pid = cmp.getLhs().getDefiningOp<GetProgramIdOp>();
+  bool reversed = !pid;
+  if (reversed)
+    pid = cmp.getRhs().getDefiningOp<GetProgramIdOp>();
+  APInt limit;
+  if (!pid || !matchPattern(reversed ? cmp.getLhs() : cmp.getRhs(),
+                            m_ConstantInt(&limit)))
+    return std::nullopt;
+
+  // Reversing operands swaps prefix and suffix but preserves inclusivity.
+  // Widen before adding one, including for UINT32_MAX.
+  bool isSigned = pred == Pred::slt || pred == Pred::sle || pred == Pred::sgt ||
+                  pred == Pred::sge;
+  bool less = pred == Pred::slt || pred == Pred::sle || pred == Pred::ult ||
+              pred == Pred::ule;
+  bool inclusive = pred == Pred::sle || pred == Pred::sge ||
+                   pred == Pred::ule || pred == Pred::uge;
+  bool prefix = less != reversed;
+  int64_t bound =
+      isSigned ? limit.getSExtValue() : int64_t(limit.getZExtValue());
+  if (prefix ? inclusive : !inclusive)
+    ++bound;
+  int32_t cut = std::clamp<int64_t>(bound, 0, INT32_MAX);
+  return prefix ? Range{pid.getAxis(), 0, cut}
+                : Range{pid.getAxis(), cut, INT32_MAX};
+}
 } // namespace
+
+std::optional<GlobalMemoryEffects::PrefetchPlan>
+GlobalMemoryEffects::getPrefetchPlan(scf::ForOp loop) {
+  auto branch = dyn_cast<scf::IfOp>(loop->getParentOp());
+  auto fn = unorderedEntry(loop, branch, /*allowCTABarriers=*/true);
+  if (!fn)
+    return std::nullopt;
+
+  unsigned reads = 0;
+  bool writes = false;
+  loop.walk([&](LoadOp) { ++reads; });
+  loop.walk([&](StoreOp) { writes = true; });
+  if (!writes || reads < 2)
+    return std::nullopt;
+
+  // For any active byte of a replicated read, a write even by this
+  // program would race with the other reader. CTA barriers cannot order
+  // two programs. No such conclusion applies to the remaining accesses.
+  std::optional<PrefetchPlan> best;
+  unsigned bestCount = 0;
+  for (auto axis : {ProgramIDDim::Y, ProgramIDDim::X, ProgramIDDim::Z}) {
+    DenseSet<Value> known;
+    for (BlockArgument arg : fn.getArguments())
+      if (isa<IntegerType, PointerType>(arg.getType()))
+        known.insert(arg);
+    bool usesAxis = false;
+    auto scanPrefix = [&](Operation *end) {
+      for (Operation &op : *end->getBlock()) {
+        if (&op == end)
+          break;
+        propagateEquality(op, axis, known, usesAxis);
+      }
+    };
+    if (branch) {
+      scanPrefix(branch);
+      if (!hasTwoParticipants(branch, loop, axis, known))
+        continue;
+    }
+    scanPrefix(loop);
+    if (!known.contains(loop.getLowerBound()) ||
+        !known.contains(loop.getUpperBound()) ||
+        !known.contains(loop.getStep()))
+      continue;
+
+    // Only unconditional loads. The IV agrees at corresponding iterations,
+    // but neither loop-carried values nor loaded data seed the proof.
+    known.insert(loop.getInductionVar());
+    DenseSet<Value> varying{loop.getInductionVar()};
+    PrefetchPlan plan{axis, {}, std::nullopt};
+    for (Operation &op : loop.getBody()->without_terminator()) {
+      if (auto load = dyn_cast<LoadOp>(op)) {
+        auto ptr = dyn_cast<PointerType>(
+            getElementTypeOrSelf(load.getPtr().getType()));
+        if (ptr && ptr.getAddressSpace() == PtrAddrSpace::Global &&
+            varying.contains(load.getPtr()) &&
+            (!load.getMask() || known.contains(load.getMask())) &&
+            (!load.getOther() || loop.isDefinedOutsideOfLoop(load.getOther()) ||
+             known.contains(load.getOther())))
+          plan.loads.push_back(&op);
+      } else if (propagateEquality(op, axis, known, usesAxis) &&
+                 llvm::any_of(op.getOperands(),
+                              [&](Value v) { return varying.contains(v); })) {
+        varying.insert(op.getResults().begin(), op.getResults().end());
+      }
+    }
+    if (usesAxis && plan.loads.size() > bestCount &&
+        plan.loads.size() < reads) {
+      bestCount = plan.loads.size();
+      best = std::move(plan);
+    }
+  }
+  if (best)
+    best->programs = getProgramRange(branch, loop, best->axis);
+  return best;
+}
 
 std::optional<SmallVector<ProgramIDDim, 3>>
 GlobalMemoryEffects::getPrivateUpdateAxes(scf::ForOp loop, LoadOp state) {

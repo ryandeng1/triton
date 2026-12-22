@@ -1,0 +1,5768 @@
+{
+  "checks": 1680,
+  "groups": {
+    "group_norm_silu": {
+      "cases": 14,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0034077989633554,
+          "choices": {
+            "base": 14
+          },
+          "within_2pct": 13,
+          "balanced_regret": 1.0034077989633554
+        },
+        "participants": {
+          "geomean": 0.9648822371277846,
+          "balanced": 0.9648822371277846,
+          "worst": 0.8244343743145456,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 3,
+          "regret": 1.039927734549505,
+          "choices": {
+            "base": 11,
+            "shared": 2,
+            "prefetch": 1
+          },
+          "within_2pct": 10,
+          "balanced_regret": 1.039927734549505
+        },
+        "licm": {
+          "geomean": 0.9648822371277846,
+          "balanced": 0.9648822371277846,
+          "worst": 0.8244343743145456,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 3,
+          "regret": 1.039927734549505,
+          "choices": {
+            "base": 11,
+            "shared": 2,
+            "prefetch": 1
+          },
+          "within_2pct": 10,
+          "balanced_regret": 1.039927734549505
+        },
+        "grid_waves": {
+          "geomean": 0.9648822371277846,
+          "balanced": 0.9648822371277846,
+          "worst": 0.8244343743145456,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 3,
+          "regret": 1.039927734549505,
+          "choices": {
+            "base": 11,
+            "shared": 2,
+            "prefetch": 1
+          },
+          "within_2pct": 10,
+          "balanced_regret": 1.039927734549505
+        },
+        "always_prefetch": {
+          "geomean": 0.7557866260979308,
+          "balanced": 0.7557866260979308,
+          "worst": 0.6296183468555209,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 13,
+          "regret": 1.3276337054862613,
+          "choices": {
+            "prefetch": 14
+          },
+          "within_2pct": 1,
+          "balanced_regret": 1.3276337054862615
+        },
+        "always_shared": {
+          "geomean": 0.6824374916077476,
+          "balanced": 0.6824374916077476,
+          "worst": 0.32494868084144773,
+          "best": 0.8970711269353682,
+          "gains": 0,
+          "losses": 14,
+          "regret": 1.470329240850231,
+          "choices": {
+            "shared": 14
+          },
+          "within_2pct": 0,
+          "balanced_regret": 1.470329240850231
+        },
+        "screened": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0034077989633554,
+          "choices": {
+            "base": 14
+          },
+          "within_2pct": 13,
+          "balanced_regret": 1.0034077989633554
+        },
+        "full_screen": {
+          "geomean": 1.0034077989633554,
+          "balanced": 1.0034077989633554,
+          "worst": 1.0,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "prefetch": 1,
+            "base": 13
+          },
+          "within_2pct": 14,
+          "balanced_regret": 1.0
+        },
+        "oracle": {
+          "geomean": 1.0034077989633554,
+          "balanced": 1.0034077989633554,
+          "worst": 1.0,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "prefetch": 1,
+            "base": 13
+          },
+          "within_2pct": 14,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 19,
+          "exact": 13,
+          "near": 13,
+          "device_us": 2227.7440056204796
+        },
+        "grid_waves": {
+          "kept": 19,
+          "exact": 13,
+          "near": 13,
+          "device_us": 2227.7440056204796
+        },
+        "licm": {
+          "kept": 19,
+          "exact": 13,
+          "near": 13,
+          "device_us": 2227.7440056204796
+        },
+        "full": {
+          "kept": 42,
+          "exact": 14,
+          "near": 14,
+          "device_us": 27422.368079423904
+        },
+        "random": {
+          "kept": 19.0,
+          "exact": 13.0,
+          "near": 13.0,
+          "device_us": 2438.5120030492544
+        }
+      },
+      "waves": {
+        "extra": {
+          "count": 21,
+          "worst": 0.32494868084144773,
+          "best": 0.7683970579397011,
+          "gains": 0,
+          "losses": 21
+        },
+        "no_opportunity": {
+          "count": 2,
+          "worst": 0.8970711269353682,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 1
+        },
+        "same": {
+          "count": 5,
+          "worst": 0.7226162311580793,
+          "best": 0.9126213113399825,
+          "gains": 0,
+          "losses": 5
+        }
+      }
+    },
+    "lu_pivots": {
+      "cases": 18,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0253761961769705,
+          "choices": {
+            "base": 18
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.0253761961769705
+        },
+        "participants": {
+          "geomean": 1.0032466850547168,
+          "balanced": 1.0032466850547168,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0220578960807098,
+          "choices": {
+            "shared": 16,
+            "base": 2
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.02205789608071
+        },
+        "licm": {
+          "geomean": 1.0032466850547168,
+          "balanced": 1.0032466850547168,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0220578960807098,
+          "choices": {
+            "shared": 16,
+            "base": 2
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.02205789608071
+        },
+        "grid_waves": {
+          "geomean": 1.0032466850547168,
+          "balanced": 1.0032466850547168,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0220578960807098,
+          "choices": {
+            "shared": 16,
+            "base": 2
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.02205789608071
+        },
+        "always_prefetch": {
+          "geomean": 1.0022621930994358,
+          "balanced": 1.0022621930994358,
+          "worst": 0.8620689222594683,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 3,
+          "regret": 1.0230618327586078,
+          "choices": {
+            "prefetch": 18
+          },
+          "within_2pct": 15,
+          "balanced_regret": 1.0230618327586078
+        },
+        "always_shared": {
+          "geomean": 1.0027683760498167,
+          "balanced": 1.0027683760498167,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0225454059652461,
+          "choices": {
+            "shared": 18
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.0225454059652461
+        },
+        "screened": {
+          "geomean": 1.0215996987198384,
+          "balanced": 1.0215996987198384,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0036966509111782,
+          "choices": {
+            "prefetch": 7,
+            "base": 10,
+            "shared": 1
+          },
+          "within_2pct": 17,
+          "balanced_regret": 1.0036966509111782
+        },
+        "full_screen": {
+          "geomean": 1.0215996987198384,
+          "balanced": 1.0215996987198384,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0036966509111782,
+          "choices": {
+            "prefetch": 7,
+            "base": 10,
+            "shared": 1
+          },
+          "within_2pct": 17,
+          "balanced_regret": 1.0036966509111782
+        },
+        "oracle": {
+          "geomean": 1.0253761961769705,
+          "balanced": 1.0253761961769705,
+          "worst": 1.0,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "base": 9,
+            "shared": 3,
+            "prefetch": 6
+          },
+          "within_2pct": 18,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 50,
+          "exact": 18,
+          "near": 18,
+          "device_us": 12218.304002191871
+        },
+        "grid_waves": {
+          "kept": 50,
+          "exact": 18,
+          "near": 18,
+          "device_us": 12218.304002191871
+        },
+        "licm": {
+          "kept": 50,
+          "exact": 18,
+          "near": 18,
+          "device_us": 12218.304002191871
+        },
+        "full": {
+          "kept": 54,
+          "exact": 18,
+          "near": 18,
+          "device_us": 13046.560000162572
+        },
+        "random": {
+          "kept": 50.0,
+          "exact": 18.0,
+          "near": 18.0,
+          "device_us": 12218.304002191871
+        }
+      },
+      "waves": {
+        "no_opportunity": {
+          "count": 4,
+          "worst": 0.9821781975081588,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0
+        },
+        "same": {
+          "count": 32,
+          "worst": 0.8620689222594683,
+          "best": 1.1352041503845456,
+          "gains": 11,
+          "losses": 7
+        }
+      }
+    },
+    "rotary_embedding": {
+      "cases": 20,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.001358095947995,
+          "choices": {
+            "base": 20
+          },
+          "within_2pct": 20,
+          "balanced_regret": 1.001358095947995
+        },
+        "participants": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.001358095947995,
+          "choices": {
+            "base": 20
+          },
+          "within_2pct": 20,
+          "balanced_regret": 1.001358095947995
+        },
+        "licm": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.001358095947995,
+          "choices": {
+            "base": 20
+          },
+          "within_2pct": 20,
+          "balanced_regret": 1.001358095947995
+        },
+        "grid_waves": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.001358095947995,
+          "choices": {
+            "base": 20
+          },
+          "within_2pct": 20,
+          "balanced_regret": 1.001358095947995
+        },
+        "always_prefetch": {
+          "geomean": 0.9626725944981932,
+          "balanced": 0.9626725944981932,
+          "worst": 0.8475093353177985,
+          "best": 1.0163934484890818,
+          "gains": 0,
+          "losses": 10,
+          "regret": 1.0401855227529015,
+          "choices": {
+            "prefetch": 20
+          },
+          "within_2pct": 10,
+          "balanced_regret": 1.0401855227529015
+        },
+        "always_shared": {
+          "geomean": 0.9224286321158299,
+          "balanced": 0.9224286321158299,
+          "worst": 0.8285903398703375,
+          "best": 0.998054459946732,
+          "gains": 0,
+          "losses": 17,
+          "regret": 1.085567014166852,
+          "choices": {
+            "shared": 20
+          },
+          "within_2pct": 3,
+          "balanced_regret": 1.085567014166852
+        },
+        "screened": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.001358095947995,
+          "choices": {
+            "base": 20
+          },
+          "within_2pct": 20,
+          "balanced_regret": 1.001358095947995
+        },
+        "full_screen": {
+          "geomean": 0.9981382524009768,
+          "balanced": 0.9981382524009768,
+          "worst": 0.9767441932011974,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 1,
+          "regret": 1.0032258492641406,
+          "choices": {
+            "base": 18,
+            "prefetch": 2
+          },
+          "within_2pct": 19,
+          "balanced_regret": 1.0032258492641406
+        },
+        "oracle": {
+          "geomean": 1.001358095947995,
+          "balanced": 1.001358095947995,
+          "worst": 1.0,
+          "best": 1.0163934484890818,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "prefetch": 4,
+            "base": 16
+          },
+          "within_2pct": 20,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 20,
+          "exact": 16,
+          "near": 20,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 20,
+          "exact": 16,
+          "near": 20,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 20,
+          "exact": 16,
+          "near": 20,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 60,
+          "exact": 20,
+          "near": 20,
+          "device_us": 29118.016025051475
+        },
+        "random": {
+          "kept": 20.0,
+          "exact": 16.0,
+          "near": 20.0,
+          "device_us": 0.0
+        }
+      },
+      "waves": {
+        "unknown": {
+          "count": 40,
+          "worst": 0.8285903398703375,
+          "best": 1.0163934484890818,
+          "gains": 0,
+          "losses": 27
+        }
+      }
+    },
+    "flagos-ai/FlagGems": {
+      "cases": 18,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0253761961769705,
+          "choices": {
+            "base": 18
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.0253761961769705
+        },
+        "participants": {
+          "geomean": 1.0032466850547168,
+          "balanced": 1.0032466850547168,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0220578960807098,
+          "choices": {
+            "shared": 16,
+            "base": 2
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.02205789608071
+        },
+        "licm": {
+          "geomean": 1.0032466850547168,
+          "balanced": 1.0032466850547168,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0220578960807098,
+          "choices": {
+            "shared": 16,
+            "base": 2
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.02205789608071
+        },
+        "grid_waves": {
+          "geomean": 1.0032466850547168,
+          "balanced": 1.0032466850547168,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0220578960807098,
+          "choices": {
+            "shared": 16,
+            "base": 2
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.02205789608071
+        },
+        "always_prefetch": {
+          "geomean": 1.0022621930994358,
+          "balanced": 1.0022621930994358,
+          "worst": 0.8620689222594683,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 3,
+          "regret": 1.0230618327586078,
+          "choices": {
+            "prefetch": 18
+          },
+          "within_2pct": 15,
+          "balanced_regret": 1.0230618327586078
+        },
+        "always_shared": {
+          "geomean": 1.0027683760498167,
+          "balanced": 1.0027683760498167,
+          "worst": 0.9333333117749407,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 4,
+          "regret": 1.0225454059652461,
+          "choices": {
+            "shared": 18
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.0225454059652461
+        },
+        "screened": {
+          "geomean": 1.0215996987198384,
+          "balanced": 1.0215996987198384,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0036966509111782,
+          "choices": {
+            "prefetch": 7,
+            "base": 10,
+            "shared": 1
+          },
+          "within_2pct": 17,
+          "balanced_regret": 1.0036966509111782
+        },
+        "full_screen": {
+          "geomean": 1.0215996987198384,
+          "balanced": 1.0215996987198384,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0036966509111782,
+          "choices": {
+            "prefetch": 7,
+            "base": 10,
+            "shared": 1
+          },
+          "within_2pct": 17,
+          "balanced_regret": 1.0036966509111782
+        },
+        "oracle": {
+          "geomean": 1.0253761961769705,
+          "balanced": 1.0253761961769705,
+          "worst": 1.0,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "base": 9,
+            "shared": 3,
+            "prefetch": 6
+          },
+          "within_2pct": 18,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 50,
+          "exact": 18,
+          "near": 18,
+          "device_us": 12218.304002191871
+        },
+        "grid_waves": {
+          "kept": 50,
+          "exact": 18,
+          "near": 18,
+          "device_us": 12218.304002191871
+        },
+        "licm": {
+          "kept": 50,
+          "exact": 18,
+          "near": 18,
+          "device_us": 12218.304002191871
+        },
+        "full": {
+          "kept": 54,
+          "exact": 18,
+          "near": 18,
+          "device_us": 13046.560000162572
+        },
+        "random": {
+          "kept": 50.0,
+          "exact": 18.0,
+          "near": 18.0,
+          "device_us": 12218.304002191871
+        }
+      },
+      "waves": {
+        "no_opportunity": {
+          "count": 4,
+          "worst": 0.9821781975081588,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0
+        },
+        "same": {
+          "count": 32,
+          "worst": 0.8620689222594683,
+          "best": 1.1352041503845456,
+          "gains": 11,
+          "losses": 7
+        }
+      }
+    },
+    "sgl-project/sglang": {
+      "cases": 34,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.002201583741397,
+          "choices": {
+            "base": 34
+          },
+          "within_2pct": 33,
+          "balanced_regret": 1.0023824235436865
+        },
+        "participants": {
+          "geomean": 0.9853875467527763,
+          "balanced": 0.9822841936668759,
+          "worst": 0.8244343743145456,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 3,
+          "regret": 1.0170633747544602,
+          "choices": {
+            "base": 31,
+            "shared": 2,
+            "prefetch": 1
+          },
+          "within_2pct": 30,
+          "balanced_regret": 1.0204607078138799
+        },
+        "licm": {
+          "geomean": 0.9853875467527763,
+          "balanced": 0.9822841936668759,
+          "worst": 0.8244343743145456,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 3,
+          "regret": 1.0170633747544602,
+          "choices": {
+            "base": 31,
+            "shared": 2,
+            "prefetch": 1
+          },
+          "within_2pct": 30,
+          "balanced_regret": 1.0204607078138799
+        },
+        "grid_waves": {
+          "geomean": 0.9853875467527763,
+          "balanced": 0.9822841936668759,
+          "worst": 0.8244343743145456,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 3,
+          "regret": 1.0170633747544602,
+          "choices": {
+            "base": 31,
+            "shared": 2,
+            "prefetch": 1
+          },
+          "within_2pct": 30,
+          "balanced_regret": 1.0204607078138799
+        },
+        "always_prefetch": {
+          "geomean": 0.8713860796475883,
+          "balanced": 0.8529801124485441,
+          "worst": 0.6296183468555209,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 23,
+          "regret": 1.1501234724184646,
+          "choices": {
+            "prefetch": 34
+          },
+          "within_2pct": 11,
+          "balanced_regret": 1.1751533346613108
+        },
+        "always_shared": {
+          "geomean": 0.8147890246202198,
+          "balanced": 0.7934102859733373,
+          "worst": 0.32494868084144773,
+          "best": 0.998054459946732,
+          "gains": 0,
+          "losses": 31,
+          "regret": 1.2300136028569257,
+          "choices": {
+            "shared": 34
+          },
+          "within_2pct": 3,
+          "balanced_regret": 1.2633847093549928
+        },
+        "screened": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.002201583741397,
+          "choices": {
+            "base": 34
+          },
+          "within_2pct": 33,
+          "balanced_regret": 1.0023824235436865
+        },
+        "full_screen": {
+          "geomean": 1.000304705882281,
+          "balanced": 1.0007695573421456,
+          "worst": 0.9767441932011974,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 1,
+          "regret": 1.0018963000453376,
+          "choices": {
+            "prefetch": 3,
+            "base": 31
+          },
+          "within_2pct": 33,
+          "balanced_regret": 1.0016116259629484
+        },
+        "oracle": {
+          "geomean": 1.002201583741397,
+          "balanced": 1.0023824235436865,
+          "worst": 1.0,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "prefetch": 5,
+            "base": 29
+          },
+          "within_2pct": 34,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 39,
+          "exact": 29,
+          "near": 33,
+          "device_us": 2227.7440056204796
+        },
+        "grid_waves": {
+          "kept": 39,
+          "exact": 29,
+          "near": 33,
+          "device_us": 2227.7440056204796
+        },
+        "licm": {
+          "kept": 39,
+          "exact": 29,
+          "near": 33,
+          "device_us": 2227.7440056204796
+        },
+        "full": {
+          "kept": 102,
+          "exact": 34,
+          "near": 34,
+          "device_us": 56540.38410447538
+        },
+        "random": {
+          "kept": 39.0,
+          "exact": 29.0,
+          "near": 33.0,
+          "device_us": 2438.5120030492544
+        }
+      },
+      "waves": {
+        "extra": {
+          "count": 21,
+          "worst": 0.32494868084144773,
+          "best": 0.7683970579397011,
+          "gains": 0,
+          "losses": 21
+        },
+        "no_opportunity": {
+          "count": 2,
+          "worst": 0.8970711269353682,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 1
+        },
+        "same": {
+          "count": 5,
+          "worst": 0.7226162311580793,
+          "best": 0.9126213113399825,
+          "gains": 0,
+          "losses": 5
+        },
+        "unknown": {
+          "count": 40,
+          "worst": 0.8285903398703375,
+          "best": 1.0163934484890818,
+          "gains": 0,
+          "losses": 27
+        }
+      }
+    },
+    "known_opportunity": {
+      "cases": 29,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0156758097302432,
+          "choices": {
+            "base": 29
+          },
+          "within_2pct": 22,
+          "balanced_regret": 1.0141958229737023
+        },
+        "participants": {
+          "geomean": 0.9848693126031172,
+          "balanced": 0.9827246819678056,
+          "worst": 0.8244343743145456,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 7,
+          "regret": 1.031279781726269,
+          "choices": {
+            "shared": 18,
+            "base": 10,
+            "prefetch": 1
+          },
+          "within_2pct": 19,
+          "balanced_regret": 1.0320243722207922
+        },
+        "licm": {
+          "geomean": 0.9848693126031172,
+          "balanced": 0.9827246819678056,
+          "worst": 0.8244343743145456,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 7,
+          "regret": 1.031279781726269,
+          "choices": {
+            "shared": 18,
+            "base": 10,
+            "prefetch": 1
+          },
+          "within_2pct": 19,
+          "balanced_regret": 1.0320243722207922
+        },
+        "grid_waves": {
+          "geomean": 0.9848693126031172,
+          "balanced": 0.9827246819678056,
+          "worst": 0.8244343743145456,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 7,
+          "regret": 1.031279781726269,
+          "choices": {
+            "shared": 18,
+            "base": 10,
+            "prefetch": 1
+          },
+          "within_2pct": 19,
+          "balanced_regret": 1.0320243722207922
+        },
+        "always_prefetch": {
+          "geomean": 0.8738991511499282,
+          "balanced": 0.8600489055630097,
+          "worst": 0.6296183468555209,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 16,
+          "regret": 1.162234576373895,
+          "choices": {
+            "prefetch": 29
+          },
+          "within_2pct": 13,
+          "balanced_regret": 1.1792304093565285
+        },
+        "always_shared": {
+          "geomean": 0.8363592197252071,
+          "balanced": 0.8189463334653536,
+          "worst": 0.32494868084144773,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 17,
+          "regret": 1.2144014028612635,
+          "choices": {
+            "shared": 29
+          },
+          "within_2pct": 9,
+          "balanced_regret": 1.2384154877184133
+        },
+        "screened": {
+          "geomean": 1.013352327540306,
+          "balanced": 1.0120930098309324,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0022928670777091,
+          "choices": {
+            "prefetch": 7,
+            "base": 21,
+            "shared": 1
+          },
+          "within_2pct": 28,
+          "balanced_regret": 1.0020776876456454
+        },
+        "full_screen": {
+          "geomean": 1.013352327540306,
+          "balanced": 1.0120930098309324,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0022928670777091,
+          "choices": {
+            "prefetch": 7,
+            "base": 21,
+            "shared": 1
+          },
+          "within_2pct": 28,
+          "balanced_regret": 1.0020776876456454
+        },
+        "oracle": {
+          "geomean": 1.0156758097302432,
+          "balanced": 1.0141958229737023,
+          "worst": 1.0,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "base": 20,
+            "shared": 3,
+            "prefetch": 6
+          },
+          "within_2pct": 29,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 66,
+          "exact": 29,
+          "near": 29,
+          "device_us": 14446.048007812351
+        },
+        "grid_waves": {
+          "kept": 66,
+          "exact": 29,
+          "near": 29,
+          "device_us": 14446.048007812351
+        },
+        "licm": {
+          "kept": 66,
+          "exact": 29,
+          "near": 29,
+          "device_us": 14446.048007812351
+        },
+        "full": {
+          "kept": 87,
+          "exact": 29,
+          "near": 29,
+          "device_us": 38881.408089306206
+        },
+        "random": {
+          "kept": 66.0,
+          "exact": 29.0,
+          "near": 29.0,
+          "device_us": 14656.816005241126
+        }
+      },
+      "waves": {
+        "extra": {
+          "count": 21,
+          "worst": 0.32494868084144773,
+          "best": 0.7683970579397011,
+          "gains": 0,
+          "losses": 21
+        },
+        "same": {
+          "count": 37,
+          "worst": 0.7226162311580793,
+          "best": 1.1352041503845456,
+          "gains": 11,
+          "losses": 12
+        }
+      }
+    },
+    "all": {
+      "cases": 52,
+      "stats": {
+        "base": {
+          "geomean": 1.0,
+          "balanced": 1.0,
+          "worst": 1.0,
+          "best": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "regret": 1.0101636828209002,
+          "choices": {
+            "base": 52
+          },
+          "within_2pct": 44,
+          "balanced_regret": 1.0099891437367035
+        },
+        "participants": {
+          "geomean": 0.9915332884962027,
+          "balanced": 0.9892225661525875,
+          "worst": 0.8244343743145456,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 7,
+          "regret": 1.0187894794263066,
+          "choices": {
+            "shared": 18,
+            "base": 33,
+            "prefetch": 1
+          },
+          "within_2pct": 41,
+          "balanced_regret": 1.0209928263817152
+        },
+        "licm": {
+          "geomean": 0.9915332884962027,
+          "balanced": 0.9892225661525875,
+          "worst": 0.8244343743145456,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 7,
+          "regret": 1.0187894794263066,
+          "choices": {
+            "shared": 18,
+            "base": 33,
+            "prefetch": 1
+          },
+          "within_2pct": 41,
+          "balanced_regret": 1.0209928263817152
+        },
+        "grid_waves": {
+          "geomean": 0.9915332884962027,
+          "balanced": 0.9892225661525875,
+          "worst": 0.8244343743145456,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 7,
+          "regret": 1.0187894794263066,
+          "choices": {
+            "shared": 18,
+            "base": 33,
+            "prefetch": 1
+          },
+          "within_2pct": 41,
+          "balanced_regret": 1.0209928263817152
+        },
+        "always_prefetch": {
+          "geomean": 0.9146325224640783,
+          "balanced": 0.9000909321869615,
+          "worst": 0.6296183468555209,
+          "best": 1.1352041503845456,
+          "gains": 8,
+          "losses": 26,
+          "regret": 1.104447587430474,
+          "choices": {
+            "prefetch": 52
+          },
+          "within_2pct": 26,
+          "balanced_regret": 1.122096787802007
+        },
+        "always_shared": {
+          "geomean": 0.8754933047508666,
+          "balanced": 0.8578251221065054,
+          "worst": 0.32494868084144773,
+          "best": 1.0921348110317772,
+          "gains": 4,
+          "losses": 35,
+          "regret": 1.1538222820657158,
+          "choices": {
+            "shared": 52
+          },
+          "within_2pct": 14,
+          "balanced_regret": 1.1773834989310394
+        },
+        "screened": {
+          "geomean": 1.0074246414940475,
+          "balanced": 1.0071486742554732,
+          "worst": 0.9903381611947248,
+          "best": 1.1352041503845456,
+          "gains": 6,
+          "losses": 0,
+          "regret": 1.0027188548046537,
+          "choices": {
+            "prefetch": 7,
+            "base": 44,
+            "shared": 1
+          },
+          "within_2pct": 50,
+          "balanced_regret": 1.0028203080179101
+        },
+        "full_screen": {
+          "geomean": 1.0076253408967597,
+          "balanced": 1.007665313776947,
+          "worst": 0.9767441932011974,
+          "best": 1.1352041503845456,
+          "gains": 7,
+          "losses": 1,
+          "regret": 1.002519132678701,
+          "choices": {
+            "prefetch": 10,
+            "base": 41,
+            "shared": 1
+          },
+          "within_2pct": 50,
+          "balanced_regret": 1.002306152576639
+        },
+        "oracle": {
+          "geomean": 1.0101636828209002,
+          "balanced": 1.0099891437367035,
+          "worst": 1.0,
+          "best": 1.1352041503845456,
+          "gains": 8,
+          "losses": 0,
+          "regret": 1.0,
+          "choices": {
+            "base": 38,
+            "shared": 3,
+            "prefetch": 11
+          },
+          "within_2pct": 52,
+          "balanced_regret": 1.0
+        }
+      },
+      "filters": {
+        "participants": {
+          "kept": 89,
+          "exact": 47,
+          "near": 51,
+          "device_us": 14446.048007812351
+        },
+        "grid_waves": {
+          "kept": 89,
+          "exact": 47,
+          "near": 51,
+          "device_us": 14446.048007812351
+        },
+        "licm": {
+          "kept": 89,
+          "exact": 47,
+          "near": 51,
+          "device_us": 14446.048007812351
+        },
+        "full": {
+          "kept": 156,
+          "exact": 52,
+          "near": 52,
+          "device_us": 69586.94410463795
+        },
+        "random": {
+          "kept": 89.0,
+          "exact": 47.0,
+          "near": 51.0,
+          "device_us": 14656.816005241126
+        }
+      },
+      "waves": {
+        "extra": {
+          "count": 21,
+          "worst": 0.32494868084144773,
+          "best": 0.7683970579397011,
+          "gains": 0,
+          "losses": 21
+        },
+        "no_opportunity": {
+          "count": 6,
+          "worst": 0.8970711269353682,
+          "best": 1.0487805182764671,
+          "gains": 1,
+          "losses": 1
+        },
+        "same": {
+          "count": 37,
+          "worst": 0.7226162311580793,
+          "best": 1.1352041503845456,
+          "gains": 11,
+          "losses": 12
+        },
+        "unknown": {
+          "count": 40,
+          "worst": 0.8285903398703375,
+          "best": 1.0163934484890818,
+          "gains": 0,
+          "losses": 27
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "factor_m163_n163_k160_b1",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 6.976000033318996,
+        "prefetch": 6.943999789655209,
+        "shared": 6.943999789655209
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9733333238476403,
+          1.0046083301603004,
+          0.9903381611947248
+        ],
+        "shared": [
+          0.9871794520992629,
+          0.9864253673733148,
+          0.9907834067389184
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.9871794520992629,
+        "licm": 0.9871794520992629,
+        "grid_waves": 0.9871794520992629,
+        "always_prefetch": 0.9903381611947248,
+        "always_shared": 0.9871794520992629,
+        "screened": 0.9903381611947248,
+        "full_screen": 0.9903381611947248,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 152.47999969869852
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 152.47999969869852
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 152.47999969869852
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 152.47999969869852
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 152.47999969869852
+        }
+      }
+    },
+    {
+      "case": "factor_m192_n192_k128_b128",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 15.200000256299973,
+        "prefetch": 15.839999541640282,
+        "shared": 15.168000012636185
+      },
+      "waves": {
+        "prefetch": "no_opportunity",
+        "shared": "no_opportunity"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9788583742366244,
+          0.9821781975081588,
+          0.9915611785847875
+        ],
+        "shared": [
+          0.9889135056099407,
+          0.9914529887953987,
+          0.9921569169021699
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9821781975081588,
+        "always_shared": 0.9914529887953987,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 344.25599686801434
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "factor_m192_n192_k160_b16",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "shared"
+      },
+      "median_us": {
+        "base": 12.44799979031086,
+        "prefetch": 12.512000277638435,
+        "shared": 12.512000277638435
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0306122562619084,
+          0.976982071296493,
+          0.9923664280424075
+        ],
+        "shared": [
+          1.0451306388670936,
+          1.0078328817047093,
+          0.9873096219848265
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0078328817047093,
+        "licm": 1.0078328817047093,
+        "grid_waves": 1.0078328817047093,
+        "always_prefetch": 0.9923664280424075,
+        "always_shared": 1.0078328817047093,
+        "screened": 0.9923664280424075,
+        "full_screen": 0.9923664280424075,
+        "oracle": 1.0078328817047093
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 269.72800120711327
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 269.72800120711327
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 269.72800120711327
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 269.72800120711327
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 269.72800120711327
+        }
+      }
+    },
+    {
+      "case": "factor_m192_n192_k160_b256",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 14.303999952971935,
+        "prefetch": 14.303999952971935,
+        "shared": 14.303999952971935
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9628770170018368,
+          1.044392521457955,
+          1.0
+        ],
+        "shared": [
+          0.9975961355149919,
+          1.0,
+          1.0
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0,
+        "always_shared": 1.0,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 307.74399638175964
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 307.74399638175964
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 307.74399638175964
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 307.74399638175964
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 307.74399638175964
+        }
+      }
+    },
+    {
+      "case": "factor_m192_n192_k160_b1024",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 45.05600035190582,
+        "prefetch": 49.15200173854828,
+        "shared": 47.10400104522705
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.884615414214325,
+          0.9130434507525238,
+          0.9166666414029259
+        ],
+        "shared": [
+          0.9565217253762619,
+          0.9545454395124844,
+          0.9565217253762619
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.9565217253762619,
+        "licm": 0.9565217253762619,
+        "grid_waves": 0.9565217253762619,
+        "always_prefetch": 0.9130434507525238,
+        "always_shared": 0.9565217253762619,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 974.7200161218643
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 974.7200161218643
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 974.7200161218643
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 974.7200161218643
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 974.7200161218643
+        }
+      }
+    },
+    {
+      "case": "factor_m192_n192_k160_b2048",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 86.01599931716919,
+        "prefetch": 96.25600278377533,
+        "shared": 92.16000139713287
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.8936169883388075,
+          0.8936169883388075,
+          0.8936169883388075
+        ],
+        "shared": [
+          0.9333333117749407,
+          0.9333333117749407,
+          0.9333333117749407
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.9333333117749407,
+        "licm": 0.9333333117749407,
+        "grid_waves": 0.9333333117749407,
+        "always_prefetch": 0.8936169883388075,
+        "always_shared": 0.9333333117749407,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1931.0720264911652
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1931.0720264911652
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1931.0720264911652
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1931.0720264911652
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 1931.0720264911652
+        }
+      }
+    },
+    {
+      "case": "factor_m336_n336_k272_b64",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "shared"
+      },
+      "median_us": {
+        "base": 10.71999967098236,
+        "prefetch": 10.751999914646149,
+        "shared": 10.784000158309937
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9970237868380004,
+          1.0586419739224284,
+          0.9487179721047658
+        ],
+        "shared": [
+          0.9913043661649841,
+          1.0028490245822066,
+          1.0233236235712182
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0028490245822066,
+        "licm": 1.0028490245822066,
+        "grid_waves": 1.0028490245822066,
+        "always_prefetch": 0.9970237868380004,
+        "always_shared": 1.0028490245822066,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0028490245822066
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 235.6159994378686
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 235.6159994378686
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 235.6159994378686
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 235.6159994378686
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 235.6159994378686
+        }
+      }
+    },
+    {
+      "case": "factor_m336_n336_k272_b1024",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 51.19999870657921,
+        "prefetch": 59.39200147986412,
+        "shared": 53.247999399900436
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.8620689222594683,
+          0.8620689222594683,
+          0.8620689222594683
+        ],
+        "shared": [
+          0.9615384480843977,
+          0.9615384480843977,
+          0.9615384480843977
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.9615384480843977,
+        "licm": 0.9615384480843977,
+        "grid_waves": 0.9615384480843977,
+        "always_prefetch": 0.8620689222594683,
+        "always_shared": 0.9615384480843977,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1150.9759947657585
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1150.9759947657585
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1150.9759947657585
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1150.9759947657585
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 1150.9759947657585
+        }
+      }
+    },
+    {
+      "case": "factor_m285_n320_k272_b128",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 9.79200005531311,
+        "prefetch": 10.208000428974628,
+        "shared": 9.664000011980534
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0,
+          1.0,
+          0.996875067075236
+        ],
+        "shared": [
+          1.0,
+          1.0,
+          0.9749216226579971
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0,
+        "always_shared": 1.0,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 208.192003890872
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 208.192003890872
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 208.192003890872
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 208.192003890872
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 208.192003890872
+        }
+      }
+    },
+    {
+      "case": "power_m172_n172_k160_b1",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 6.752000190317631,
+        "prefetch": 6.816000211983919,
+        "shared": 6.752000190317631
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9911504396288051,
+          0.9787234279705274,
+          1.0050000381987785
+        ],
+        "shared": [
+          0.9903381611947248,
+          0.965517230564867,
+          0.9595960182431046
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.965517230564867,
+        "licm": 0.965517230564867,
+        "grid_waves": 0.965517230564867,
+        "always_prefetch": 0.9911504396288051,
+        "always_shared": 0.965517230564867,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 155.19999992102385
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 155.19999992102385
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 155.19999992102385
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 155.19999992102385
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 155.19999992102385
+        }
+      }
+    },
+    {
+      "case": "power_m320_n320_k128_b64",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 22.52800017595291,
+        "prefetch": 22.52800017595291,
+        "shared": 22.52800017595291
+      },
+      "waves": {
+        "prefetch": "no_opportunity",
+        "shared": "no_opportunity"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shared": [
+          1.0,
+          1.0014224859423944,
+          1.0
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0,
+        "always_shared": 1.0,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 484.0000011026859
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "power_m192_n192_k160_b16",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 14.4640002399683,
+        "prefetch": 12.896000407636166,
+        "shared": 13.311999849975109
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.1352041503845456,
+          1.0366748112324846,
+          1.162436528350344
+        ],
+        "shared": [
+          1.0921348110317772,
+          1.0272727362925094,
+          1.126237651222858
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0921348110317772,
+        "licm": 1.0921348110317772,
+        "grid_waves": 1.0921348110317772,
+        "always_prefetch": 1.1352041503845456,
+        "always_shared": 1.0921348110317772,
+        "screened": 1.1352041503845456,
+        "full_screen": 1.1352041503845456,
+        "oracle": 1.1352041503845456
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 302.2720003500581
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 302.2720003500581
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 302.2720003500581
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 302.2720003500581
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 302.2720003500581
+        }
+      }
+    },
+    {
+      "case": "power_m192_n192_k160_b256",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 24.54400062561035,
+        "prefetch": 22.52800017595291,
+        "shared": 24.54400062561035
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0894886556246295,
+          1.0910384379216536,
+          1.0894886556246295
+        ],
+        "shared": [
+          1.0,
+          1.0,
+          1.0013037908591966
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0894886556246295,
+        "always_shared": 1.0,
+        "screened": 1.0894886556246295,
+        "full_screen": 1.0894886556246295,
+        "oracle": 1.0894886556246295
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 506.8800076842308
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 506.8800076842308
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 506.8800076842308
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 506.8800076842308
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 506.8800076842308
+        }
+      }
+    },
+    {
+      "case": "power_m192_n192_k160_b1024",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 59.39200147986412,
+        "prefetch": 57.34400078654289,
+        "shared": 57.34400078654289
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0370370495129588,
+          1.0357142973149833,
+          1.0357142973149833
+        ],
+        "shared": [
+          1.0357142973149833,
+          1.0370370495129588,
+          1.0357142973149833
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0357142973149833,
+        "licm": 1.0357142973149833,
+        "grid_waves": 1.0357142973149833,
+        "always_prefetch": 1.0357142973149833,
+        "always_shared": 1.0357142973149833,
+        "screened": 1.0357142973149833,
+        "full_screen": 1.0357142973149833,
+        "oracle": 1.0357142973149833
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1222.6560190320015
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1222.6560190320015
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1222.6560190320015
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1222.6560190320015
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 1222.6560190320015
+        }
+      }
+    },
+    {
+      "case": "power_m192_n192_k160_b2048",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 110.59200018644333,
+        "prefetch": 106.49599879980087,
+        "shared": 108.5439994931221
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0384615519156022,
+          1.0384615519156022,
+          1.0384615519156022
+        ],
+        "shared": [
+          1.0188679310038784,
+          1.0192307759578012,
+          1.0188679310038784
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0188679310038784,
+        "licm": 1.0188679310038784,
+        "grid_waves": 1.0188679310038784,
+        "always_prefetch": 1.0384615519156022,
+        "always_shared": 1.0188679310038784,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0384615519156022
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2297.855995595455
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2297.855995595455
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2297.855995595455
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2297.855995595455
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 2297.855995595455
+        }
+      }
+    },
+    {
+      "case": "power_m557_n557_k544_b4",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 8.415999822318554,
+        "prefetch": 8.128000423312187,
+        "shared": 8.383999578654766
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0811965753498771,
+          1.015873021372606,
+          1.0619468582093599
+        ],
+        "shared": [
+          1.0680850676481386,
+          1.0115384374287795,
+          1.0
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0115384374287795,
+        "licm": 1.0115384374287795,
+        "grid_waves": 1.0115384374287795,
+        "always_prefetch": 1.0619468582093599,
+        "always_shared": 1.0115384374287795,
+        "screened": 1.0619468582093599,
+        "full_screen": 1.0619468582093599,
+        "oracle": 1.0619468582093599
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 207.3280024342239
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 207.3280024342239
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 207.3280024342239
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 207.3280024342239
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 207.3280024342239
+        }
+      }
+    },
+    {
+      "case": "power_m512_n512_k352_b128",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "shared",
+        "full_screen": "shared",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 30.719999223947525,
+        "prefetch": 28.672000393271446,
+        "shared": 28.672000393271446
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0715084037228708,
+          1.0714285296660602,
+          1.070312514718385
+        ],
+        "shared": [
+          1.070312514718385,
+          1.07262566562411,
+          1.0714285296660602
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0714285296660602,
+        "licm": 1.0714285296660602,
+        "grid_waves": 1.0714285296660602,
+        "always_prefetch": 1.0714285296660602,
+        "always_shared": 1.0714285296660602,
+        "screened": 1.0714285296660602,
+        "full_screen": 1.0714285296660602,
+        "oracle": 1.0714285296660602
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 622.3039980977774
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 622.3039980977774
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 622.3039980977774
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 622.3039980977774
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 622.3039980977774
+        }
+      }
+    },
+    {
+      "case": "power_m384_n384_k256_b1024",
+      "family": "lu_pivots",
+      "project": "flagos-ai/FlagGems",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "prefetch",
+        "full_screen": "prefetch",
+        "oracle": "shared"
+      },
+      "median_us": {
+        "base": 81.91999793052673,
+        "prefetch": 79.8719972372055,
+        "shared": 79.83999699354172
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0003906279842796,
+          1.02564103520836,
+          1.0263157995511882
+        ],
+        "shared": [
+          1.0267269869109346,
+          1.02564103520836,
+          1.0263157995511882
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0263157995511882,
+        "licm": 1.0263157995511882,
+        "grid_waves": 1.0263157995511882,
+        "always_prefetch": 1.02564103520836,
+        "always_shared": 1.0263157995511882,
+        "screened": 1.02564103520836,
+        "full_screen": 1.02564103520836,
+        "oracle": 1.0263157995511882
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1673.2799410820007
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1673.2799410820007
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1673.2799410820007
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1673.2799410820007
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 1673.2799410820007
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b1_c320_s64",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "prefetch",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 4.372000228613615,
+        "prefetch": 4.127999767661095,
+        "shared": 4.879999905824661
+      },
+      "waves": {
+        "prefetch": "no_opportunity",
+        "shared": "no_opportunity"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0619469198759197,
+          1.0479386675435207,
+          1.0487805182764671
+        ],
+        "shared": [
+          0.8970711269353682,
+          0.8991803216116461,
+          0.8811475879126541
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0487805182764671,
+        "always_shared": 0.8970711269353682,
+        "screened": 1.0,
+        "full_screen": 1.0487805182764671,
+        "oracle": 1.0487805182764671
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 0,
+          "near": 0,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 0,
+          "near": 0,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 0,
+          "near": 0,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 759.2639923095703
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 0.0,
+          "near": 0.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b2_c320_s64",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 5.423999857157469,
+        "prefetch": 7.067999802529812,
+        "shared": 7.063999772071838
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7550675405506811,
+          0.7683970579397011,
+          0.7723342452197757
+        ],
+        "shared": [
+          0.757406347322542,
+          0.7741752010862781,
+          0.7606026779551415
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.7683970579397011,
+        "always_shared": 0.7606026779551415,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1111.9040101766586
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b4_c320_s64",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 7.74399982765317,
+        "prefetch": 10.503999888896942,
+        "shared": 10.29600016772747
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.732827326523722,
+          0.7396740847501756,
+          0.7438744015998638
+        ],
+        "shared": [
+          0.7520532030331541,
+          0.7544065454500353,
+          0.7512650933212226
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.7396740847501756,
+        "always_shared": 0.7520532030331541,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1628.320001065731
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b8_c320_s64",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 12.575999833643436,
+        "prefetch": 17.14799925684929,
+        "shared": 17.163999378681183
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7364359269229764,
+          0.7357126594919849,
+          0.7330232354145143
+        ],
+        "shared": [
+          0.7309209032554379,
+          0.73490562836211,
+          0.7325256048605837
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.7357126594919849,
+        "always_shared": 0.7325256048605837,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2660.224013030529
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b16_c320_s64",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 23.375999182462692,
+        "prefetch": 34.10400077700615,
+        "shared": 33.348001539707184
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.6862905251007078,
+          0.6895981178037168,
+          0.6853575548157245
+        ],
+        "shared": [
+          0.6993182999157342,
+          0.7044800764693013,
+          0.7019971110176402
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.6862905251007078,
+        "always_shared": 0.7019971110176402,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 5155.584022402763
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_float16_g1_b2_c640_s32",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 4.284000024199486,
+        "prefetch": 4.6640001237392426,
+        "shared": 4.891999997198582
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9126213113399825,
+          0.9210300427469059,
+          0.8954191927719063
+        ],
+        "shared": [
+          0.8696356690520654,
+          0.8636363855025019,
+          0.8612040303061392
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.8636363855025019,
+        "licm": 0.8636363855025019,
+        "grid_waves": 0.8636363855025019,
+        "always_prefetch": 0.9126213113399825,
+        "always_shared": 0.8636363855025019,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 781.4400009810925
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 781.4400009810925
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 781.4400009810925
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 781.4400009810925
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 781.4400009810925
+        }
+      }
+    },
+    {
+      "case": "gn_float16_g1_b4_c640_s32",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 5.288000218570232,
+        "prefetch": 6.984000094234943,
+        "shared": 7.023999933153391
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7635019767109793,
+          0.756851296160711,
+          0.7480225837835164
+        ],
+        "shared": [
+          0.7552887432710083,
+          0.7546296480316143,
+          0.7415231007088975
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.756851296160711,
+        "always_shared": 0.7546296480316143,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1096.2560027837753
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_float16_g1_b8_c640_s32",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 7.532000076025724,
+        "prefetch": 10.276000015437603,
+        "shared": 10.328000411391258
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7358564465973432,
+          0.7375048930170233,
+          0.7429906461558101
+        ],
+        "shared": [
+          0.7254672842118701,
+          0.728682144308789,
+          0.7406832042702006
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.7375048930170233,
+        "always_shared": 0.728682144308789,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1599.9360121786594
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_float16_g1_b16_c640_s32",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 11.908000335097313,
+        "prefetch": 16.683999449014664,
+        "shared": 17.000000923871994
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7168544830199414,
+          0.7145270368973653,
+          0.7129383452076021
+        ],
+        "shared": [
+          0.7073574816966023,
+          0.7004478162482757,
+          0.7008907709881876
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.7145270368973653,
+        "always_shared": 0.7008907709881876,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2585.5039954185486
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_float32_g1_b2_c1280_s16",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "shared",
+        "licm": "shared",
+        "grid_waves": "shared",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 3.6279999185353518,
+        "prefetch": 4.972000140696764,
+        "shared": 4.399999976158142
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "same"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7372262977027848,
+          0.7226162311580793,
+          0.7182103255635703
+        ],
+        "shared": [
+          0.8212648742976,
+          0.8256548650770665,
+          0.8244343743145456
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.8244343743145456,
+        "licm": 0.8244343743145456,
+        "grid_waves": 0.8244343743145456,
+        "always_prefetch": 0.7226162311580793,
+        "always_shared": 0.8244343743145456,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 736.2879998981953
+        },
+        "grid_waves": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 736.2879998981953
+        },
+        "licm": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 736.2879998981953
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 736.2879998981953
+        },
+        "random": {
+          "kept": 3.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 736.2879998981953
+        }
+      }
+    },
+    {
+      "case": "gn_float32_g1_b8_c1280_s16",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 5.692000035196543,
+        "prefetch": 8.98400042206049,
+        "shared": 7.980000227689743
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.6298440957781221,
+          0.6414755179041848,
+          0.6300088519179553
+        ],
+        "shared": [
+          0.7061777885883751,
+          0.7132094259572835,
+          0.7106981060145382
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.6300088519179553,
+        "always_shared": 0.7106981060145382,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1287.4240092933178
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_float32_g1_b16_c1280_s16",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 8.25599953532219,
+        "prefetch": 13.100000098347664,
+        "shared": 11.827999725937843
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.6274449974962878,
+          0.6296183468555209,
+          0.633241319650707
+        ],
+        "shared": [
+          0.6924636834548134,
+          0.6975643283280782,
+          0.699762782568519
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.6296183468555209,
+        "always_shared": 0.6975643283280782,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1879.4559985399246
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b2_c256_s63",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "prefetch",
+        "licm": "prefetch",
+        "grid_waves": "prefetch",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 5.836000200361013,
+        "prefetch": 6.907999981194735,
+        "shared": 14.179999940097332
+      },
+      "waves": {
+        "prefetch": "same",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.852305927232065,
+          0.851438604181012,
+          0.8291835349232821
+        ],
+        "shared": [
+          0.4130982258604536,
+          0.40737587650002377,
+          0.4036076543795785
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 0.851438604181012,
+        "licm": 0.851438604181012,
+        "grid_waves": 0.851438604181012,
+        "always_prefetch": 0.851438604181012,
+        "always_shared": 0.40737587650002377,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 2,
+          "exact": 1,
+          "near": 1,
+          "device_us": 710.0160047411919
+        },
+        "grid_waves": {
+          "kept": 2,
+          "exact": 1,
+          "near": 1,
+          "device_us": 710.0160047411919
+        },
+        "licm": {
+          "kept": 2,
+          "exact": 1,
+          "near": 1,
+          "device_us": 710.0160047411919
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1516.864001750946
+        },
+        "random": {
+          "kept": 2.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 920.7840021699667
+        }
+      }
+    },
+    {
+      "case": "gn_bfloat16_g1_b8_c256_s63",
+      "family": "group_norm_silu",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 15.168000012636185,
+        "prefetch": 20.471999421715736,
+        "shared": 46.69199883937836
+      },
+      "waves": {
+        "prefetch": "extra",
+        "shared": "extra"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.7398502083086308,
+          0.7421615878151454,
+          0.7421506697490227
+        ],
+        "shared": [
+          0.3242873081962607,
+          0.32494868084144773,
+          0.3251428965538284
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.7421506697490227,
+        "always_shared": 0.32494868084144773,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 4623.9040195941925
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t128_h8_d64_bh1_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 2.0759999752044678,
+        "prefetch": 2.047999994829297,
+        "shared": 2.0840000361204147
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9866666755364057,
+          1.0238569253347287,
+          1.0163934484890818
+        ],
+        "shared": [
+          0.9370229734763006,
+          1.0056496506279904,
+          0.998054459946732
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0163934484890818,
+        "always_shared": 0.998054459946732,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0163934484890818
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 370.07999513298273
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 0.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t512_h12_d96_bh1_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 7.964000105857849,
+        "prefetch": 7.968000136315823,
+        "shared": 8.212000131607056
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0055416039626954,
+          0.9984947201300954,
+          1.0034722486889995
+        ],
+        "shared": [
+          0.9751098474294543,
+          0.9697855722839858,
+          0.9721135179264221
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0034722486889995,
+        "always_shared": 0.9721135179264221,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0034722486889995
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1358.1760227680206
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 0.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t2048_h24_d128_bh1_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 26.923999190330505,
+        "prefetch": 26.96000039577484,
+        "shared": 27.171999216079712
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0007429131091954,
+          1.0014832506638367,
+          1.00059277272721
+        ],
+        "shared": [
+          0.9913081590402054,
+          0.992366354291258,
+          0.9898469943640321
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0007429131091954,
+        "always_shared": 0.9913081590402054,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0007429131091954
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 4554.4320195913315
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 0.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t1024_h16_d256_bh1_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 18.991999328136444,
+        "prefetch": 21.560000255703926,
+        "shared": 21.883999928832054
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.881664501712125,
+          0.8791921704018363,
+          0.8819482457192104
+        ],
+        "shared": [
+          0.8686665656470414,
+          0.864585287148365,
+          0.8676658878975985
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.881664501712125,
+        "always_shared": 0.8676658878975985,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 3541.664019227028
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t128_h8_d64_bh2_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "prefetch",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 1.9600000232458115,
+        "prefetch": 2.0119999535381794,
+        "shared": 2.067999914288521
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.945454598905108,
+          1.0316205633627187,
+          0.9863547855603702
+        ],
+        "shared": [
+          0.9096385105618267,
+          0.9919517661106098,
+          0.9459459823902718
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9863547855603702,
+        "always_shared": 0.9459459823902718,
+        "screened": 1.0,
+        "full_screen": 0.9863547855603702,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 340.22399690002203
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t512_h12_d96_bh2_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 4.848000127822161,
+        "prefetch": 4.887999966740608,
+        "shared": 5.024000070989132
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9909983900008574,
+          0.9877250426316341,
+          0.995121914284254
+        ],
+        "shared": [
+          0.9575471218920565,
+          0.9747633982514015,
+          0.9874312607779049
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9909983900008574,
+        "always_shared": 0.9747633982514015,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 838.7200012803078
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t2048_h24_d128_bh2_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 14.387999661266804,
+        "prefetch": 14.35600034892559,
+        "shared": 14.600000344216824
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9988867804743926,
+          0.999165965272697,
+          1.0022289852022475
+        ],
+        "shared": [
+          0.9841052412352568,
+          0.9857182284970893,
+          0.9841356735276137
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.999165965272697,
+        "always_shared": 0.9841356735276137,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 2443.3280155062675
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t1024_h16_d256_bh2_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 10.672000236809254,
+        "prefetch": 11.827999725937843,
+        "shared": 12.175999581813812
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.8937181503301649,
+          0.9001023168832224,
+          0.8980352389822871
+        ],
+        "shared": [
+          0.8708935679385156,
+          0.8746297809001651,
+          0.8734801449319164
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.8980352389822871,
+        "always_shared": 0.8734801449319164,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1965.0560021400452
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t128_h8_d64_bh4_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "prefetch"
+      },
+      "median_us": {
+        "base": 1.8479999853298068,
+        "prefetch": 1.8439999548718333,
+        "shared": 1.9600000232458115
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          1.0088300253370375,
+          1.0066964145055828,
+          0.997811863154677
+        ],
+        "shared": [
+          0.9210526749897341,
+          0.9534883864023949,
+          1.0
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 1.0066964145055828,
+        "always_shared": 0.9534883864023949,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0066964145055828
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 0,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 317.8879991173744
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 0.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t512_h12_d96_bh4_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 4.1240002028644085,
+        "prefetch": 4.1240002028644085,
+        "shared": 4.379999823868275
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9762583495933368,
+          0.9884947510419897,
+          1.005808369777454
+        ],
+        "shared": [
+          0.9431407843618508,
+          0.9420423059915121,
+          0.9445454553151427
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9884947510419897,
+        "always_shared": 0.9431407843618508,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 715.7759927213192
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t2048_h24_d128_bh4_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 10.768000036478043,
+        "prefetch": 11.060000397264957,
+        "shared": 11.28000020980835
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9710039355044784,
+          0.9724902140835843,
+          0.9732561999465676
+        ],
+        "shared": [
+          0.9529036552761039,
+          0.9553666224786063,
+          0.952465382444768
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9724902140835843,
+        "always_shared": 0.9529036552761039,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1879.4239982962608
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t1024_h16_d256_bh4_bd32",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 10.003999806940556,
+        "prefetch": 11.803999543190002,
+        "shared": 12.091999873518944
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.8475093353177985,
+          0.8388315902372753,
+          0.8491013519098862
+        ],
+        "shared": [
+          0.8285905748251218,
+          0.820664634550902,
+          0.8285903398703375
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.8475093353177985,
+        "always_shared": 0.8285903398703375,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1924.8959869146347
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t128_h8_d64_bh4_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "prefetch",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 1.8360000103712082,
+        "prefetch": 1.8680000212043524,
+        "shared": 2.0600000862032175
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9667359551629167,
+          0.9767441932011974,
+          0.9910112331626171
+        ],
+        "shared": [
+          0.8909853477160357,
+          0.8802281629695026,
+          0.8919450199455593
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9767441932011974,
+        "always_shared": 0.8909853477160357,
+        "screened": 1.0,
+        "full_screen": 0.9767441932011974,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 323.1679992750287
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t512_h12_d96_bh4_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 3.5920001100748777,
+        "prefetch": 3.6959999706596136,
+        "shared": 3.892000066116452
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9573106121762602,
+          0.9460020887060576,
+          0.9768977058305186
+        ],
+        "shared": [
+          0.9212435279415467,
+          0.922842587819105,
+          0.9318182023176872
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9573106121762602,
+        "always_shared": 0.922842587819105,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 638.2399946451187
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t2048_h24_d128_bh4_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 9.271999821066856,
+        "prefetch": 10.036000050604343,
+        "shared": 10.251999832689762
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9268485501527716,
+          0.9181564697732274,
+          0.9287430090220479
+        ],
+        "shared": [
+          0.9035394695029442,
+          0.9024577312692712,
+          0.9107353145026479
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9268485501527716,
+        "always_shared": 0.9035394695029442,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1682.8159987926483
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t1024_h16_d256_bh4_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 9.560000151395798,
+        "prefetch": 9.875999763607979,
+        "shared": 10.652000084519386
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9758097642816401,
+          0.972839492214594,
+          0.980714036286996
+        ],
+        "shared": [
+          0.8974926147955121,
+          0.9014084968916178,
+          0.9058330068999714
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9758097642816401,
+        "always_shared": 0.9014084968916178,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1718.0159986019135
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t128_h8_d64_bh8_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 1.7839999636635184,
+        "prefetch": 1.8119999440386891,
+        "shared": 2.047999994829297
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9889135056099407,
+          0.9911894242063485,
+          0.9115043962880511
+        ],
+        "shared": [
+          0.8691406514233081,
+          0.8785425225245395,
+          0.8562367971363307
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9889135056099407,
+        "always_shared": 0.8691406514233081,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 334.04800016433
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t512_h12_d96_bh8_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 4.184000194072723,
+        "prefetch": 4.379999823868275,
+        "shared": 4.623999819159508
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9439338255946571,
+          0.9605142542487048,
+          0.9477006503197433
+        ],
+        "shared": [
+          0.8947368528546008,
+          0.9035088498625227,
+          0.9086956675785867
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9477006503197433,
+        "always_shared": 0.9035088498625227,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 772.4480032920837
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b1_t2048_h24_d128_bh8_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 9.251999668776989,
+        "prefetch": 10.023999959230423,
+        "shared": 10.328000411391258
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9254683037132357,
+          0.9217564483632285,
+          0.9220935447121816
+        ],
+        "shared": [
+          0.8993028246449873,
+          0.897744892209914,
+          0.8980842320581024
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9220935447121816,
+        "always_shared": 0.8980842320581024,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1681.0879930853844
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    },
+    {
+      "case": "rope_b2_t1024_h16_d256_bh8_bd64",
+      "family": "rotary_embedding",
+      "project": "sgl-project/sglang",
+      "choices": {
+        "base": "base",
+        "participants": "base",
+        "licm": "base",
+        "grid_waves": "base",
+        "always_prefetch": "prefetch",
+        "always_shared": "shared",
+        "screened": "base",
+        "full_screen": "base",
+        "oracle": "base"
+      },
+      "median_us": {
+        "base": 9.720000438392162,
+        "prefetch": 9.832000359892845,
+        "shared": 10.78800018876791
+      },
+      "waves": {
+        "prefetch": "unknown",
+        "shared": "unknown"
+      },
+      "paired": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "prefetch": [
+          0.9987694737817218,
+          0.981905867144798,
+          0.9877049195970885
+        ],
+        "shared": [
+          0.905009245406692,
+          0.8945054613283235,
+          0.8967310473953931
+        ]
+      },
+      "speedup": {
+        "base": 1.0,
+        "participants": 1.0,
+        "licm": 1.0,
+        "grid_waves": 1.0,
+        "always_prefetch": 0.9877049195970885,
+        "always_shared": 0.8967310473953931,
+        "screened": 1.0,
+        "full_screen": 1.0,
+        "oracle": 1.0
+      },
+      "filters": {
+        "participants": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "grid_waves": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "licm": {
+          "kept": 1,
+          "exact": 1,
+          "near": 1,
+          "device_us": 0
+        },
+        "full": {
+          "kept": 3,
+          "exact": 1,
+          "near": 1,
+          "device_us": 1718.5279875993729
+        },
+        "random": {
+          "kept": 1.0,
+          "exact": 1.0,
+          "near": 1.0,
+          "device_us": 0.0
+        }
+      }
+    }
+  ]
+}

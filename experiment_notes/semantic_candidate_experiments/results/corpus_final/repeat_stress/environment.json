@@ -1,0 +1,28 @@
+{
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "cuda": "13.0",
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "compiler": "541d26392771e653edb922004c0979f4dcaf8a660320b43a3da0add54348f10c",
+  "scripts": {
+    "corpus_capture.py": "f7f2b2a2fb1b0df0fd6654995154bb3a067910e34f9c2b2bb61e797441fbb543",
+    "native.py": "249e41a4ed0bcd7602e8ad72302aebc695280facbc958b3e689d1601b9d2850f",
+    "prefetch.py": "7b6004634cf765653c612c1d74210b793c86aa8083b527e357cc05515e209197",
+    "participation_experiment.py": "495de3c97ff305801440711c54a0959acbf50198cafe3137eb63d5d83e11dd54",
+    "corpus_evaluate.py": "3c93b5488e1ee1e270c97fb3dc5d03377a8a0bdbd6848be5e470d01cb5aa06ed",
+    "corpus_sources.py": "470d0f7fccb3cb7cb38ec06bb632cb360c18445c36241336ea82431b27e69c3c",
+    "corpus_stress.py": "72d0a61322283f950b846b7b5ebee67c90d4af2f1e6a00f5e2e47630600294a1"
+  },
+  "protocol": "370e8379bff10b131f64ec36964a07e60a7ae363a251fa7100614d638fa99658",
+  "checkout": "0cd9eb0f42fb9a106630eb6ef61ef0eed696b03e",
+  "sources": {
+    "corpus_stress": {
+      "repository": "constructed",
+      "function": "affine_and_copy"
+    }
+  }
+}

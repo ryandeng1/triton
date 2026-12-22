@@ -56,6 +56,24 @@ def TritonLoopUnroll : Pass</*cli-arg*/"triton-loop-unroll", /*Op*/"mlir::Module
   let dependentDialects = ["mlir::triton::TritonDialect"];
 }
 
+def TritonPrefetchReplicated : Pass<"triton-prefetch-replicated", "mlir::ModuleOp"> {
+  let summary = "Prefetch replicated reads across a loop with other dependences";
+  let description = [{
+    Assume a data-race-free invocation. Carry the next iteration's replicated
+    inputs through the loop while preserving other loads, stores and CTA
+    barriers in their original order. Guard the number of participating
+    programs, loop entry and the final iteration.
+  }];
+  let options = [
+    Option<"maxRegisters", "max-registers", "unsigned", "0",
+           "Budget for estimated i32 registers per thread of prefetched values (0 is unlimited)">,
+    Option<"sharedBody", "shared-body", "bool", "false",
+           "Use one loop with guarded loads for both prefetch and fallback">
+  ];
+  let dependentDialects = ["mlir::triton::TritonDialect", "mlir::scf::SCFDialect",
+                           "mlir::arith::ArithDialect", "mlir::ub::UBDialect"];
+}
+
 def TritonPromotePrivateState : Pass<"triton-promote-private-state", "mlir::ModuleOp"> {
   let summary = "Promote exclusively updated global tiles to loop-carried values";
   let description = [{

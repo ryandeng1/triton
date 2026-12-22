@@ -1,0 +1,20 @@
+{
+  "repository": "flagos-ai/FlagGems",
+  "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+  "path": "src/flag_gems/fused/rwkv_ka_fusion.py",
+  "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/fused/rwkv_ka_fusion.py#L24-L62",
+  "source_sha256": "019f925648982cf640100c8203dcdc7ada751ca27f3fd2422de431110cf9c116",
+  "function": "rwkv_ka_fusion_kernel",
+  "extraction": "Pinned lines 24 through 62 match the local file from @triton.jit to EOF. Removed provider imports, logger and wrapper.",
+  "upstream_lines_24_62_sha256": "a85a69623da6b1b785b530753dbabb957c7d409d82e57a9d788924a92534463e",
+  "wrapper_lines": [
+    65,
+    86
+  ],
+  "local_file": "rwkv_ka_fusion.py",
+  "local_sha256": "ae0bf4855f395ea65f13ac73e39403e0248248e538e85222f0b2219fafdd2236",
+  "license": "Apache-2.0",
+  "license_path": "../../results/semantic_funnel_final/LICENSE.FlagGems",
+  "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+  "host_adaptation": "Use the provider launch for 2-D inputs with C = H * N and power-of-two N. Pad grid dimensions y and z with ones."
+}
