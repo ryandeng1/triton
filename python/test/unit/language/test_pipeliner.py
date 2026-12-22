@@ -505,6 +505,139 @@ def test_pipeline_overlapping_argument_views_preserve_recurrence(device, contrac
     assert "ttg.async_copy_global_to_local" not in kernel.asm["ttgir"]
 
 
+@triton.jit
+def _dense_pipeline_rows(X, Y, x_row_stride, y_row_stride, x_head_stride, y_head_stride, HEADS: tl.constexpr,
+                         WIDTH: tl.constexpr, MODE: tl.constexpr):
+    pid = tl.program_id(0).to(tl.int64)
+    X += pid * x_row_stride
+    Y += pid * y_row_stride
+    cols = tl.arange(0, WIDTH)
+    for h in range(HEADS):
+        mask = cols < WIDTH
+        if MODE == "hole":
+            mask = mask & (h < HEADS - 1)
+        elif MODE == "pid":
+            mask = mask & (pid == 0)
+        src = h * x_head_stride + cols
+        if MODE == "shift":
+            dst = (h + 1) * y_head_stride + cols
+        else:
+            dst = h * y_head_stride + cols
+        value = tl.load(X + src, mask, other=0., volatile=MODE == "volatile")
+        if MODE == "rotate" or MODE == "escape":
+            shift: tl.constexpr = WIDTH // 4 if MODE == "rotate" else -1
+            offsets = h * x_head_stride + (cols + shift) % WIDTH
+            value += tl.load(X + offsets, mask, other=0.)
+        tl.store(Y + dst, value + 1., mask)
+
+
+def test_dense_pipeline_rejects_invalid_options():
+    if not is_cuda():
+        pytest.skip("NVIDIA dense pipeline inference")
+    from triton.backends.nvidia.compiler import CUDAOptions
+
+    for depth in (True, 1, 5):
+        with pytest.raises(ValueError, match="dense_pipeline_stages"):
+            CUDAOptions(dense_pipeline_stages=depth)
+    with pytest.raises(ValueError, match="dense_pipeline_guard"):
+        CUDAOptions(dense_pipeline_guard="unknown")
+    with pytest.raises(ValueError, match="one pipeline inference policy"):
+        CUDAOptions(dense_pipeline_stages=4, contract_pipeline_stages=2)
+
+
+@pytest.mark.parametrize("guard", ["drf", "interval"])
+def test_dense_pipeline_preserves_overlapping_views(device, guard):
+    if not is_cuda():
+        pytest.skip("NVIDIA dense pipeline inference")
+    check_capabilities()
+    heads, width = 8, 128
+    stride = heads * width
+    x = torch.arange(3 * stride, device=device, dtype=torch.float32)
+    y = torch.empty_like(x)
+    args = (x, y, stride, stride, width, width, heads, width, "dense")
+    options = dict(num_warps=2, num_stages=1)
+    baseline = _dense_pipeline_rows.warmup(*args, grid=(3, ), **options)
+    assert baseline.metadata.dense_pipeline_guard == "interval"
+    kernel = _dense_pipeline_rows[(3, )](*args, dense_pipeline_stages=4, dense_pipeline_guard=guard, **options)
+    assert baseline.metadata.dense_pipeline_stages == 0 and kernel.metadata.dense_pipeline_stages == 4
+    assert torch.equal(y, x + 1.)
+    assert kernel.metadata.dense_pipeline_guard == guard
+    assert "ttg.async_copy_global_to_local" not in baseline.asm["ttgir"]
+    assert "tt.experimental_alias_group" not in kernel.asm["ttir"]
+    assert ("tt.get_num_programs" in kernel.asm["ttgir"]) == (guard == "drf")
+    assert ("arith.cmpi uge" in kernel.asm["ttgir"]) == (guard == "interval")
+    fast, fallback = kernel.asm["ttgir"].split("} else {", 1)
+    assert "scf.if" in fast and "ttg.async_copy_global_to_local" in fast
+    assert "tt.load" in fallback and "ttg.async_copy_global_to_local" not in fallback
+
+    # Reuse the *same binary* with identical pointers, then with shifted views.
+    # For one program there is no witness. For multiple programs a padding
+    # head keeps adjacent rows disjoint. Both allow a genuine recurrence.
+    kernel[(3, 1, 1)](x, x, *args[2:])
+    assert torch.equal(x, y)
+    for grid, row_stride in ((1, stride), (3, stride + width)):
+        storage = torch.full((grid, heads + 1, width), -1000., device=device)
+        storage[:, 0] = torch.arange(grid * width, device=device).view(grid, width)
+        expected = storage[:, :1] + torch.arange(heads + 1, device=device)[None, :, None]
+        kernel[(grid, 1, 1)](storage, storage[:, 1:], row_stride, row_stride, *args[4:])
+        assert torch.equal(storage, expected)
+
+    # A zero input head stride rereads head 1, including after it was updated.
+    # The two row strides alone cannot rule out this loop-carried dependence.
+    storage = torch.arange(3 * stride, device=device, dtype=torch.float32).view(3, heads, width)
+    expected = (storage[:, 1:2] + 1.).expand_as(storage).clone()
+    expected[:, 2:] += 1.
+    kernel[(3, 1, 1)](storage[:, 1:], storage, stride, stride, 0, width, *args[6:])
+    assert torch.equal(storage, expected)
+
+
+@pytest.mark.parametrize("mode", ["rotate", "escape"])
+def test_dense_pipeline_checks_additional_reads(device, mode):
+    if not is_cuda():
+        pytest.skip("NVIDIA dense pipeline inference")
+    check_capabilities()
+    heads, width = 8, 128
+    stride = heads * width
+    # Signed remainder can put the first column of a second read before
+    # the start of the row. Keep a prefix to make that access valid.
+    storage = torch.arange(2 * stride + width, device=device, dtype=torch.float32)
+    x = storage[width:].view(2, heads, width)
+    y = torch.empty_like(x)
+    kernel = _dense_pipeline_rows[(2, )](x, y, stride, stride, width, width, heads, width, mode, num_stages=1,
+                                         num_warps=2, dense_pipeline_stages=4, dense_pipeline_guard="drf")
+    other = x.roll(-width // 4, dims=-1) if mode == "rotate" else storage[width - 1:-1].view_as(x)
+    assert torch.equal(y, x + other + 1.)
+    assert ("ttg.async_copy_global_to_local" in kernel.asm["ttgir"]) == (mode == "rotate")
+
+
+@pytest.mark.parametrize("mode", ["hole", "pid", "shift", "volatile"])
+def test_dense_pipeline_rejects_unsupported_accesses(device, mode):
+    if not is_cuda():
+        pytest.skip("NVIDIA dense pipeline inference")
+    check_capabilities()
+    grid, heads, width = 3, 8, 128
+    stride = heads * width
+    # Skipping the last head or all but program zero removes the cross-program
+    # conflict for an output shifted by one head, even with dense row strides.
+    storage = torch.arange((grid * heads + 1) * width, device=device, dtype=torch.float32).view(-1, width)
+    output = torch.full_like(storage, -1000.) if mode in ("shift", "volatile") else storage[1:]
+    expected = output.clone()
+    if mode == "shift":
+        expected[1:] = storage[:-1] + 1.
+    elif mode == "volatile":
+        expected[:-1] = storage[:-1] + 1.
+    else:
+        for pid in range(1 if mode == "pid" else grid):
+            start = pid * heads
+            count = heads if mode == "pid" else heads - 1
+            expected[start:start + count] = storage[start] + torch.arange(1, count + 1, device=device)[:, None]
+    kernel = _dense_pipeline_rows[(grid, )](storage, output, stride, stride, width, width, heads, width, mode,
+                                            dense_pipeline_stages=4, dense_pipeline_guard="drf", num_stages=1,
+                                            num_warps=2)
+    assert torch.equal(output, expected)
+    assert "ttg.async_copy_global_to_local" not in kernel.asm["ttgir"]
+
+
 @pytest.mark.parametrize("ROW_COUNT", [0, 1, 2, 3])
 @pytest.mark.parametrize("NUM_STAGES", [1, 2, 3, 4, 5])
 def test_pipeline_epilogue(ROW_COUNT, NUM_STAGES, device):

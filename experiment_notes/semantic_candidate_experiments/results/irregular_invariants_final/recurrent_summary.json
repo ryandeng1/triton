@@ -1,0 +1,497 @@
+{
+  "records": [
+    {
+      "case": "upstream1024",
+      "selection": {
+        "baseline": "baseline.bv8",
+        "drf": "drf.bv8",
+        "alias": "alias.bv8"
+      },
+      "pairs": {
+        "drf_vs_baseline": [
+          "baseline.bv8",
+          "drf.bv8"
+        ],
+        "alias_vs_baseline": [
+          "baseline.bv8",
+          "alias.bv8"
+        ],
+        "drf_vs_alias": [
+          "alias.bv8",
+          "drf.bv8"
+        ],
+        "drf_vs_same_baseline": [
+          "baseline.bv8",
+          "drf.bv8"
+        ],
+        "drf_vs_same_alias": [
+          "alias.bv8",
+          "drf.bv8"
+        ]
+      },
+      "speedups": {
+        "drf_vs_baseline": [
+          1.084483434424218,
+          1.0840655990061714,
+          1.08353528540051
+        ],
+        "alias_vs_baseline": [
+          1.0992760042671845,
+          1.0998117861722252,
+          1.0988180681691393
+        ],
+        "drf_vs_alias": [
+          0.9862042205073048,
+          0.9855010574560722,
+          0.9859203525650939
+        ],
+        "drf_vs_same_baseline": [
+          1.084483434424218,
+          1.0840655990061714,
+          1.08353528540051
+        ],
+        "drf_vs_same_alias": [
+          0.9862042205073048,
+          0.9855010574560722,
+          0.9859203525650939
+        ]
+      },
+      "median_speedup": {
+        "drf_vs_baseline": 1.0840655990061714,
+        "alias_vs_baseline": 1.0992760042671845,
+        "drf_vs_alias": 0.9859203525650939,
+        "drf_vs_same_baseline": 1.0840655990061714,
+        "drf_vs_same_alias": 0.9859203525650939
+      },
+      "median_us": {
+        "alias.bv8": 684.0479969978333,
+        "baseline.bv8": 751.9040107727051,
+        "drf.bv8": 693.7680244445801
+      },
+      "evidence": {
+        "alias.bv8": {
+          "registers": 107,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "ba894eaad34c2eab7f6513cc42fd952a71a3b8e4619fb9cd5cf72dadb6a3c386",
+          "cubin_sha256": "5dfea9b74cd0d6089f95b172e65fc80afb84faccf1f44c4847201187511adfed",
+          "config": [
+            8,
+            1,
+            3
+          ],
+          "grid": [
+            1,
+            16,
+            16
+          ],
+          "ttir_sha256": "217431e895606c041a250c11fc4c03872d6eafc8c366225e3d6fb2db0455f453",
+          "ttgir_sha256": "a62e69272d68275a3afa67dca2d4dadefaec792776d8730ca20e0b25806f6820",
+          "ttgir_lines": {
+            "grid_y": [],
+            "guard_y": [],
+            "else": [
+              136
+            ],
+            "loop": [
+              146
+            ],
+            "A_log": [
+              140
+            ],
+            "dt_bias": [
+              141
+            ],
+            "exp_A_log": [
+              143
+            ]
+          },
+          "multiple_y_programs": true
+        },
+        "baseline.bv8": {
+          "registers": 96,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "9378de991397a387262636e0bb6b10ad6330af36a13db68c2a8f9521ad401b83",
+          "cubin_sha256": "3a9004ebfedcaf580b267d4cfd7ce8907df59d70b139147734943485c0605d38",
+          "config": [
+            8,
+            1,
+            3
+          ],
+          "grid": [
+            1,
+            16,
+            16
+          ],
+          "ttir_sha256": "6f90c28a65e347dc9466333b86e8ee8b9363bcb80d64d8c6b7698ae7ca0e5ee7",
+          "ttgir_sha256": "91679d0eca8c24f038ff33fe5f9f939af915bfc8a422aa36beb092850eac139a",
+          "ttgir_lines": {
+            "grid_y": [],
+            "guard_y": [],
+            "else": [
+              136
+            ],
+            "loop": [
+              141
+            ],
+            "A_log": [
+              148
+            ],
+            "dt_bias": [
+              150
+            ],
+            "exp_A_log": [
+              159
+            ]
+          },
+          "multiple_y_programs": true
+        },
+        "drf.bv8": {
+          "registers": 127,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "19b2e8c384f1d914fd4028187bf267096405a882d321eb57c1b8e7c167263ec0",
+          "cubin_sha256": "2db944425b14efb4cf567a514ef47ed15e448adf89ce7e3dee05907973bf53e9",
+          "config": [
+            8,
+            1,
+            3
+          ],
+          "grid": [
+            1,
+            16,
+            16
+          ],
+          "ttir_sha256": "6f90c28a65e347dc9466333b86e8ee8b9363bcb80d64d8c6b7698ae7ca0e5ee7",
+          "ttgir_sha256": "3a9ca28ecdc3fe9a3addd7ebbf29c74e86af844fda33dc189b0a06168127efc8",
+          "ttgir_lines": {
+            "grid_y": [
+              141
+            ],
+            "guard_y": [
+              145
+            ],
+            "else": [
+              136,
+              231
+            ],
+            "loop": [
+              150,
+              232
+            ],
+            "A_log": [
+              146,
+              239
+            ],
+            "dt_bias": [
+              147,
+              241
+            ],
+            "exp_A_log": [
+              148,
+              250
+            ]
+          },
+          "multiple_y_programs": true
+        }
+      },
+      "validation_count": 48
+    },
+    {
+      "case": "upstream500",
+      "selection": {
+        "baseline": "baseline.bv32",
+        "drf": "drf.bv16",
+        "alias": "alias.bv32"
+      },
+      "pairs": {
+        "drf_vs_baseline": [
+          "baseline.bv32",
+          "drf.bv16"
+        ],
+        "alias_vs_baseline": [
+          "baseline.bv32",
+          "alias.bv32"
+        ],
+        "drf_vs_alias": [
+          "alias.bv32",
+          "drf.bv16"
+        ],
+        "drf_vs_same_baseline": [
+          "baseline.bv16",
+          "drf.bv16"
+        ],
+        "drf_vs_same_alias": [
+          "alias.bv16",
+          "drf.bv16"
+        ]
+      },
+      "speedups": {
+        "drf_vs_baseline": [
+          0.8266197623885868,
+          0.8268209597207398,
+          0.8267945763519252
+        ],
+        "alias_vs_baseline": [
+          1.055489314085708,
+          1.0554213755049418,
+          1.055104831633734
+        ],
+        "drf_vs_alias": [
+          0.7833378327587532,
+          0.7834667345854257,
+          0.7835110090394717
+        ],
+        "drf_vs_same_baseline": [
+          0.891646137525558,
+          0.8917001874883747,
+          0.8914269985574628
+        ],
+        "drf_vs_same_alias": [
+          0.8172858577153204,
+          0.8176135884361138,
+          0.8175063501178709
+        ]
+      },
+      "median_speedup": {
+        "drf_vs_baseline": 0.8267945763519252,
+        "alias_vs_baseline": 1.0554213755049418,
+        "drf_vs_alias": 0.7834667345854257,
+        "drf_vs_same_baseline": 0.891646137525558,
+        "drf_vs_same_alias": 0.8175063501178709
+      },
+      "median_us": {
+        "alias.bv16": 426.9559979438782,
+        "alias.bv32": 409.1640114784241,
+        "baseline.bv16": 465.6279981136322,
+        "baseline.bv32": 431.7919909954071,
+        "drf.bv16": 522.3360061645508
+      },
+      "evidence": {
+        "alias.bv16": {
+          "registers": 106,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "624cca12763748fdf035630a991938c3a5d0a10bc960ef780eec953ba09e8dd5",
+          "cubin_sha256": "af99f3d81110521bbd3946fa048078229e6e318413120b850b29e3f5c2a6fefc",
+          "config": [
+            16,
+            1,
+            2
+          ],
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "ttir_sha256": "c89c0d0cd0d1763beb272dbd12130df4b87187fd60fb1c61bba92311ed1a6e67",
+          "ttgir_sha256": "130d01a4584110e4cdde5a08c86d6343f74bcce027af4010c393b0f8995bb8a4",
+          "ttgir_lines": {
+            "grid_y": [],
+            "guard_y": [],
+            "else": [
+              133
+            ],
+            "loop": [
+              143
+            ],
+            "A_log": [
+              137
+            ],
+            "dt_bias": [
+              138
+            ],
+            "exp_A_log": [
+              140
+            ]
+          },
+          "multiple_y_programs": true
+        },
+        "alias.bv32": {
+          "registers": 116,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "6b334e845a2e7e91b7d4a8ac3c42bfece1127a533e135f0c2b785889ef569efa",
+          "cubin_sha256": "85bd7b14648d707beacb6a66d308487546d6e97742b0c285f8417242f3ee6ac1",
+          "config": [
+            32,
+            2,
+            2
+          ],
+          "grid": [
+            1,
+            2,
+            8
+          ],
+          "ttir_sha256": "b6a232c46a8bc67237387e84920e7215a441381d06cb19dce090617c73e2aa69",
+          "ttgir_sha256": "f5e4e7bb2205cba3434f1be04480e7adb0a850e3c65a29cc4e04449848dc64a8",
+          "ttgir_lines": {
+            "grid_y": [],
+            "guard_y": [],
+            "else": [
+              132
+            ],
+            "loop": [
+              142
+            ],
+            "A_log": [
+              136
+            ],
+            "dt_bias": [
+              137
+            ],
+            "exp_A_log": [
+              139
+            ]
+          },
+          "multiple_y_programs": true
+        },
+        "baseline.bv16": {
+          "registers": 104,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "0b58143483bcdeea708bd46ba6b0d6e57554ab02595ed7d38f968723b1ad708f",
+          "cubin_sha256": "739b1d74a5252281b82d0dfad860d0f43cf7200be1c8b3f2f29ae8c4eb5ef7eb",
+          "config": [
+            16,
+            1,
+            2
+          ],
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "ttir_sha256": "129c0928a8a13ac16d12a9445a5f7ed9b52cfd448d00e7168b8d83c19a3b7464",
+          "ttgir_sha256": "a9cf9869ec11574c1e2fe93ece3a54f4650d5f936e36c880ff7cc584ebeeafa5",
+          "ttgir_lines": {
+            "grid_y": [],
+            "guard_y": [],
+            "else": [
+              133
+            ],
+            "loop": [
+              138
+            ],
+            "A_log": [
+              143
+            ],
+            "dt_bias": [
+              145
+            ],
+            "exp_A_log": [
+              154
+            ]
+          },
+          "multiple_y_programs": true
+        },
+        "baseline.bv32": {
+          "registers": 114,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "08382702a021800ffbcd9135a8fb3679eb5782270fb4b1e7eee38391685e90eb",
+          "cubin_sha256": "4f672a3d761db8646acb2a141d750949ad65ea08e6ee7250f4f3c67f46e80430",
+          "config": [
+            32,
+            2,
+            2
+          ],
+          "grid": [
+            1,
+            2,
+            8
+          ],
+          "ttir_sha256": "293fe6f62db48a1fdaf01143dd4c0f350a7f831193b86faea93af9ef2e23f12a",
+          "ttgir_sha256": "a32e8143c33a7ede242d9f428ffd70b6a5f9cdd7921a63284099811f5dae2766",
+          "ttgir_lines": {
+            "grid_y": [],
+            "guard_y": [],
+            "else": [
+              132
+            ],
+            "loop": [
+              137
+            ],
+            "A_log": [
+              142
+            ],
+            "dt_bias": [
+              144
+            ],
+            "exp_A_log": [
+              153
+            ]
+          },
+          "multiple_y_programs": true
+        },
+        "drf.bv16": {
+          "registers": 128,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "2b905a1b28da68b440bd2638fd200ded93fdccdd014247d22642dc115f9557a8",
+          "cubin_sha256": "861565e0792e55b7f9e863edf73f66ecbfae166faa9791fec9c4ae3592c98b43",
+          "config": [
+            16,
+            1,
+            2
+          ],
+          "grid": [
+            1,
+            4,
+            8
+          ],
+          "ttir_sha256": "129c0928a8a13ac16d12a9445a5f7ed9b52cfd448d00e7168b8d83c19a3b7464",
+          "ttgir_sha256": "78b387441bf7443bc3a090e42a46fabdabb6ff74cd4ba25ecc87b981c6d3f575",
+          "ttgir_lines": {
+            "grid_y": [
+              138
+            ],
+            "guard_y": [
+              142
+            ],
+            "else": [
+              133,
+              226
+            ],
+            "loop": [
+              147,
+              227
+            ],
+            "A_log": [
+              143,
+              232
+            ],
+            "dt_bias": [
+              144,
+              234
+            ],
+            "exp_A_log": [
+              145,
+              243
+            ]
+          },
+          "multiple_y_programs": true
+        }
+      },
+      "validation_count": 48
+    }
+  ],
+  "libtriton_sha256": "9913c89d1ecc93440e0acdc43c5b4f7bc03d40b35b2ecaed94d4811a1deba65e"
+}

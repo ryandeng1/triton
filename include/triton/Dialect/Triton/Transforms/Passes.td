@@ -56,12 +56,28 @@ def TritonLoopUnroll : Pass</*cli-arg*/"triton-loop-unroll", /*Op*/"mlir::Module
   let dependentDialects = ["mlir::triton::TritonDialect"];
 }
 
+def TritonPromotePrivateState : Pass<"triton-promote-private-state", "mlir::ModuleOp"> {
+  let summary = "Promote exclusively updated global tiles to loop-carried values";
+  let description = [{
+    Assume a data-race-free invocation with ordinary global memory. Forward
+    a masked update to its next iteration when active addresses are distinct.
+    Other reads must have a second program reading the same bytes at every
+    iteration. Guard grid size, strides and loop entry and retain a fallback.
+    This does not assume that distinct kernel arguments point to disjoint
+    storage or that atomic operations are private.
+  }];
+  let dependentDialects = ["mlir::triton::TritonDialect", "mlir::scf::SCFDialect",
+                           "mlir::arith::ArithDialect"];
+}
+
 def TritonLoopInvariantCodeMotion : Pass</*cli-arg*/"triton-licm", /*Op*/"mlir::ModuleOp"> {
   let summary = "MLIR's LICM plus hoist load ops out of loops with masks.";
   let options = [
     Option<"enableMemoryContracts", "enable-memory-contracts", "bool",
            /*default*/"true",
-           "Use immutable and alias contracts for load hoisting across writes">
+           "Use immutable and alias contracts for load hoisting across writes">,
+    Option<"enableDRFLICM", "enable-drf-licm", "bool", /*default*/"false",
+           "Assume data-race freedom to hoist replicated global reads">
   ];
   let description = [{
     This pass uses MLIR's LICM pass as base. Additionally, it hoists load ops
@@ -110,6 +126,17 @@ def TritonLoopInvariantCodeMotion : Pass</*cli-arg*/"triton-licm", /*Op*/"mlir::
     A stable allocation root does not make an advancing address loop-invariant;
     ordinary LICM operand checks remain necessary. Root-changing recurrences,
     cross-carried pointers, selections and unknown pointer operations are rejected.
+
+    The independent `enable-drf-licm` option assumes the invocation is free of
+    data races. For direct entry loops with one CTA per program, a read of
+    the same active bytes by another unordered program rules out conflicting
+    ordinary writes, even from the program doing the load. Guard the hoist on
+    having at least two active programs. A lone program can legally overwrite
+    the input and consume the updated value on its next iteration. This proof
+    is scoped to the replicated read and does not declare arguments disjoint.
+    The other reader may differ on a single grid axis. Replicated integer
+    indices with defined values can establish replication of an indirect read.
+    The guard covers the entire dependency chain and excludes inactive rows.
   }];
 
   let dependentDialects = ["mlir::triton::TritonDialect",

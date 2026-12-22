@@ -1,0 +1,268 @@
+{
+  "scanner_sha256": "fa2e276209d3690f71a2c39900dd8de5dd119992260fecac672bd8291db860e4",
+  "helper_sha256": "39a5b251cbd9d47edf980ee0d57e3d28c97c6a008cc9c7e0e5e156de4f1b8a2c",
+  "pins": [
+    {
+      "name": "FlagGems",
+      "repository": "flagos-ai/FlagGems",
+      "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+      "source_roots": [
+        "src/flag_gems/"
+      ],
+      "pin_reason": "existing irregular/segmented experiment pin"
+    },
+    {
+      "name": "Liger",
+      "repository": "linkedin/Liger-Kernel",
+      "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+      "source_roots": [
+        "src/liger_kernel/"
+      ],
+      "pin_reason": "GitHub default branch HEAD queried 2026-11-08"
+    },
+    {
+      "name": "AITER",
+      "repository": "ROCm/aiter",
+      "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+      "source_roots": [
+        "aiter/ops/triton/"
+      ],
+      "pin_reason": "existing RMSNorm experiment pin"
+    },
+    {
+      "name": "TransformerEngine",
+      "repository": "NVIDIA/TransformerEngine",
+      "revision": "c1c2d4d2fa008386f247c2fec56a998e27134e0a",
+      "source_roots": [
+        "transformer_engine/"
+      ],
+      "pin_reason": "existing permutation experiment pin"
+    }
+  ],
+  "roots": {
+    "TritonBench": [
+      "/home/ryandeng/tpaa/tritonbench",
+      [
+        "tritonbench"
+      ]
+    ],
+    "Triton": [
+      "/home/ryandeng/tpaa/triton",
+      [
+        "python/examples",
+        "python/tutorials",
+        "python/triton_kernels/triton_kernels",
+        "python/triton"
+      ]
+    ],
+    "FlagGems": [
+      "/tmp/semantic-survey-cache/FlagGems-3f1f896fd90f5db42d167d64fcb9691326071bc2",
+      [
+        "src/flag_gems/"
+      ]
+    ],
+    "Liger": [
+      "/tmp/semantic-survey-cache/Liger-e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+      [
+        "src/liger_kernel/"
+      ]
+    ],
+    "AITER": [
+      "/tmp/semantic-survey-cache/AITER-ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+      [
+        "aiter/ops/triton/"
+      ]
+    ],
+    "TransformerEngine": [
+      "/tmp/semantic-survey-cache/TransformerEngine-c1c2d4d2fa008386f247c2fec56a998e27134e0a",
+      [
+        "transformer_engine/"
+      ]
+    ],
+    "Vendored": [
+      "/home/ryandeng/tpaa/triton/experiment_notes/semantic_candidate_experiments/vendor",
+      [
+        "."
+      ]
+    ]
+  },
+  "heads": {
+    "TritonBench": "1456ea53ae184e6d7fc6f1eeafbf8a9e43efead6",
+    "Triton": "d95e614fe3b2fc3c3f8a153eb17f5a3c7f3f546d"
+  },
+  "files": 5637,
+  "errors": [],
+  "raw": {
+    "jit": 13716,
+    "loops": 9184,
+    "loads_and_stores": 2417,
+    "same_address": 566,
+    "same_advancing": 529,
+    "same_unknown": 9,
+    "same_stable": 39,
+    "stable_matched": 23,
+    "possible_owner": 12,
+    "replicated_read": 301,
+    "different_roots": 1991,
+    "mixed": 291,
+    "mixed_promotion": 3,
+    "moving_different_root": 1977,
+    "mixed_replication": 66,
+    "stable_other_mask": 9,
+    "stable_and_advancing": 9
+  },
+  "unique": {
+    "jit": 10858,
+    "loops": 8106,
+    "loads_and_stores": 2111,
+    "same_address": 489,
+    "same_advancing": 460,
+    "same_unknown": 5,
+    "same_stable": 31,
+    "stable_matched": 16,
+    "possible_owner": 7,
+    "replicated_read": 252,
+    "different_roots": 1752,
+    "mixed": 248,
+    "mixed_promotion": 2,
+    "moving_different_root": 1740,
+    "mixed_replication": 54,
+    "stable_other_mask": 8,
+    "stable_and_advancing": 5
+  },
+  "by_project": {
+    "TritonBench": {
+      "jit": 285,
+      "loops": 193,
+      "loads_and_stores": 16,
+      "same_address": 1,
+      "same_advancing": 1,
+      "same_unknown": 0,
+      "same_stable": 0,
+      "stable_matched": 0,
+      "possible_owner": 0,
+      "replicated_read": 6,
+      "different_roots": 15,
+      "mixed": 1,
+      "mixed_promotion": 0,
+      "moving_different_root": 15,
+      "mixed_replication": 1,
+      "stable_other_mask": 0,
+      "stable_and_advancing": 0
+    },
+    "Triton": {
+      "jit": 464,
+      "loops": 239,
+      "loads_and_stores": 19,
+      "same_address": 1,
+      "same_advancing": 1,
+      "same_unknown": 0,
+      "same_stable": 0,
+      "stable_matched": 0,
+      "possible_owner": 0,
+      "replicated_read": 2,
+      "different_roots": 11,
+      "mixed": 0,
+      "mixed_promotion": 0,
+      "moving_different_root": 11,
+      "mixed_replication": 0,
+      "stable_other_mask": 0,
+      "stable_and_advancing": 0
+    },
+    "FlagGems": {
+      "jit": 11280,
+      "loops": 7583,
+      "loads_and_stores": 2070,
+      "same_address": 532,
+      "same_advancing": 498,
+      "same_unknown": 8,
+      "same_stable": 37,
+      "stable_matched": 21,
+      "possible_owner": 10,
+      "replicated_read": 213,
+      "different_roots": 1699,
+      "mixed": 270,
+      "mixed_promotion": 1,
+      "moving_different_root": 1687,
+      "mixed_replication": 55,
+      "stable_other_mask": 9,
+      "stable_and_advancing": 9
+    },
+    "Liger": {
+      "jit": 200,
+      "loops": 279,
+      "loads_and_stores": 108,
+      "same_address": 13,
+      "same_advancing": 12,
+      "same_unknown": 0,
+      "same_stable": 1,
+      "stable_matched": 1,
+      "possible_owner": 1,
+      "replicated_read": 16,
+      "different_roots": 99,
+      "mixed": 6,
+      "mixed_promotion": 1,
+      "moving_different_root": 98,
+      "mixed_replication": 4,
+      "stable_other_mask": 0,
+      "stable_and_advancing": 0
+    },
+    "AITER": {
+      "jit": 1376,
+      "loops": 752,
+      "loads_and_stores": 147,
+      "same_address": 11,
+      "same_advancing": 10,
+      "same_unknown": 1,
+      "same_stable": 0,
+      "stable_matched": 0,
+      "possible_owner": 0,
+      "replicated_read": 52,
+      "different_roots": 125,
+      "mixed": 9,
+      "mixed_promotion": 0,
+      "moving_different_root": 124,
+      "mixed_replication": 5,
+      "stable_other_mask": 0,
+      "stable_and_advancing": 0
+    },
+    "TransformerEngine": {
+      "jit": 34,
+      "loops": 22,
+      "loads_and_stores": 9,
+      "same_address": 2,
+      "same_advancing": 2,
+      "same_unknown": 0,
+      "same_stable": 0,
+      "stable_matched": 0,
+      "possible_owner": 0,
+      "replicated_read": 2,
+      "different_roots": 8,
+      "mixed": 1,
+      "mixed_promotion": 0,
+      "moving_different_root": 8,
+      "mixed_replication": 0,
+      "stable_other_mask": 0,
+      "stable_and_advancing": 0
+    },
+    "Vendored": {
+      "jit": 77,
+      "loops": 116,
+      "loads_and_stores": 48,
+      "same_address": 6,
+      "same_advancing": 5,
+      "same_unknown": 0,
+      "same_stable": 1,
+      "stable_matched": 1,
+      "possible_owner": 1,
+      "replicated_read": 10,
+      "different_roots": 34,
+      "mixed": 4,
+      "mixed_promotion": 1,
+      "moving_different_root": 34,
+      "mixed_replication": 1,
+      "stable_other_mask": 0,
+      "stable_and_advancing": 0
+    }
+  }
+}

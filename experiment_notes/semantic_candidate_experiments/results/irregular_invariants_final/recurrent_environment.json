@@ -1,0 +1,58 @@
+{
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "libtriton_sha256": "9913c89d1ecc93440e0acdc43c5b4f7bc03d40b35b2ecaed94d4811a1deba65e",
+  "source_sha256": "5901814a792174ea529123d640afb86a74fad65ea8343c6dfdb09ed10d7813e6",
+  "driver_sha256": "7fb719070ee1483e527ec73cbb62ef6a3d0c4ae527597f8cb18554472011e636",
+  "oracle_sha256": "362500d747e8f81a3966574a309f7d1cf8d4989f02db308fa7bc01b942b32d86",
+  "common_sha256": "cadaf55ba6b1c480ed22088c1e603d0199818e20acf1b48216d860843ac93070",
+  "aiter_revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+  "source": "aiter/ops/triton/_triton_kernels/gated_delta_net/decode/fused_sigmoid_gating_recurrent.py",
+  "configs": [
+    [
+      8,
+      1,
+      3
+    ],
+    [
+      16,
+      1,
+      2
+    ],
+    [
+      32,
+      2,
+      2
+    ],
+    [
+      64,
+      4,
+      1
+    ]
+  ],
+  "base_options": {
+    "enable_indexed_update_specialization": false,
+    "enable_private_atomic_relaxation": false,
+    "enable_private_reduction_ownership": false,
+    "enable_contract_load_reuse": false,
+    "enable_contract_licm": false,
+    "contract_pipeline_stages": 0
+  },
+  "graph_repetitions": 8,
+  "screen_seed": 93103,
+  "confirmation_seeds": [
+    94111,
+    95131,
+    96137
+  ],
+  "screen_rounds": 7,
+  "confirmation_rounds": 13,
+  "selection": "Lowest median per family across the four configurations, frozen before confirmation.",
+  "timing": "Shuffled CUDA graph rounds, including state reset on every call. Median paired ratios per seed."
+}

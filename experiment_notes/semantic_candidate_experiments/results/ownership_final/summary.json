@@ -1,0 +1,1141 @@
+{
+  "compiler_sha256": "3f0901d3d314bd1fdb7997d781c5e2f91cc1d0b3e5063eb99580f3703767c076",
+  "records": [
+    {
+      "id": "orgqr_512x64x64",
+      "shape": [
+        512,
+        64,
+        64
+      ],
+      "selection": {
+        "base": "base.row.n32.w1",
+        "promotion": "promotion.row.n32.w1"
+      },
+      "pairs": {
+        "provider": [
+          "base.row.n32.w4",
+          "promotion.row.n32.w4"
+        ],
+        "tuned": [
+          "base.row.n32.w1",
+          "promotion.row.n32.w1"
+        ],
+        "at_baseline_choice": [
+          "base.row.n32.w1",
+          "promotion.row.n32.w1"
+        ],
+        "at_promoted_choice": [
+          "base.row.n32.w1",
+          "promotion.row.n32.w1"
+        ]
+      },
+      "paired_speedups": {
+        "provider": [
+          1.9585542093241062,
+          1.9548834910492172,
+          1.9552799470299822
+        ],
+        "tuned": [
+          2.591798431606209,
+          2.5841408898192086,
+          2.5836363888428195
+        ],
+        "at_baseline_choice": [
+          2.591798431606209,
+          2.5841408898192086,
+          2.5836363888428195
+        ],
+        "at_promoted_choice": [
+          2.591798431606209,
+          2.5841408898192086,
+          2.5836363888428195
+        ]
+      },
+      "median_speedup": {
+        "provider": 1.9552799470299822,
+        "tuned": 2.5841408898192086,
+        "at_baseline_choice": 2.5841408898192086,
+        "at_promoted_choice": 2.5841408898192086
+      },
+      "median_us": {
+        "base.row.n32.w1": 93.80000084638596,
+        "base.row.n32.w4": 95.78400105237961,
+        "promotion.row.n32.w1": 36.28399968147278,
+        "promotion.row.n32.w4": 48.9640012383461
+      },
+      "evidence": {
+        "base.row.n32.w1": {
+          "registers": 156,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "3c547359d523c2e842c335559f5f99c308c6fd9963571c5994ea6331a9decc09",
+          "cubin_sha256": "ef2c357776328514f3daf627a827aabb05f611f56788d80352149acfb9d465cb",
+          "grid": [
+            512,
+            2,
+            1
+          ],
+          "width": 32,
+          "warps": 1,
+          "strides": [
+            4096,
+            64,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 70,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "19fce3214f576d04cab7679929a58ba1f444e7c963a3503268fe1a28600c2cf7",
+          "ttir_sha256": "ee936242da0d2256cb62fbd2726e4228dac049f26f16fd903d3a0b2c00e7c5d0",
+          "ttgir_sha256": "cec5840452fc59448bdd8648d1d65032ebeb24533cf43027adae4d409e7316eb"
+        },
+        "base.row.n32.w4": {
+          "registers": 66,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "5fbb46b5fad99c5c42912d2d0f6fd7fd310356d9130b3d0d7e33c9f169877a77",
+          "cubin_sha256": "8f8ec9bf8138a5c2f29275a86dacf4a518eb0e440daf53b83b37557273931249",
+          "grid": [
+            512,
+            2,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            4096,
+            64,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 66,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "10f1b039f6e205bb0d151fa3c4be0b838196162819ad1f0a3c53e4fed50791f2",
+          "ttir_sha256": "ee936242da0d2256cb62fbd2726e4228dac049f26f16fd903d3a0b2c00e7c5d0",
+          "ttgir_sha256": "fc4a7fda3631a91c8e6481c755300c641e676928c41dd3206ff55461feaac361"
+        },
+        "promotion.row.n32.w1": {
+          "registers": 158,
+          "spills": 0,
+          "shared": 256,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "1f23250fd146a34ea000602681f88bba32066c70f8ac2c5124c806df2998637f",
+          "cubin_sha256": "b392bd4e1dc7c8d4f3a7a2148a3f598610c48edbb4599ed739b933576a276d43",
+          "grid": [
+            512,
+            2,
+            1
+          ],
+          "width": 32,
+          "warps": 1,
+          "strides": [
+            4096,
+            64,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 79,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 113,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "f050cf4130126c096a3f0db01debc2d16849506a53799c405232f35202c21cf8",
+          "ttir_sha256": "ee936242da0d2256cb62fbd2726e4228dac049f26f16fd903d3a0b2c00e7c5d0",
+          "ttgir_sha256": "274e96b0d606a09e32c21bba57f37be2972a417d2af999a3150e7971d84f06c4",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        },
+        "promotion.row.n32.w4": {
+          "registers": 66,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "37b5342bd1e8d710be0c1fe56e4b5f784a495bb8858ee37be7b2bc328b0841ed",
+          "cubin_sha256": "3ab7363eb011ad42eff847f25e2c47503fbe85558a8e237e474bee5676cf16c7",
+          "grid": [
+            512,
+            2,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            4096,
+            64,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 75,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 108,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "f1a09fd5c6d34ddbddc1eb41f82c8daa61c51c23f4ea15cef8c5a4c69b736802",
+          "ttir_sha256": "ee936242da0d2256cb62fbd2726e4228dac049f26f16fd903d3a0b2c00e7c5d0",
+          "ttgir_sha256": "3888e659daf83f43a06c239567135345c3c2baf1b62bbf7120642598f8f4aaa2",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        }
+      },
+      "failures": [],
+      "validation_count": 104
+    },
+    {
+      "id": "orgqr_256x128x128",
+      "shape": [
+        256,
+        128,
+        128
+      ],
+      "selection": {
+        "base": "base.row.n32.w1",
+        "promotion": "promotion.row.n32.w4"
+      },
+      "pairs": {
+        "provider": [
+          "base.row.n32.w4",
+          "promotion.row.n32.w4"
+        ],
+        "tuned": [
+          "base.row.n32.w1",
+          "promotion.row.n32.w4"
+        ],
+        "at_baseline_choice": [
+          "base.row.n32.w1",
+          "promotion.row.n32.w1"
+        ],
+        "at_promoted_choice": [
+          "base.row.n32.w4",
+          "promotion.row.n32.w4"
+        ]
+      },
+      "paired_speedups": {
+        "provider": [
+          2.347113614706617,
+          2.3485991472352143,
+          2.3458222977622007
+        ],
+        "tuned": [
+          2.221313515674732,
+          2.222692454611182,
+          2.222621704027552
+        ],
+        "at_baseline_choice": [
+          2.241092040817648,
+          2.2422406449626955,
+          2.2389654173621127
+        ],
+        "at_promoted_choice": [
+          2.347113614706617,
+          2.3485991472352143,
+          2.3458222977622007
+        ]
+      },
+      "median_speedup": {
+        "provider": 2.347113614706617,
+        "tuned": 2.222621704027552,
+        "at_baseline_choice": 2.241092040817648,
+        "at_promoted_choice": 2.347113614706617
+      },
+      "median_us": {
+        "base.row.n32.w1": 350.9320020675659,
+        "base.row.n32.w4": 370.6279993057251,
+        "promotion.row.n32.w1": 156.61999583244324,
+        "promotion.row.n32.w4": 157.9039990901947
+      },
+      "evidence": {
+        "base.row.n32.w1": {
+          "registers": 255,
+          "spills": 4,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "86d8a68d2b3a58200f19da6c75e234d391ab5607b1df9fe31f26b22b494ed9ea",
+          "cubin_sha256": "591b32095013556434b0df4ab44724145da5f03ce25c4857822db9d33e3c77ae",
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "width": 32,
+          "warps": 1,
+          "strides": [
+            16384,
+            128,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 70,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "e2c157167c15a47d0447425eb71c04ce02a2197b441007a4677218cf6ccc45b2",
+          "ttir_sha256": "933d9d2df4fd3411f484456e67cd5dfaa6994a5f5ebd854cd885815141e6b38e",
+          "ttgir_sha256": "33c117945307b10cb19b43529e316d783d8a83c3b593509a6ab3788a3fc963ff"
+        },
+        "base.row.n32.w4": {
+          "registers": 94,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "c769dc1d76632972b49d9f45d45dbe5391e10f9db8f39e1a2de53bfd0dfd929a",
+          "cubin_sha256": "1c60b7d6e421753fcc886ef60a2b4df6072f507564415409e9558a5e4eba27f6",
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            16384,
+            128,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 70,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "b109b93598812bc9e30d34e2fa03774c82f0bf9769c3afbc841efe9f8dd66da0",
+          "ttir_sha256": "933d9d2df4fd3411f484456e67cd5dfaa6994a5f5ebd854cd885815141e6b38e",
+          "ttgir_sha256": "17fb700483b75b76482582ba40dcc40189fc6bc5c944c15624c7736b728d7503"
+        },
+        "promotion.row.n32.w1": {
+          "registers": 255,
+          "spills": 34,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "8c2e3d0936f652c5181497b3cc02c7a8d3d5fe57b5f3427e44b84e3a88255e20",
+          "cubin_sha256": "9dbd97178f93a6b737c1a65eccf9b41212779366f4e7578a112c595bce24c019",
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "width": 32,
+          "warps": 1,
+          "strides": [
+            16384,
+            128,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 79,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 113,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "26efd1f3ba71cf2cdb247d8ee6dd21bdb381795a74128a1e19af739806615fb8",
+          "ttir_sha256": "933d9d2df4fd3411f484456e67cd5dfaa6994a5f5ebd854cd885815141e6b38e",
+          "ttgir_sha256": "c35bc60e30886cd7a497cb52ad17d06801ff67db095848a4203a4cda26a8040f",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        },
+        "promotion.row.n32.w4": {
+          "registers": 94,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "1f82389c1c2c3604358eeb8ba9fc8131549e351c25e4192741dc4b1441f2d9bd",
+          "cubin_sha256": "ad12198c0fb8147cfd24dc5c09312a4d499682582c3840f807132ca5c7e56ed9",
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            16384,
+            128,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 79,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 113,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "a736f0fbae230b2d41e51cda59d5f65a6d78c60fb65b0d11f67283f35ad8483d",
+          "ttir_sha256": "933d9d2df4fd3411f484456e67cd5dfaa6994a5f5ebd854cd885815141e6b38e",
+          "ttgir_sha256": "31ebfb71de1a2d543f1ee22ac8610d95c5a74ed82d152e515fd8bf839b1e452d",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        }
+      },
+      "failures": [],
+      "validation_count": 104
+    },
+    {
+      "id": "orgqr_384x95x65",
+      "shape": [
+        384,
+        95,
+        65
+      ],
+      "selection": {
+        "base": "base.row.n16.w4",
+        "promotion": "promotion.row.n8.w2"
+      },
+      "pairs": {
+        "provider": [
+          "base.row.n32.w4",
+          "promotion.row.n32.w4"
+        ],
+        "tuned": [
+          "base.row.n16.w4",
+          "promotion.row.n8.w2"
+        ],
+        "at_baseline_choice": [
+          "base.row.n16.w4",
+          "promotion.row.n16.w4"
+        ],
+        "at_promoted_choice": [
+          "base.row.n8.w2",
+          "promotion.row.n8.w2"
+        ]
+      },
+      "paired_speedups": {
+        "provider": [
+          1.9836185310588177,
+          1.9900548559028637,
+          1.987613826002724
+        ],
+        "tuned": [
+          2.3671895461414083,
+          2.369153059165219,
+          2.3651378395393743
+        ],
+        "at_baseline_choice": [
+          1.9834022100533624,
+          1.9867023107467954,
+          1.9852460068351903
+        ],
+        "at_promoted_choice": [
+          3.0077035020483986,
+          3.005138280112584,
+          3.0032714043619824
+        ]
+      },
+      "median_speedup": {
+        "provider": 1.987613826002724,
+        "tuned": 2.3671895461414083,
+        "at_baseline_choice": 1.9852460068351903,
+        "at_promoted_choice": 3.005138280112584
+      },
+      "median_us": {
+        "base.row.n16.w4": 213.6159986257553,
+        "base.row.n32.w4": 240.06399512290955,
+        "base.row.n8.w2": 271.47600054740906,
+        "promotion.row.n16.w4": 107.57599771022797,
+        "promotion.row.n32.w4": 120.82400172948837,
+        "promotion.row.n8.w2": 90.30800312757492
+      },
+      "evidence": {
+        "base.row.n16.w4": {
+          "registers": 112,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "261dd5e15c63d615ffdf47a73e9b576438a659e0ce36a9dbe16dd1a0831875d6",
+          "cubin_sha256": "4fde29a3be5781fac1a1055bb5994d579db390f9744712476e101f09f8fcee0b",
+          "grid": [
+            384,
+            5,
+            1
+          ],
+          "width": 16,
+          "warps": 4,
+          "strides": [
+            6175,
+            65,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 75,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "877c4a6d1dc930f97b1df245a8a479a42ae4a3b5f04c9640f9281f35baece783",
+          "ttir_sha256": "55b813c7429072d0c449bf674e7f1058c869c299433be6596c2ce37db23d2c07",
+          "ttgir_sha256": "b161675ad3c5422eca472ffd858e6909b24886ebe2e6d9c654e64def145400c2"
+        },
+        "base.row.n32.w4": {
+          "registers": 187,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "bb9c7d5487d53f8d33ce9e96121da71e6be801c42e82712f64570fdcf8708438",
+          "cubin_sha256": "cb144938e2cddb1735605f8acf80a8a9f3410696f7d8e897fb3e0e9d25da1364",
+          "grid": [
+            384,
+            3,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            6175,
+            65,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 75,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "33e65c7ecd3e7adfc9b9aff63587b5cfa4d8062f305c0f57a84b19a98c218fea",
+          "ttir_sha256": "cf1f888a7dc12cee001c306f60d23a2c85ac7a8b39fe388fb4268a5144ed7a22",
+          "ttgir_sha256": "bf2e7f7af742ffb36eaad6a8a31c73c3824cb72c1269fd7affcdf3fed51bd4c9"
+        },
+        "base.row.n8.w2": {
+          "registers": 116,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "ab5ba9b1eef2b08c72ce02dce7175b5b725f5a48e34ec66ef9377ead29e77079",
+          "cubin_sha256": "8b6d82e3449e525a5fb360134d1412141bfd27b52df41cf06c36dafe24c48650",
+          "grid": [
+            384,
+            9,
+            1
+          ],
+          "width": 8,
+          "warps": 2,
+          "strides": [
+            6175,
+            65,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 75,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "85bb156f9912472eeda3f0c3134a98b2e2723a7bd97b709c670f0a11d16dad3f",
+          "ttir_sha256": "75dfc1f050b60c04207a8a3c5b1c667a10e8af15ca9676335f31fef9f761da9e",
+          "ttgir_sha256": "909377a1daca1073c52487a2b7e06a41a82fc9752582edb50d419013a2970257"
+        },
+        "promotion.row.n16.w4": {
+          "registers": 112,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "8241d50d41c0fbef3a4d2d0026bc67a17e26c48e762d6f2702331e3c4533e3a8",
+          "cubin_sha256": "e58a9fca8f754c9240955abdbec501701f672ef0865cff6dbcce7fb919019191",
+          "grid": [
+            384,
+            5,
+            1
+          ],
+          "width": 16,
+          "warps": 4,
+          "strides": [
+            6175,
+            65,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 84,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 118,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "5a17d180120e06e8327141ed129f466f431a6cf0c22c7dbe62701b14a55987ef",
+          "ttir_sha256": "55b813c7429072d0c449bf674e7f1058c869c299433be6596c2ce37db23d2c07",
+          "ttgir_sha256": "30418d752c43652455ac3a76f8db5f67347a1085a2df2a86c9d499ab1b59d45b",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        },
+        "promotion.row.n32.w4": {
+          "registers": 187,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "8a544a2cb11d27529e69974897e0307a8a0b030eac049fe043aaa34556cbe1a1",
+          "cubin_sha256": "8b8fa8f2a88b075e965da0b1657467db83e103190e3d41696e47416b11b9e95c",
+          "grid": [
+            384,
+            3,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            6175,
+            65,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 84,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 118,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "32a17c1a1779aa2e013df2f30340a2acc842336132bc525abd5e113e992ab09f",
+          "ttir_sha256": "cf1f888a7dc12cee001c306f60d23a2c85ac7a8b39fe388fb4268a5144ed7a22",
+          "ttgir_sha256": "5278d3a5a354f13d69f1556b6bcf54ca6f02ed16d0f0ac773b9a7c6a55e9f9df",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        },
+        "promotion.row.n8.w2": {
+          "registers": 112,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "8581a69668333bb33976f10b530aedfecae39afee344be6ff18c5663c25dc484",
+          "cubin_sha256": "7b812999dce3245410eaf040511195ff7936525516ad5ea2ef9315bfdf59c268",
+          "grid": [
+            384,
+            9,
+            1
+          ],
+          "width": 8,
+          "warps": 2,
+          "strides": [
+            6175,
+            65,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 84,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 118,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "3c6a7708aec027d5169cc5e2c42b8bf410c143d5740e8d34ea0c49f047c21731",
+          "ttir_sha256": "75dfc1f050b60c04207a8a3c5b1c667a10e8af15ca9676335f31fef9f761da9e",
+          "ttgir_sha256": "04621e4f68d52a19312a06057b3fb3b8bb75d1e16659a44e5983254ef84c43f5",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        }
+      },
+      "failures": [],
+      "validation_count": 104
+    },
+    {
+      "id": "orgqr_1024x32x32",
+      "shape": [
+        1024,
+        32,
+        32
+      ],
+      "selection": {
+        "base": "base.row.n32.w1",
+        "promotion": "promotion.row.n16.w1"
+      },
+      "pairs": {
+        "provider": [
+          "base.row.n32.w4",
+          "promotion.row.n32.w4"
+        ],
+        "tuned": [
+          "base.row.n32.w1",
+          "promotion.row.n16.w1"
+        ],
+        "at_baseline_choice": [
+          "base.row.n32.w1",
+          "promotion.row.n32.w1"
+        ],
+        "at_promoted_choice": [
+          "base.row.n16.w1",
+          "promotion.row.n16.w1"
+        ]
+      },
+      "paired_speedups": {
+        "provider": [
+          0.9918581738201372,
+          0.9902695465536686,
+          0.9912997578819127
+        ],
+        "tuned": [
+          1.4847328740333945,
+          1.4747329877312896,
+          1.4817482919602305
+        ],
+        "at_baseline_choice": [
+          1.0140476515557475,
+          1.0191062123181736,
+          1.0121351425753635
+        ],
+        "at_promoted_choice": [
+          2.209685333146121,
+          2.1839055485078807,
+          2.206765155844571
+        ]
+      },
+      "median_speedup": {
+        "provider": 0.9912997578819127,
+        "tuned": 1.4817482919602305,
+        "at_baseline_choice": 1.0140476515557475,
+        "at_promoted_choice": 2.206765155844571
+      },
+      "median_us": {
+        "base.row.n16.w1": 37.0279997587204,
+        "base.row.n32.w1": 24.831999093294144,
+        "base.row.n32.w4": 30.168000608682632,
+        "promotion.row.n16.w1": 16.755999997258186,
+        "promotion.row.n32.w1": 24.46799911558628,
+        "promotion.row.n32.w4": 30.427999794483185
+      },
+      "evidence": {
+        "base.row.n16.w1": {
+          "registers": 57,
+          "spills": 0,
+          "shared": 128,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "dcf9cd69b1786e2a05291ceb4d06b3c612c380f2cd1f30937fc8b61c82cbd47a",
+          "cubin_sha256": "6ae1f723d463b825a523a401ec449bb1648ffdb611caa208b7b0979fabb35b31",
+          "grid": [
+            1024,
+            2,
+            1
+          ],
+          "width": 16,
+          "warps": 1,
+          "strides": [
+            1024,
+            32,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 70,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "fc97b0a24921b993cf05adb0629762cf48fd8e50c4e83f6cb7d8a8f3120a1f33",
+          "ttir_sha256": "8819d705853b11afa581085675bffc50b7aa80ea9aca2050aa215926c31615c4",
+          "ttgir_sha256": "02621fed2666c2275f96e25d132e6f9c946eb83ef473d5c7ceaf895f775bb866"
+        },
+        "base.row.n32.w1": {
+          "registers": 80,
+          "spills": 0,
+          "shared": 128,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "7deeb2258668abdc059b1c609608e8a3eee924380c5bbdbfb44d56b311f99fb4",
+          "cubin_sha256": "4368bd3b58eb941d882e7230215826580da736aa850de6ca9f10a0c624636c30",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "width": 32,
+          "warps": 1,
+          "strides": [
+            1024,
+            32,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 70,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "caa3c10af5ea51cc7022801cf7fc98d19f1c08b08385fbed33f5058a3261fdab",
+          "ttir_sha256": "c44907c173ace2d5ce04a61306341606093f319547946a82f0dd94798044a71b",
+          "ttgir_sha256": "5257fc73365de8f75b965597a8ff66f2f7026ee89dc719641873ce3eb5c1ce65"
+        },
+        "base.row.n32.w4": {
+          "registers": 40,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 1,
+          "ptx_sha256": "d24cc21b7c6fa4cb9d5f0ab6dcef045c5be990bf1984cc10b05828d7bbbd81b4",
+          "cubin_sha256": "5b10fcefdf938af8639d066125ae7bbe5fe497878b321ae3e4c8adce5334b091",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            1024,
+            32,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 66,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 3,
+            "total_stores": 2,
+            "ifs": 0,
+            "grid_y_queries": 0,
+            "has_store_free_carried_loop": false
+          },
+          "hash": "39c5155213656aa90b0ee02312e9b2e64e09df0a01dc17765461bbb592d5fcb4",
+          "ttir_sha256": "c44907c173ace2d5ce04a61306341606093f319547946a82f0dd94798044a71b",
+          "ttgir_sha256": "eb58b110d98a281c2e3ce4a9e674bcd650a4726333fe81793c9a8f2a0f80a26b"
+        },
+        "promotion.row.n16.w1": {
+          "registers": 58,
+          "spills": 0,
+          "shared": 128,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "b2f492bc68b88907620399f6211295e1deda0caf10720576b68bb34a57164b8f",
+          "cubin_sha256": "61c0367198e1f3918c004cf05f0d5bfb66fbcafdd7affb43396be47c79e62601",
+          "grid": [
+            1024,
+            2,
+            1
+          ],
+          "width": 16,
+          "warps": 1,
+          "strides": [
+            1024,
+            32,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 79,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 113,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "27b32a805030018fe20bc89aa833b6ee2e5dc740d3f7cf3e92cf068857ff03df",
+          "ttir_sha256": "8819d705853b11afa581085675bffc50b7aa80ea9aca2050aa215926c31615c4",
+          "ttgir_sha256": "4c3c555cdde2424e12c2e95de7df1981359629a7d92f1933712260057e95c4cb",
+          "guard_passes": true,
+          "same_cubin_as_base": false
+        },
+        "promotion.row.n32.w1": {
+          "registers": 80,
+          "spills": 0,
+          "shared": 128,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "58e3962f02b1bc9029bd9cbeea95c268bf81b24cf013ed90c0cfc31649079186",
+          "cubin_sha256": "ee0452deb23a9bbd4b0c47015703db7a6052397438c764dccd94cd3a2ca5c812",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "width": 32,
+          "warps": 1,
+          "strides": [
+            1024,
+            32,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 79,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 113,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "af8bd211bdced067a4b728d49da80c29ba18250b2da2e088f6692eaf6d1127e3",
+          "ttir_sha256": "c44907c173ace2d5ce04a61306341606093f319547946a82f0dd94798044a71b",
+          "ttgir_sha256": "4fdcb75db7b86810d2a5ae5987f5f391cc51010f81e2c0ac7a434ef51735b474",
+          "guard_passes": false,
+          "same_cubin_as_base": false
+        },
+        "promotion.row.n32.w4": {
+          "registers": 40,
+          "spills": 0,
+          "shared": 512,
+          "async_copies": 0,
+          "loops": 2,
+          "ptx_sha256": "91823d3a0ab5ace515f111d4b48266dea9e56baaf9bf4adc35e402a3aca0ca79",
+          "cubin_sha256": "0e0c39a673b819a57b537c938f70ab13865e086ee270c387e62ded33721331bc",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "width": 32,
+          "warps": 4,
+          "strides": [
+            1024,
+            32,
+            1
+          ],
+          "ttgir": {
+            "loops": [
+              {
+                "line": 75,
+                "loads": 2,
+                "stores": 0,
+                "iter_args": true
+              },
+              {
+                "line": 108,
+                "loads": 3,
+                "stores": 1,
+                "iter_args": false
+              }
+            ],
+            "total_loads": 5,
+            "total_stores": 3,
+            "ifs": 1,
+            "grid_y_queries": 1,
+            "has_store_free_carried_loop": true
+          },
+          "hash": "5381dc5f2b2793174d9a846b56fc3a6dad47203d0f7382cf95320a42c17337c9",
+          "ttir_sha256": "c44907c173ace2d5ce04a61306341606093f319547946a82f0dd94798044a71b",
+          "ttgir_sha256": "478288f760dbacd7425e89bfa228287505e371441b9c46dbf6ae6a4e3637aefe",
+          "guard_passes": false,
+          "same_cubin_as_base": false
+        }
+      },
+      "failures": [],
+      "validation_count": 104
+    }
+  ]
+}

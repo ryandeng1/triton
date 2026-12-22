@@ -13,6 +13,7 @@ add_triton_library(TritonGPUTransforms
   OptimizeThreadLocality.cpp
   OptimizeThreadRegions.cpp
   Pipeliner/AssignLatencies.cpp
+  Pipeliner/DensePipeline.cpp
   Pipeliner/LowerLoops.cpp
   Pipeliner/MMAv5PipelineUtility.cpp
   Pipeliner/ScheduleLoops.cpp

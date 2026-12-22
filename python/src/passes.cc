@@ -48,15 +48,18 @@ void init_triton_passes_ttir(py::module_ &m) {
   ADD_PASS_WRAPPER_0("add_reorder_broadcast", createTritonReorderBroadcast);
   ADD_PASS_WRAPPER_0("add_rewrite_tensor_descriptor_to_pointer",
                      createTritonRewriteTensorDescriptorToPointer);
+  ADD_PASS_WRAPPER_0("add_promote_private_state", createTritonPromotePrivateState);
   ADD_PASS_WRAPPER_0("add_loop_unroll", createTritonLoopUnroll);
   m.def(
       "add_triton_licm",
-      [](mlir::PassManager &pm, bool enableMemoryContracts) {
+      [](mlir::PassManager &pm, bool enableMemoryContracts, bool enableDRFLICM) {
         TritonLoopInvariantCodeMotionOptions options;
         options.enableMemoryContracts = enableMemoryContracts;
+        options.enableDRFLICM = enableDRFLICM;
         pm.addPass(createTritonLoopInvariantCodeMotion(options));
       },
-      py::arg("pm"), py::arg("enable_memory_contracts") = true);
+      py::arg("pm"), py::arg("enable_memory_contracts") = true,
+      py::arg("enable_drf_licm") = false);
   m.def("add_specialize_indexed_updates",
         [](mlir::PassManager &pm, const std::string &target) {
           TritonSpecializeIndexedUpdatesOptions options;
@@ -103,8 +106,12 @@ void init_triton_passes_ttgpuir(py::module_ &m) {
                             createTritonGPUAssignLatencies, int, bool);
   ADD_PASS_OPTION_WRAPPER_3("add_assign_latencies",
                             createTritonGPUAssignLatencies, int, bool, int);
+  ADD_PASS_OPTION_WRAPPER_4("add_assign_latencies",
+                            createTritonGPUAssignLatencies, int, bool, int, int);
   ADD_PASS_WRAPPER_0("add_schedule_loops", createTritonGPUScheduleLoops);
   ADD_PASS_OPTION_WRAPPER_2("add_pipeline", createTritonGPUPipeline, int, bool);
+  ADD_PASS_OPTION_WRAPPER_3("add_pipeline", createTritonGPUPipeline, int, bool,
+                            const std::string &);
   ADD_PASS_OPTION_WRAPPER_1("add_warp_specialize",
                             createTritonGPUAutomaticWarpSpecialization, int);
   ADD_PASS_OPTION_WRAPPER_2("add_warp_specialize",

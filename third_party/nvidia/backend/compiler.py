@@ -166,8 +166,16 @@ class CUDAOptions:
     enable_contract_load_reuse: bool = True
     # Keep contract-based load hoisting independently selectable from prefetch.
     enable_contract_licm: bool = True
+    # Opt in to assuming data-race freedom for replicated global reads.
+    enable_drf_licm: bool = False
+    # Assume data-race freedom for private loop-carried global state.
+    enable_drf_promotion: bool = False
     # Opt-in stage inference; the compiler must establish memory independence.
     contract_pipeline_stages: int = 0
+    # Opt-in guarded prefetch for dense per-program slices. "drf" assumes
+    # data-race freedom. Both modes assume flat, non-aliased address mappings.
+    dense_pipeline_stages: int = 0
+    dense_pipeline_guard: str = "interval"
 
     def __post_init__(self):
         if (type(self.contract_pipeline_stages) is not int
@@ -175,6 +183,16 @@ class CUDAOptions:
             raise ValueError("contract_pipeline_stages must be 0 (disabled), 2, 3, or 4")
         if type(self.enable_contract_licm) is not bool:
             raise ValueError("enable_contract_licm must be a boolean")
+        if type(self.enable_drf_promotion) is not bool:
+            raise ValueError("enable_drf_promotion must be a boolean")
+        if type(self.enable_drf_licm) is not bool:
+            raise ValueError("enable_drf_licm must be a boolean")
+        if type(self.dense_pipeline_stages) is not int or self.dense_pipeline_stages not in (0, 2, 3, 4):
+            raise ValueError("dense_pipeline_stages must be 0 (disabled), 2, 3, or 4")
+        if self.dense_pipeline_guard not in ("interval", "drf"):
+            raise ValueError("dense_pipeline_guard must be 'interval' or 'drf'")
+        if self.dense_pipeline_stages and self.contract_pipeline_stages:
+            raise ValueError("select one pipeline inference policy at a time")
         if self.max_occupancy is not None and (type(self.max_occupancy) is not int or self.max_occupancy <= 0):
             raise ValueError("max_occupancy must be a positive integer or None")
         default_libdir = Path(__file__).parent / 'lib'
@@ -357,35 +375,43 @@ class CUDABackend(BaseBackend):
         passes.ttgpuir.add_optimize_dot_operands(pm, capability >= 80)
         nvidia.passes.ttnvgpuir.add_optimize_descriptor_encoding(pm)
         passes.ttir.add_loop_aware_cse(pm, opt.enable_contract_load_reuse)
+        promote = opt.enable_drf_promotion and opt.num_ctas == 1 and not opt.clc
+        drf_licm = opt.enable_drf_licm and opt.num_ctas == 1 and not opt.clc
+        dense_stages = opt.dense_pipeline_stages if opt.num_ctas == 1 and not opt.clc else 0
+        dense_guard = opt.dense_pipeline_guard if dense_stages else "none"
         if capability // 10 in [8, 9]:
             passes.ttgpuir.add_fuse_nested_loops(pm)
             passes.common.add_canonicalizer(pm)
-            passes.ttir.add_triton_licm(pm, opt.enable_contract_licm)
+            passes.ttir.add_triton_licm(pm, opt.enable_contract_licm, drf_licm)
+            if promote:
+                passes.ttir.add_promote_private_state(pm)
             passes.common.add_canonicalizer(pm)
             passes.ttgpuir.add_combine_tensor_select_and_if(pm)
             nvidia.passes.hopper.add_hopper_warpspec(pm, opt.num_stages, dump_enabled)
-            passes.ttgpuir.add_assign_latencies(pm, opt.num_stages, False, opt.contract_pipeline_stages)
+            passes.ttgpuir.add_assign_latencies(pm, opt.num_stages, False, opt.contract_pipeline_stages, dense_stages)
             passes.ttgpuir.add_schedule_loops(pm)
-            passes.ttgpuir.add_pipeline(pm, opt.num_stages, dump_enabled)
+            passes.ttgpuir.add_pipeline(pm, opt.num_stages, dump_enabled, dense_guard)
         elif capability // 10 >= 10:
             passes.ttgpuir.add_fuse_nested_loops(pm)
             passes.common.add_canonicalizer(pm)
-            passes.ttir.add_triton_licm(pm, opt.enable_contract_licm)
+            passes.ttir.add_triton_licm(pm, opt.enable_contract_licm, drf_licm)
+            if promote:
+                passes.ttir.add_promote_private_state(pm)
             passes.ttgpuir.add_optimize_accumulator_init(pm)
             passes.ttgpuir.add_hoist_tmem_alloc(pm, False)
             nvidia.passes.ttnvgpuir.add_promote_lhs_to_tmem(pm)
             passes.ttgpuir.add_assign_latencies(pm, opt.num_stages, opt.enable_tmem_single_buffer,
-                                              opt.contract_pipeline_stages)
+                                              opt.contract_pipeline_stages, dense_stages)
             passes.ttgpuir.add_schedule_loops(pm)
             passes.ttgpuir.add_warp_specialize(pm, opt.num_stages, opt.enable_aref_release_scheduling)
-            passes.ttgpuir.add_pipeline(pm, opt.num_stages, dump_enabled)
+            passes.ttgpuir.add_pipeline(pm, opt.num_stages, dump_enabled, dense_guard)
             passes.ttgpuir.add_optimize_partition_warps(pm)
             passes.ttgpuir.add_combine_tensor_select_and_if(pm)
             # hoist again and allow hoisting out of if statements
             passes.ttgpuir.add_hoist_tmem_alloc(pm, True)
             nvidia.passes.ttnvgpuir.add_remove_tmem_tokens(pm)
         else:
-            passes.ttir.add_triton_licm(pm, opt.enable_contract_licm)
+            passes.ttir.add_triton_licm(pm, opt.enable_contract_licm, drf_licm)
         passes.common.add_canonicalizer(pm)
         passes.ttir.add_loop_aware_cse(pm, opt.enable_contract_load_reuse)
         if capability // 10 == 8:

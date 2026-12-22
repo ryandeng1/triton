@@ -1,0 +1,119 @@
+{
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "compiler_sha256": "3f0901d3d314bd1fdb7997d781c5e2f91cc1d0b3e5063eb99580f3703767c076",
+  "source": {
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "path": "src/flag_gems/ops/orgqr.py",
+    "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/ops/orgqr.py#L25-L70",
+    "source_sha256": "846a4e5c1b6fe9eab02485771dfe2ced0a6ea6127b7354d054881b9309142278",
+    "function": "orgqr_kernel",
+    "extraction": "Lines 25 through 70 from the pinned file match the local text starting at @triton.jit byte for byte. Removed the libentry decorator, provider imports, helper and host wrappers.",
+    "upstream_lines_25_70_sha256": "195222fb9ed4c7f67fdc9cb2a62f735bbec91cc51cfeb25ef90050e34f670fe9",
+    "local_file": "orgqr.py",
+    "local_sha256": "93d18d2449d71f02f2b01b3a5fe35532201fee86afb167fb3119cd1f6aaae96f",
+    "license": "Apache-2.0",
+    "license_path": "../../results/semantic_funnel_final/LICENSE.FlagGems",
+    "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  "driver_sha256": "eec12bff5221aae56f1089eea4769d62efe885abb198379ad94804b34ef7d24b",
+  "common_sha256": "cadaf55ba6b1c480ed22088c1e603d0199818e20acf1b48216d860843ac93070",
+  "shapes": [
+    [
+      512,
+      64,
+      64
+    ],
+    [
+      256,
+      128,
+      128
+    ],
+    [
+      384,
+      95,
+      65
+    ],
+    [
+      1024,
+      32,
+      32
+    ]
+  ],
+  "block_n_and_warps": [
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      32,
+      1
+    ],
+    [
+      32,
+      2
+    ],
+    [
+      32,
+      4
+    ],
+    [
+      32,
+      8
+    ]
+  ],
+  "provider": [
+    32,
+    4
+  ],
+  "screen_seed": 20353,
+  "confirmation_seeds": [
+    31513,
+    42701,
+    53917
+  ],
+  "screen_rounds": 7,
+  "confirmation_rounds": 13,
+  "graph_repeats": 8,
+  "oracle": "CPU FP64 torch.linalg.householder_product using stored FP32 torch.geqrf factors.",
+  "atol": 3e-06,
+  "rtol": 2e-05,
+  "output": "Row-major timing. Column-major validation at provider launch.",
+  "selection": "Independent minimum median launch per family frozen before confirmation.",
+  "timing": "Shuffled CUDA graphs. Median paired baseline/promotion ratios per seed, then median across seeds."
+}

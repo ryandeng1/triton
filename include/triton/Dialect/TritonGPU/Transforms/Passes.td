@@ -29,7 +29,10 @@ def TritonGPUPipeline : Pass<"tritongpu-pipeline", "mlir::ModuleOp"> {
            "number of pipeline stages">,
     Option<"dumpIntermediateSteps", "dump-intermediate-steps",
            "bool", /*default*/"false",
-           "Dump intermediate steps">
+           "Dump intermediate steps">,
+    Option<"densePipelineGuard", "dense-pipeline-guard", "std::string",
+           /*default*/[{"none"}],
+           "Guard dense slices with interval checks (interval) or assume data-race freedom (drf)">
   ];
 }
 
@@ -39,6 +42,11 @@ def TritonGPUAssignLatencies : Pass<"tritongpu-assign-latencies", "mlir::ModuleO
   let description = [{
     The `tritongpu-assign-latencies` pass assigns latencies to latency ops based
     on the number of stages.
+
+    dense-pipeline-stages requests a provisional schedule for loops that read
+    and write dense per-program slices. The pipeline pass must separately
+    select an interval or DRF guard and recheck the access pattern before
+    lowering. A stage hint alone cannot authorize moving memory accesses.
   }];
 
   let options = [
@@ -49,7 +57,9 @@ def TritonGPUAssignLatencies : Pass<"tritongpu-assign-latencies", "mlir::ModuleO
            "Disallow accumulator multi-buffering on explicitly warp-specialized for loops">,
     Option<"contractPipelineStages", "contract-pipeline-stages", "int32_t",
            /*default*/"0",
-           "Infer pipeline stages for ordinary loops licensed by memory contracts; zero disables inference">
+           "Infer pipeline stages for ordinary loops licensed by memory contracts; zero disables inference">,
+    Option<"densePipelineStages", "dense-pipeline-stages", "int32_t", /*default*/"0",
+           "Request guarded dense-slice pipelines">
   ];
 }
 

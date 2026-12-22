@@ -1,0 +1,6 @@
+Matched the local kernel to pinned FlagGems lines 25-70 and verified the benchmark driver, timing helper and binary hashes.
+orgqr_512x64x64  104 checks passed, max absolute error 3.319824e-07
+orgqr_256x128x128  104 checks passed, max absolute error 2.86228e-07
+orgqr_384x95x65  104 checks passed, max absolute error 2.604831e-07
+orgqr_1024x32x32  104 checks passed, max absolute error 2.739575e-07
+All 312 archived compiler outputs match the hashes in their per-case JSON. Every promoted build has the same TTIR as its baseline and the expected two loop bodies in TTGIR.

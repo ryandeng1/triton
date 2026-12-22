@@ -1,3 +1,4 @@
+#include "DensePipeline.h"
 #include "triton/Analysis/AxisInfo.h"
 #include "triton/Analysis/GlobalMemoryEffects.h"
 #include "mlir/IR/Matchers.h"
@@ -507,6 +508,23 @@ struct AssignLatencies
         loop->setAttr(kGlobalPipelineProofAttrName, UnitAttr::get(&getContext()));
     });
     inferContractPipelineStages(getOperation(), contractPipelineStages);
+    if (densePipelineStages >= 2 && densePipelineStages <= 4) {
+      getOperation().walk([&](scf::ForOp loop) {
+        if (!preCondition(loop) || loop->hasAttr(kNumStagesAttrName) ||
+            loop->hasAttr(kScheduledMaxStageAttrName) ||
+            hasLatenciesAssigned(loop) ||
+            llvm::any_of(loop.getBody()->without_terminator(), [](Operation &op) {
+              return op.hasAttr(kLoopStageAttrName) ||
+                     op.hasAttr(kLoopClusterAttrName);
+            }) ||
+            !isDensePipelineCandidate(loop))
+          return;
+        Builder builder(loop.getContext());
+        loop->setAttr(kNumStagesAttrName,
+                      builder.getI32IntegerAttr(densePipelineStages));
+        loop->setAttr(kDensePipelineCandidate, builder.getUnitAttr());
+      });
+    }
     if (forceTmemSingleBuffer) {
       getOperation().walk([&](scf::ForOp loop) {
         if (!loop->hasAttr(kWarpSpecializeAttrName))

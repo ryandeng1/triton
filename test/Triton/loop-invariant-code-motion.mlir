@@ -1,5 +1,7 @@
 // RUN: triton-opt --split-input-file %s -triton-licm | FileCheck %s
 // RUN: triton-opt --split-input-file %s -triton-licm="enable-memory-contracts=false" | FileCheck %s --check-prefix=NO-CONTRACT
+// RUN: triton-opt --split-input-file %s -triton-licm="enable-drf-licm=true enable-memory-contracts=false" | FileCheck %s --check-prefix=DRF
+// RUN: triton-opt --split-input-file %s -triton-promote-private-state | FileCheck %s --check-prefix=PROMOTE
 
 tt.func @hoist_load_without_mask(%arg0: tensor<1024x!tt.ptr<f32>>, %arg1: tensor<1024xi32>, %arg2: tensor<1024xi32>, %arg3: i32, %arg4 : i32, %arg5: tensor<1024x!tt.ptr<f32>>) {
   %cst = arith.constant dense<0.000000e+00> : tensor<1024xf32>
@@ -1127,6 +1129,438 @@ tt.func @immutable_cta_barrier_nonreached_prefix_stays(%weights: !tt.ptr<f32> {t
     ttg.barrier all
     %value = tt.load %weights : !tt.ptr<f32>
     tt.store %out, %value : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// The no-contract default keeps the reads in the loop. Race freedom only
+// permits motion in the version with two guaranteed readers.
+// CHECK-LABEL: @drf_replicated
+// CHECK-NOT: scf.if
+// CHECK-NOT: tt.load
+// CHECK: scf.for
+// CHECK: tt.load
+// DRF-LABEL: @drf_replicated(
+// DRF-SAME: %[[W:.*]]: !tt.ptr<f32>, %[[B:.*]]: !tt.ptr<f32>, %{{.*}}: !tt.ptr<f32>, %[[N:.*]]: i32, %[[MASK:.*]]: i1
+// DRF: %[[PID:.*]] = tt.get_program_id x
+// DRF: %[[GRID:.*]] = tt.get_num_programs x
+// DRF: %[[OTHER:.*]] = arith.constant
+// DRF: %[[ONE:.*]] = arith.constant 1 : i32
+// DRF: %[[P:.*]] = arith.cmpi sgt, %[[GRID]], %[[ONE]]
+// DRF: %[[R:.*]] = arith.cmpi sgt, %[[N]], %[[ONE]]
+// DRF: %[[PAIR:.*]] = arith.andi %[[P]], %[[R]]
+// DRF: %[[ACTIVE:.*]] = arith.cmpi slt, %[[PID]], %[[N]]
+// DRF: %[[GUARD:.*]] = arith.andi %[[PAIR]], %[[ACTIVE]]
+// DRF: scf.if %[[GUARD]]
+// DRF: tt.load %[[W]], %[[MASK]], %[[OTHER]]
+// DRF: tt.load %[[B]] :
+// DRF: arith.addf
+// DRF: scf.for
+// DRF-NOT: tt.load
+// DRF: tt.store
+// DRF: } else {
+// DRF-NOT: tt.load
+// DRF: scf.for
+// DRF: tt.load %[[W]], %[[MASK]], %[[OTHER]]
+// DRF: tt.load %[[B]] :
+// DRF: tt.store
+// DRF: tt.return
+tt.func @drf_replicated(%w: !tt.ptr<f32>, %b: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32, %enabled: i1) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %other = arith.constant 7.0 : f32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w, %enabled, %other : !tt.ptr<f32>
+    %bias = tt.load %b : !tt.ptr<f32>
+    %sum = arith.addf %val, %bias : f32
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %sum : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// Even a common address can be private to one program under its mask.
+// DRF-LABEL: @drf_pid_mask
+// DRF-NOT: scf.if
+// DRF-NOT: tt.load
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_pid_mask(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %zero = arith.constant 0 : i32
+  %mask = arith.cmpi eq, %pid, %zero : i32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w, %mask : !tt.ptr<f32>
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val, %mask : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_pid_bound
+// DRF-NOT: scf.if
+// DRF-NOT: tt.load
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_pid_bound(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %limit = arith.subi %rows, %pid : i32
+  scf.for %i = %pid to %limit step %grid : i32 {
+    %val = tt.load %w : !tt.ptr<f32>
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_one_row
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_one_row(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %one = arith.constant 1 : i32
+  scf.for %i = %pid to %one step %grid : i32 {
+    %val = tt.load %w : !tt.ptr<f32>
+    tt.store %out, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_volatile
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_volatile(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w {isVolatile = true} : !tt.ptr<f32>
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_sync
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_sync(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w : !tt.ptr<f32>
+    ttg.barrier all
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_helper
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+tt.func private @drf_helper(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w : !tt.ptr<f32>
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_conditional_loop
+// DRF: scf.if
+// DRF-NOT: scf.if
+// DRF-NOT: tt.load
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_conditional_loop(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %zero = arith.constant 0 : i32
+  %first = arith.cmpi eq, %pid, %zero : i32
+  scf.if %first {
+    scf.for %i = %pid to %rows step %grid : i32 {
+      %val = tt.load %w : !tt.ptr<f32>
+      %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+      tt.store %dst, %val : !tt.ptr<f32>
+    }
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_multicta
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+module attributes {"ttg.num-ctas" = 2 : i32, "ttg.num-warps" = 4 : i32} {
+  tt.func @drf_multicta(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32) {
+    %pid = tt.get_program_id x : i32
+    %grid = tt.get_num_programs x : i32
+    scf.for %i = %pid to %rows step %grid : i32 {
+      %val = tt.load %w : !tt.ptr<f32>
+      %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+      tt.store %dst, %val : !tt.ptr<f32>
+    }
+    tt.return
+  }
+}
+
+// -----
+
+// A loop-invariant row count loaded from memory can differ across programs.
+// DRF-LABEL: @drf_loaded_bound
+// DRF: tt.load
+// DRF-NOT: scf.if
+// DRF-NOT: tt.load
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_loaded_bound(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %counts: !tt.ptr<i32>) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %p = tt.addptr %counts, %pid : !tt.ptr<i32>, i32
+  %rows = tt.load %p : !tt.ptr<i32>
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w : !tt.ptr<f32>
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_atomic_outside_loop
+// DRF: tt.atomic_rmw
+// DRF-NOT: scf.if
+// DRF-NOT: tt.load
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_atomic_outside_loop(%w: !tt.ptr<f32>, %out: !tt.ptr<f32>, %rows: i32, %count: !tt.ptr<i32>) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %one = arith.constant 1 : i32
+  %old = tt.atomic_rmw add, acq_rel, gpu, %count, %one : (!tt.ptr<i32>, i32) -> i32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w : !tt.ptr<f32>
+    %dst = tt.addptr %out, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %val : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// A replicated pointer and mask do not make masked-off results invariant.
+// DRF-LABEL: @drf_varying_other
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_varying_other(%w: !tt.ptr<i32>, %out: !tt.ptr<i32>, %rows: i32, %enabled: i1) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  scf.for %i = %pid to %rows step %grid : i32 {
+    %val = tt.load %w, %enabled, %i : !tt.ptr<i32>
+    %dst = tt.addptr %out, %i : !tt.ptr<i32>, i32
+    tt.store %dst, %val : !tt.ptr<i32>
+  }
+  tt.return
+}
+
+// -----
+
+// DRF-LABEL: @drf_carried
+// DRF: %[[RESULT:.*]] = scf.if
+// DRF: tt.load
+// DRF: %[[FAST:.*]] = scf.for
+// DRF-NOT: tt.load
+// DRF: scf.yield %[[FAST]]
+// DRF: } else {
+// DRF: %[[SLOW:.*]] = scf.for
+// DRF: tt.load
+// DRF: scf.yield %[[SLOW]]
+// DRF: tt.return %[[RESULT]]
+tt.func @drf_carried(%w: !tt.ptr<i32>, %out: !tt.ptr<i32>, %rows: i32) -> i32 {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  %sum = scf.for %i = %pid to %rows step %grid iter_args(%acc = %pid) -> (i32) : i32 {
+    %val = tt.load %w : !tt.ptr<i32>
+    %next = arith.addi %val, %acc : i32
+    %dst = tt.addptr %out, %i : !tt.ptr<i32>, i32
+    tt.store %dst, %next : !tt.ptr<i32>
+    scf.yield %next : i32
+  }
+  tt.return %sum : i32
+}
+
+// -----
+
+// The index load can move, but its inactive lanes have no defined value.
+// In particular they cannot prove equality of a subsequent address.
+// DRF-LABEL: @drf_undefined_index
+// DRF: scf.if
+// DRF: tt.load
+// DRF: scf.for
+// DRF: tt.addptr
+// DRF: tt.load
+// DRF: tt.store
+tt.func @drf_undefined_index(%indices: !tt.ptr<i32>, %state: !tt.ptr<f32>, %n: i32, %enabled: i1) {
+  %pid = tt.get_program_id x : i32
+  %grid = tt.get_num_programs x : i32
+  scf.for %i = %pid to %n step %grid : i32 {
+    %id = tt.load %indices, %enabled : !tt.ptr<i32>
+    %src = tt.addptr %state, %id : !tt.ptr<f32>, i32
+    %v = tt.load %src, %enabled : !tt.ptr<f32>
+    %dst = tt.addptr %state, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %v, %enabled : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// Participation is not guaranteed if only one column has a nonzero count.
+// DRF-LABEL: @drf_column_local_count
+// DRF-NOT: scf.if
+// DRF: scf.for
+// DRF: tt.load
+tt.func @drf_column_local_count(%counts: !tt.ptr<i32>, %state: !tt.ptr<f32>) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %col = tt.get_program_id y : i32
+  %ptr = tt.addptr %counts, %col : !tt.ptr<i32>, i32
+  %n = tt.load %ptr : !tt.ptr<i32>
+  scf.for %i = %zero to %n step %one : i32 {
+    %v = tt.load %state : !tt.ptr<f32>
+    %dst = tt.addptr %state, %i : !tt.ptr<f32>, i32
+    tt.store %dst, %v : !tt.ptr<f32>
+  }
+  tt.return
+}
+
+// -----
+
+// The initializer seeds a register tile. The original load's inactive
+// elements must be restored before the reduction on every iteration.
+// PROMOTE-LABEL: @promote_masked
+// PROMOTE-NOT: tt.store
+// PROMOTE: arith.cmpi slt
+// PROMOTE: scf.if
+// PROMOTE-NOT: tt.load
+// PROMOTE: %[[LAST:.*]] = scf.for {{.*}} iter_args
+// PROMOTE: arith.select
+// PROMOTE: "tt.reduce"
+// PROMOTE-NOT: tt.store
+// PROMOTE: scf.yield
+// PROMOTE: tt.store {{.*}}, %[[LAST]],
+// PROMOTE: } else {
+// PROMOTE: tt.store
+// PROMOTE: scf.for
+// PROMOTE: tt.load
+// PROMOTE: tt.store
+// PROMOTE: tt.return
+tt.func @promote_masked(%p: !tt.ptr<f32>, %active: tensor<16xi1>, %n: i32) {
+  %lb = arith.constant 0 : i32
+  %step = arith.constant 1 : i32
+  %ones = arith.constant dense<1.0> : tensor<16xf32>
+  %other = arith.constant dense<3.0> : tensor<16xf32>
+  %i = tt.make_range {start = 0 : i32, end = 16 : i32} : tensor<16xi32>
+  %b = tt.splat %p : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+  %ptr = tt.addptr %b, %i : tensor<16x!tt.ptr<f32>>, tensor<16xi32>
+  tt.store %ptr, %ones, %active : tensor<16x!tt.ptr<f32>>
+  scf.for %j = %lb to %n step %step : i32 {
+    %x = tt.load %ptr, %active, %other : tensor<16x!tt.ptr<f32>>
+    %sum = "tt.reduce"(%x) <{axis = 0 : i32}> ({
+    ^bb0(%a: f32, %b1: f32):
+      %v = arith.addf %a, %b1 : f32
+      tt.reduce.return %v : f32
+    }) : (tensor<16xf32>) -> f32
+    %y = tt.splat %sum : f32 -> tensor<16xf32>
+    tt.store %ptr, %y, %active : tensor<16x!tt.ptr<f32>>
+  }
+  tt.return
+}
+
+// -----
+
+// A runtime stride read from a masked load is not safe to use in a
+// control-flow guard. No access need execute when the tile is empty.
+// PROMOTE-LABEL: @promote_undefined_stride
+// PROMOTE-NOT: scf.if
+// PROMOTE: scf.for
+// PROMOTE: tt.load
+// PROMOTE: tt.store
+tt.func @promote_undefined_stride(%p: !tt.ptr<f32>, %s: !tt.ptr<i32>, %n: i32) {
+  %lb = arith.constant 0 : i32
+  %step = arith.constant 1 : i32
+  %enabled = arith.cmpi sgt, %n, %lb : i32
+  %stride = tt.load %s, %enabled : !tt.ptr<i32>
+  %ss = tt.splat %stride : i32 -> tensor<16xi32>
+  %i = tt.make_range {start = 0 : i32, end = 16 : i32} : tensor<16xi32>
+  %off = arith.muli %i, %ss : tensor<16xi32>
+  %b = tt.splat %p : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+  %ptr = tt.addptr %b, %off : tensor<16x!tt.ptr<f32>>, tensor<16xi32>
+  scf.for %j = %lb to %n step %step : i32 {
+    %x = tt.load %ptr : tensor<16x!tt.ptr<f32>>
+    %y = arith.addf %x, %x : tensor<16xf32>
+    tt.store %ptr, %y : tensor<16x!tt.ptr<f32>>
+  }
+  tt.return
+}
+
+// -----
+
+// The combiner can observe the previous store. A pure annotation on the
+// enclosing reduce alone does not prove the body free of memory accesses.
+// PROMOTE-LABEL: @promote_nested_observer
+// PROMOTE-NOT: scf.if
+// PROMOTE: scf.for
+// PROMOTE: "tt.reduce"
+// PROMOTE: tt.load
+// PROMOTE: tt.store
+tt.func @promote_nested_observer(%p: !tt.ptr<f32>, %n: i32) {
+  %lb = arith.constant 0 : i32
+  %step = arith.constant 1 : i32
+  %i = tt.make_range {start = 0 : i32, end = 16 : i32} : tensor<16xi32>
+  %b = tt.splat %p : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+  %ptr = tt.addptr %b, %i : tensor<16x!tt.ptr<f32>>, tensor<16xi32>
+  scf.for %j = %lb to %n step %step : i32 {
+    %x = tt.load %ptr : tensor<16x!tt.ptr<f32>>
+    %sum = "tt.reduce"(%x) <{axis = 0 : i32}> ({
+    ^bb0(%a: f32, %b1: f32):
+      %z = tt.load %p : !tt.ptr<f32>
+      %s = arith.addf %a, %b1 : f32
+      %v = arith.addf %s, %z : f32
+      tt.reduce.return %v : f32
+    }) : (tensor<16xf32>) -> f32
+    %y = tt.splat %sum : f32 -> tensor<16xf32>
+    tt.store %ptr, %y : tensor<16x!tt.ptr<f32>>
   }
   tt.return
 }

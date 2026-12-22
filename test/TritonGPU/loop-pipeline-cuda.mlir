@@ -1,3 +1,6 @@
+// RUN: triton-opt %s -split-input-file -tritongpu-assign-latencies="dense-pipeline-stages=4" -tritongpu-schedule-loops -tritongpu-pipeline="dense-pipeline-guard=drf" -canonicalize | FileCheck %s --check-prefix=DRF
+// RUN: triton-opt %s -split-input-file -tritongpu-assign-latencies="dense-pipeline-stages=4" -tritongpu-schedule-loops -tritongpu-pipeline="dense-pipeline-guard=interval" -canonicalize | FileCheck %s --check-prefix=INTERVAL
+// RUN: triton-opt %s -split-input-file -tritongpu-assign-latencies="dense-pipeline-stages=4" -tritongpu-schedule-loops -tritongpu-pipeline | FileCheck %s --check-prefix=NOASSUME
 // RUN: triton-opt %s -split-input-file -tritongpu-assign-latencies="num-stages=3 contract-pipeline-stages=2" -tritongpu-schedule-loops -tritongpu-pipeline -canonicalize | FileCheck %s --check-prefix=CONTRACT
 // RUN: triton-opt %s -split-input-file -tritongpu-assign-latencies="num-stages=3 contract-pipeline-stages=2" | FileCheck %s --check-prefix=TRIP
 // RUN: triton-opt %s -split-input-file -tritongpu-pipeline | FileCheck %s --check-prefix=RAW
@@ -458,6 +461,11 @@ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, ttg.targ
 // RAW-NOT: ttg.async_copy_global_to_local
 // RAW-NOT: loop.stage
 // RAW: tt.return
+// A serialized request must fail the fresh coverage check before lowering.
+// DRF-LABEL: @guard_raw_schedule
+// DRF-NOT: scf.if
+// DRF-NOT: ttg.async_copy_global_to_local
+// DRF: tt.return
   tt.func @guard_raw_schedule(%p: tensor<128x!tt.ptr<f32>, #guard>, %n: i32) {
     %c0 = arith.constant 0 : i32
     %c1 = arith.constant 1 : i32
@@ -466,7 +474,7 @@ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, ttg.targ
       %x = tt.load %p {loop.cluster = 1 : i32, loop.stage = 0 : i32} : tensor<128x!tt.ptr<f32>, #guard>
       %y = arith.addf %x, %one {loop.cluster = 0 : i32, loop.stage = 2 : i32} : tensor<128xf32, #guard>
       tt.store %p, %y {loop.cluster = 0 : i32, loop.stage = 2 : i32} : tensor<128x!tt.ptr<f32>, #guard>
-    } {tt.num_stages = 3 : i32, tt.scheduled_max_stage = 2 : i32}
+    } {tt.experimental_dense_pipeline, tt.num_stages = 3 : i32, tt.scheduled_max_stage = 2 : i32}
     tt.return
   }
 }
@@ -766,5 +774,77 @@ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, ttg.targ
       scf.yield %sum : tensor<128xf32, #guard>
     } {tt.num_stages = 3 : i32}
     tt.return %result : tensor<128xf32, #guard>
+  }
+}
+
+// -----
+
+#rows = #ttg.blocked<{sizePerThread = [2], threadsPerWarp = [32], warpsPerCTA = [2], order = [0]}>
+module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 2 : i32, ttg.target = "cuda:90", "ttg.threads-per-warp" = 32 : i32} {
+// CHECK-LABEL: @dense_rows
+// CHECK-NOT: ttg.async_copy_global_to_local
+// CHECK: tt.return
+// NOASSUME-LABEL: @dense_rows
+// NOASSUME-NOT: scf.if
+// NOASSUME-NOT: ttg.async_copy_global_to_local
+// NOASSUME-NOT: tt.experimental_dense_pipeline
+// NOASSUME: tt.return
+// INTERVAL-LABEL: @dense_rows
+// INTERVAL-DAG: %[[BYTES:.*]] = arith.constant 4096 : i64
+// INTERVAL-NOT: tt.get_num_programs
+// INTERVAL-COUNT-4: arith.cmpi eq
+// INTERVAL-DAG: %[[LO:.*]] = arith.minui
+// INTERVAL-DAG: %[[HI:.*]] = arith.maxui
+// INTERVAL: %[[DIST:.*]] = arith.subi %[[HI]], %[[LO]] : i64
+// INTERVAL: arith.cmpi uge, %[[DIST]], %[[BYTES]] : i64
+// INTERVAL: scf.if
+// INTERVAL: ttg.async_copy_global_to_local
+// INTERVAL: } else {
+// INTERVAL: tt.load
+// INTERVAL: tt.return
+// DRF-LABEL: @dense_rows
+// DRF: tt.get_num_programs x
+// DRF: arith.cmpi sgt
+// DRF-COUNT-4: arith.cmpi eq
+// DRF-COUNT-2: tt.ptr_to_int
+// DRF: arith.cmpi ne
+// DRF: scf.if
+// DRF: ttg.async_copy_global_to_local
+// DRF: tt.store
+// DRF: } else {
+// DRF: scf.for
+// DRF-NOT: ttg.async_copy_global_to_local
+// DRF: tt.load
+// DRF: tt.store
+// DRF-NOT: tt.experimental_dense_pipeline
+// DRF: tt.return
+  tt.func public @dense_rows(%x: !tt.ptr<f32> {tt.divisibility = 16 : i32}, %y: !tt.ptr<f32>, %xr: i32, %yr: i32, %xt: i32, %yt: i32) {
+    %zero = arith.constant 0 : i32
+    %one = arith.constant 1 : i32
+    %eight = arith.constant 8 : i32
+    %p = tt.get_program_id x : i32
+    %pid = arith.extsi %p : i32 to i64
+    %xstride = arith.extsi %xr : i32 to i64
+    %ystride = arith.extsi %yr : i32 to i64
+    %xoffset = arith.muli %pid, %xstride : i64
+    %yoffset = arith.muli %pid, %ystride : i64
+    %xrow = tt.addptr %x, %xoffset : !tt.ptr<f32>, i64
+    %yrow = tt.addptr %y, %yoffset : !tt.ptr<f32>, i64
+    %xs = tt.splat %xrow : !tt.ptr<f32> -> tensor<128x!tt.ptr<f32>, #rows>
+    %ys = tt.splat %yrow : !tt.ptr<f32> -> tensor<128x!tt.ptr<f32>, #rows>
+    %cols = tt.make_range {end = 128 : i32, start = 0 : i32} : tensor<128xi32, #rows>
+    scf.for %i = %zero to %eight step %one : i32 {
+      %xi = arith.muli %i, %xt : i32
+      %yi = arith.muli %i, %yt : i32
+      %xtile = tt.splat %xi : i32 -> tensor<128xi32, #rows>
+      %ytile = tt.splat %yi : i32 -> tensor<128xi32, #rows>
+      %xc = arith.addi %xtile, %cols : tensor<128xi32, #rows>
+      %yc = arith.addi %ytile, %cols : tensor<128xi32, #rows>
+      %xp = tt.addptr %xs, %xc : tensor<128x!tt.ptr<f32>, #rows>, tensor<128xi32, #rows>
+      %yp = tt.addptr %ys, %yc : tensor<128x!tt.ptr<f32>, #rows>, tensor<128xi32, #rows>
+      %v = tt.load %xp : tensor<128x!tt.ptr<f32>, #rows>
+      tt.store %yp, %v : tensor<128x!tt.ptr<f32>, #rows>
+    }
+    tt.return
   }
 }

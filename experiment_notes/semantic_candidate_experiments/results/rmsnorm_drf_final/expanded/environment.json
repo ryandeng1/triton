@@ -1,0 +1,104 @@
+{
+  "device": "NVIDIA B200",
+  "sm_count": 148,
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "libtriton_sha256": "af3ab402aecdb741c486d555904264e699b5eab32feecdfc44a7c66861775b3a",
+  "compiler_sources_sha256": {
+    "lib/Analysis/GlobalMemoryEffects.cpp": "540a9629833b204bba1dc9139871ffb92a678dd60248a9ee061d870644edfd9c",
+    "include/triton/Analysis/GlobalMemoryEffects.h": "cd75f047b5b22f4a8c93df50715d9e87d850fc9d5a7f0ab89e42f5a563b43777",
+    "lib/Dialect/Triton/Transforms/LoopInvariantCodeMotion.cpp": "67c706b95111dde7b8f84783f461c0b3ab04b243d2907514d2d37eeb53b2e6b4",
+    "include/triton/Dialect/Triton/Transforms/Passes.td": "2bb178472700fe38f83abb889ac235b0208be099499887a06e4cc1f908adff8b",
+    "python/src/passes.cc": "5737652280a6cb1ceeeb1b0c85a3209f3d4e9ca1de9f6af6c15cc1fd9a8b1180",
+    "third_party/nvidia/backend/compiler.py": "65b3c338727689a517cb61ccdab18083cfcbb3241664d282b7d7d5b2faae2cfb"
+  },
+  "aiter": {
+    "repository": "https://github.com/ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "source_path": "aiter/ops/triton/_triton_kernels/normalization/rmsnorm.py",
+    "source_sha256": "acfe1840a6ae0e0ff38d5f50fde8aeec6e63ad2b04d8e0e962207903c79194db",
+    "scope": "Direct persistent kernel calls, USE_BLOCKED=False; not full stock AITER provider dispatch.",
+    "extraction_changes": [
+      "Replace repr-dependent decorator with ordinary @triton.jit.",
+      "Rename entry points for isolated comparisons; original function bodies remain unchanged."
+    ],
+    "hoisting_changes": [
+      "In nonblocked branch only, move gamma load and FP32 conversion outside persistent row loop.",
+      "Conjoin the hoisted load mask with row_start < n_rows to preserve zero-trip memory access behavior."
+    ],
+    "functions": {
+      "_rms_norm_kernel": {
+        "upstream_start_line": 55,
+        "upstream_end_line": 169,
+        "unmodified_function_sha256": "383fc20900f07347153c4e7a81bd8e986257099971ad9d8aac0c05f3306b02eb"
+      },
+      "_rmsnorm_bwd_triton": {
+        "upstream_start_line": 826,
+        "upstream_end_line": 964,
+        "unmodified_function_sha256": "9ec10881b6954292f8b15a00c1ccb954914f629ae83a8b3abfc1ebea8b75c333"
+      },
+      "_rmsnorm_bwd_dg_reduce_triton": {
+        "upstream_start_line": 977,
+        "upstream_end_line": 1003,
+        "unmodified_function_sha256": "28925325b0f1ca184939ab05a19cd970aecc9bccc58351ea02d4bd300d31d5b0"
+      }
+    },
+    "vendored_files": {
+      "rmsnorm_upstream.py": {
+        "source_url": "https://github.com/ROCm/aiter/blob/ef0a5a26b8cb38ea1308f827985e36cde964a6ab/aiter/ops/triton/_triton_kernels/normalization/rmsnorm.py",
+        "sha256": "acfe1840a6ae0e0ff38d5f50fde8aeec6e63ad2b04d8e0e962207903c79194db"
+      },
+      "rmsnorm_wrapper_upstream.py": {
+        "source_url": "https://github.com/ROCm/aiter/blob/ef0a5a26b8cb38ea1308f827985e36cde964a6ab/aiter/ops/triton/normalization/rmsnorm.py",
+        "sha256": "0559be2f13473b192e90eecf86612a4db3639c924b7130498a1205770c9497b8"
+      },
+      "LICENSE": {
+        "source_url": "https://github.com/ROCm/aiter/blob/ef0a5a26b8cb38ea1308f827985e36cde964a6ab/LICENSE",
+        "sha256": "0baca809927cad448401b252ce3bae12687c2987597ad7088cf3423f872d5bcd"
+      }
+    },
+    "baseline_bodies_ast_identical": true,
+    "extracted_kernels_sha256": "e9fc5a0763010110497dbadf7901f8e50a8cd72c3dd0ac09b28286515b3c15a7"
+  },
+  "cases": [
+    [
+      4096,
+      1024,
+      592
+    ],
+    [
+      4096,
+      4096,
+      592
+    ],
+    [
+      16384,
+      4096,
+      4736
+    ],
+    [
+      8192,
+      2048,
+      592
+    ]
+  ],
+  "args": {
+    "output": "/tmp/drf-expanded",
+    "seeds": [
+      10,
+      11,
+      12
+    ],
+    "rounds": 15,
+    "graph_repeats": 64,
+    "warmup_ms": 100,
+    "expanded": true
+  },
+  "cuda": "13.0",
+  "capability": [
+    10,
+    0
+  ],
+  "driver_sha256": "7cfd910b140e62e513b92d313edbec6f7443db5d107cdd11ec516b86f60e7051",
+  "helpers_sha256": "21950774f69259d8cf372dc128c090d313b7160f197d2a6a1ef0dd7f028c30d6"
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "rows": 31,
+    "width": 1008,
+    "programs": 1,
+    "warps": 4,
+    "seed": 10,
+    "variants": {
+      "original": {
+        "kernel": "3c9179e7f522d3a2073408ea1a7f656d8a76ee5ff83cbd76d09342e6b619eb60",
+        "ttgir_trace": [
+          [
+            "for",
+            27
+          ],
+          [
+            "load_gamma",
+            34
+          ]
+        ],
+        "registers": 35,
+        "spills": 0,
+        "shared_bytes": 16,
+        "ttgir_sha256": "90236f9f004418e97425498f49b4ea3ae88479c11e664ce46f6684b876ad2e38",
+        "cubin_sha256": "d526d199b57b80422d2f689807f13a03c946c2336ece9fff3e9d80e419b35e1c"
+      },
+      "drf": {
+        "kernel": "0f5a341b46d126a11a0c7490de2ac9e1d3eefa74c22faae216f2a59324fc7012",
+        "ttgir_trace": [
+          [
+            "if",
+            31
+          ],
+          [
+            "load_gamma",
+            35
+          ],
+          [
+            "for",
+            37
+          ],
+          [
+            "else",
+            65
+          ],
+          [
+            "for",
+            66
+          ],
+          [
+            "load_gamma",
+            73
+          ]
+        ],
+        "registers": 38,
+        "spills": 0,
+        "shared_bytes": 16,
+        "ttgir_sha256": "fe1f426a0276fd401ba27a7bc2de6f1964283ef6d7b1a5ab6f3501a271284595",
+        "cubin_sha256": "d8a5f57050e9167b94eff009dddf3cd5cfa13bc0999b0749d1279389cf227f58"
+      },
+      "immutable": {
+        "kernel": "85fc38996d978151edb51b82305f86c0dbd4f86a4e3b290d7594d6ea35881e89",
+        "ttgir_trace": [
+          [
+            "load_gamma",
+            29
+          ],
+          [
+            "for",
+            32
+          ]
+        ],
+        "registers": 38,
+        "spills": 0,
+        "shared_bytes": 16,
+        "ttgir_sha256": "9ad6f853c5cf3296123a3a8000312d1fbefde66db410484148abaf7f0937559d",
+        "cubin_sha256": "e2fcf2bb8f21d94c2657cf3485605f0a8d7235e813b7d8419c729755660cfaee"
+      }
+    },
+    "fp64": {
+      "(1, 4)": {
+        "y": {
+          "max_absolute_error": 0.0,
+          "max_error_over_tolerance": 0.0,
+          "atol": 0.02,
+          "rtol": 0.02
+        },
+        "rsigma": {
+          "max_absolute_error": 1.1920928955078125e-07,
+          "max_error_over_tolerance": 0.02973401319559825,
+          "atol": 2e-06,
+          "rtol": 2e-06
+        }
+      }
+    },
+    "tuned_timing": null,
+    "bitwise_equal": true,
+    "guards_intact": true,
+    "inputs_unchanged": true,
+    "timing": null
+  },
+  {
+    "rows": 31,
+    "width": 1008,
+    "programs": 592,
+    "warps": 4,
+    "seed": 10,
+    "variants": {
+      "original": {
+        "kernel": "3c9179e7f522d3a2073408ea1a7f656d8a76ee5ff83cbd76d09342e6b619eb60",
+        "ttgir_trace": [
+          [
+            "for",
+            27
+          ],
+          [
+            "load_gamma",
+            34
+          ]
+        ],
+        "registers": 35,
+        "spills": 0,
+        "shared_bytes": 16,
+        "ttgir_sha256": "90236f9f004418e97425498f49b4ea3ae88479c11e664ce46f6684b876ad2e38",
+        "cubin_sha256": "d526d199b57b80422d2f689807f13a03c946c2336ece9fff3e9d80e419b35e1c"
+      },
+      "drf": {
+        "kernel": "0f5a341b46d126a11a0c7490de2ac9e1d3eefa74c22faae216f2a59324fc7012",
+        "ttgir_trace": [
+          [
+            "if",
+            31
+          ],
+          [
+            "load_gamma",
+            35
+          ],
+          [
+            "for",
+            37
+          ],
+          [
+            "else",
+            65
+          ],
+          [
+            "for",
+            66
+          ],
+          [
+            "load_gamma",
+            73
+          ]
+        ],
+        "registers": 38,
+        "spills": 0,
+        "shared_bytes": 16,
+        "ttgir_sha256": "fe1f426a0276fd401ba27a7bc2de6f1964283ef6d7b1a5ab6f3501a271284595",
+        "cubin_sha256": "d8a5f57050e9167b94eff009dddf3cd5cfa13bc0999b0749d1279389cf227f58"
+      },
+      "immutable": {
+        "kernel": "85fc38996d978151edb51b82305f86c0dbd4f86a4e3b290d7594d6ea35881e89",
+        "ttgir_trace": [
+          [
+            "load_gamma",
+            29
+          ],
+          [
+            "for",
+            32
+          ]
+        ],
+        "registers": 38,
+        "spills": 0,
+        "shared_bytes": 16,
+        "ttgir_sha256": "9ad6f853c5cf3296123a3a8000312d1fbefde66db410484148abaf7f0937559d",
+        "cubin_sha256": "e2fcf2bb8f21d94c2657cf3485605f0a8d7235e813b7d8419c729755660cfaee"
+      }
+    },
+    "fp64": {
+      "(592, 4)": {
+        "y": {
+          "max_absolute_error": 0.0,
+          "max_error_over_tolerance": 0.0,
+          "atol": 0.02,
+          "rtol": 0.02
+        },
+        "rsigma": {
+          "max_absolute_error": 1.1920928955078125e-07,
+          "max_error_over_tolerance": 0.02973401319559825,
+          "atol": 2e-06,
+          "rtol": 2e-06
+        }
+      }
+    },
+    "tuned_timing": null,
+    "bitwise_equal": true,
+    "guards_intact": true,
+    "inputs_unchanged": true,
+    "timing": null
+  }
+]

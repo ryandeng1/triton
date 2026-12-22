@@ -9,9 +9,14 @@
 
 namespace mlir {
 class Operation;
+namespace scf {
+class ForOp;
+}
 
 namespace triton {
 class FuncOp;
+class LoadOp;
+enum class ProgramIDDim : uint32_t;
 
 /// Contract-aware effects for ordinary pointer loads and stores in one
 /// function.
@@ -61,6 +66,27 @@ public:
   /// This conservative effect query does not use an immutable contract to
   /// disregard writes. It returns true for an unknown root or unknown effects.
   bool mayModify(Value pointer) const;
+
+  /// Conditional DRF proof. Programs differing only along axis read the
+  /// same active bytes, including through replicated integer index reads.
+  /// Operations include the address calculations needed by later loads, in
+  /// dependency order. Require loop entry and grid[axis] > 1 at runtime.
+  /// Persistent loops also require upper > 1 so two programs participate.
+  /// Only the accessed bytes are stable, not the entire argument.
+  struct ReplicatedReads {
+    ProgramIDDim axis;
+    bool persistent;
+    SmallVector<Operation *, 4> operations;
+  };
+  static std::optional<ReplicatedReads> getReplicatedReads(scf::ForOp loop);
+
+  /// For a single ordinary load/update/store recurrence, find axes along
+  /// which every other load is replicated on each iteration. Under DRF a
+  /// second reader excludes aliasing with the store even in this program.
+  /// Require grid[axis] > 1 for at least one returned axis. An empty list
+  /// needs no peer (there are no other reads). nullopt means no proof.
+  static std::optional<SmallVector<ProgramIDDim, 3>>
+  getPrivateUpdateAxes(scf::ForOp loop, LoadOp state);
 
   /// Check that overlapping loop iterations may reorder their global accesses.
   /// Ordinary reads must be immutable or disjoint from every ordinary store;

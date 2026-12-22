@@ -1,0 +1,66 @@
+{
+  "gpu": "NVIDIA B200",
+  "capability": [
+    10,
+    0
+  ],
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.9.0",
+  "native_sha256": "0a1467db36f8269e06bdb74e4a511bf623901a0f1161d54488a85603c779b3b7",
+  "driver_sha256": "02ded0cfd055a8e29b8bf85b01756450338e3cfb702c31f3123f2f5bd0f0ec35",
+  "common_sha256": "cadaf55ba6b1c480ed22088c1e603d0199818e20acf1b48216d860843ac93070",
+  "provenance": {
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "files": [
+      {
+        "path": "src/flag_gems/experimental_ops/_log_softmax_backward_data.py",
+        "function": "_log_softmax_bwd_kernel",
+        "local_file": "log_softmax_backward.py",
+        "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/experimental_ops/_log_softmax_backward_data.py",
+        "sha256": "ae30d52b6ab2bf83397457a0e1722b916f334fb8fc2b0a1c756f2ab8788a3c3b",
+        "body_ast_sha256": "913cebecc09a8aa7dccc756b9c2b15a7e418c888138a4a93ca0b7f9b37b47508"
+      },
+      {
+        "path": "src/flag_gems/fused/rotary_embedding.py",
+        "function": "apply_rotary_pos_emb_kernel",
+        "local_file": "rotary_embedding.py",
+        "url": "https://github.com/flagos-ai/FlagGems/blob/3f1f896fd90f5db42d167d64fcb9691326071bc2/src/flag_gems/fused/rotary_embedding.py",
+        "sha256": "cbeff1df02a4357975c330247c19a36e5d20aa7a67388b1dd637a52039e94849",
+        "body_ast_sha256": "b1fe0c90425e1da5e3715cea2334fee7ddf71558474526ffdd99adf0cf321973"
+      }
+    ],
+    "kernel_bodies_unchanged": true,
+    "decorator_changes": "Remove libentry/provider autotune; retain triton.jit.",
+    "selection_note": "Cross-family validation candidates chosen for simple independent oracles and unit-step innermost loops with ordinary read/store effects. This is not a corpus-random sample.",
+    "adapter_sha256": "e8db8e6a25a9fe685e9a771be3b96c5b8c19bac363650bc35f056e0a7f1ea3c1",
+    "extracted_sha256": "6dd0be2147f9253eb189af9ed9b6c8b0348af23ff03b48df84d49bd282297432"
+  },
+  "fixed_warps": {
+    "fg_rotary_t128_q32_k8_d128_f32": 2,
+    "fg_rotary_t1024_q32_k8_d128_bf16": 1
+  },
+  "screen_seed": 61703,
+  "confirmation_seeds": [
+    72719,
+    82721,
+    92723
+  ],
+  "graph_repetitions": 32,
+  "screen_rounds": 9,
+  "confirmation_rounds": 15,
+  "depths": [
+    2,
+    3,
+    4
+  ],
+  "warp_counts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "selection": "Independently minimize median time for baseline, DRF, interval and alias pipelines. Alias depth 0 is a control.",
+  "ratio": "Median of baseline / candidate times paired by shuffled round, then median over fresh seeds."
+}

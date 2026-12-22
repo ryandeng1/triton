@@ -1,0 +1,111 @@
+{
+  "all_unannotated": {
+    "functions": 156,
+    "functions_with_loops": 89,
+    "loops": 122,
+    "loops_matching": {
+      "async_and_ordinary_loads": 2,
+      "blockers": 19,
+      "common_read_write_roots": 11,
+      "stable_read_write_ssa": 0,
+      "stable_reads": 31,
+      "stable_writes": 0,
+      "varying_read_with_stable_read_and_store": 31
+    },
+    "mixed_root_loops_by_symbol": {
+      "_ctc_loss_forward_kernel": 3,
+      "_ctc_loss_forward_kernel_manual_hoist": 2,
+      "broadcast_lut": 2,
+      "manual_scatter": 1
+    },
+    "mixed_roots": 8,
+    "partially_pipelined_by_symbol": {
+      "recurrent_loop_pipeline": 2
+    },
+    "stable_read_loops_by_symbol": {
+      "_ctc_loss_forward_kernel": 3,
+      "broadcast_lut": 2,
+      "fused_sigmoid_gating_delta_rule_update_kernel": 10,
+      "liger_cross_entropy_backward_kernel": 1,
+      "recurrent_loop_pipeline": 4,
+      "rmsnorm_backward_original": 3,
+      "rmsnorm_forward_original": 5,
+      "rmsnorm_persistent": 3
+    },
+    "symbols_with_loops": [
+      "_ctc_loss_forward_kernel",
+      "_ctc_loss_forward_kernel_manual_hoist",
+      "_embedding_dense_backward_count_kernel",
+      "_embedding_dense_backward_count_kernel_relaxed",
+      "_layer_norm_bwd_dwdb",
+      "_layer_norm_bwd_dx_fused",
+      "_log_softmax_bwd_kernel",
+      "apply_rotary_pos_emb_kernel",
+      "broadcast_lut",
+      "fused_sigmoid_gating_delta_rule_update_kernel",
+      "liger_cross_entropy_backward_kernel",
+      "manual_scatter",
+      "matmul_kernel_persistent_scatter",
+      "owner_same_grid",
+      "recurrent_loop_pipeline",
+      "recurrent_manual_hoist",
+      "rmsnorm_backward_original",
+      "rmsnorm_forward_original",
+      "rmsnorm_persistent",
+      "scatter_add_2d_kernel",
+      "shift_rows",
+      "upsample_bilinear2d_kernel"
+    ],
+    "unknown_definitions": 0,
+    "unknown_roots": 0
+  },
+  "baseline": {
+    "functions": 93,
+    "functions_with_loops": 48,
+    "loops": 63,
+    "loops_matching": {
+      "async_and_ordinary_loads": 0,
+      "blockers": 14,
+      "common_read_write_roots": 3,
+      "stable_read_write_ssa": 0,
+      "stable_reads": 19,
+      "stable_writes": 0,
+      "varying_read_with_stable_read_and_store": 19
+    },
+    "mixed_root_loops_by_symbol": {
+      "_ctc_loss_forward_kernel": 3
+    },
+    "mixed_roots": 3,
+    "partially_pipelined_by_symbol": {},
+    "stable_read_loops_by_symbol": {
+      "_ctc_loss_forward_kernel": 3,
+      "fused_sigmoid_gating_delta_rule_update_kernel": 8,
+      "liger_cross_entropy_backward_kernel": 1,
+      "rmsnorm_backward_original": 3,
+      "rmsnorm_forward_original": 4
+    },
+    "symbols_with_loops": [
+      "_ctc_loss_forward_kernel",
+      "_embedding_dense_backward_count_kernel",
+      "_layer_norm_bwd_dwdb",
+      "_layer_norm_bwd_dx_fused",
+      "_log_softmax_bwd_kernel",
+      "apply_rotary_pos_emb_kernel",
+      "fused_sigmoid_gating_delta_rule_update_kernel",
+      "liger_cross_entropy_backward_kernel",
+      "rmsnorm_backward_original",
+      "rmsnorm_forward_original",
+      "scatter_add_2d_kernel",
+      "upsample_bilinear2d_kernel"
+    ],
+    "unknown_definitions": 0,
+    "unknown_roots": 0
+  },
+  "excluded": 306,
+  "sources": {
+    "archive": 20,
+    "gzip": 417,
+    "plain": 105
+  },
+  "unannotated": 236
+}

@@ -1320,6 +1320,228 @@ def _native_immutable_loop_tl(X, Gamma, Y, M, N: tl.constexpr, BLOCK: tl.constex
         tl.store(Y + row * N + col, x * gamma, col < N)
 
 
+def test_drf_licm_replicated_load_with_dynamic_grid_and_rows(device):
+    _semantic_require_cuda(device)
+    m, n = 11, 65
+    x = torch.arange(m * n, device=device, dtype=torch.float32).reshape(m, n)
+    gamma = torch.arange(n, device=device, dtype=torch.float32) + 1
+    y = torch.empty_like(x)
+    args = (x, gamma, y, m, n, 128)
+    options = dict(grid=(2, ), num_stages=1, enable_contract_licm=False)
+    baseline = _native_immutable_loop_tl.warmup(*args, **options)
+    inferred = _native_immutable_loop_tl.warmup(*args, **options, enable_drf_licm=True)
+    assert not baseline.metadata.enable_drf_licm and inferred.metadata.enable_drf_licm
+    assert not any(name.startswith("tt.experimental_") for attrs in inferred.src.attrs.values() for name, _ in attrs)
+    assert "tt.load" not in baseline.asm["ttgir"].split("scf.for", 1)[0]
+    assert inferred.asm["ttgir"].split("scf.for", 1)[0].count("tt.load") == 1
+
+    # Exercise both branches of the same binary, including a zero-trip loop
+    # with an inaccessible weight pointer and grids with inactive programs.
+    for grid, rows in ((2, m), (17, m), (4, 2), (4, 1), (4, 0)):
+        y.fill_(-1)
+        weight = gamma if rows else torch.empty(0, device=device)
+        inferred[(grid, 1, 1)](x, weight, y, rows, n, 128)
+        assert torch.equal(y[:rows], x[:rows] * gamma)
+        assert torch.all(y[rows:] == -1)
+
+
+@triton.jit
+def _drf_per_program_weight(X, Gamma, Y, M, N: tl.constexpr, BLOCK: tl.constexpr):
+    pid = tl.program_id(0)
+    col = tl.arange(0, BLOCK)
+    for row in tl.range(pid, M, tl.num_programs(0)):
+        x = tl.load(X + row * N + col, col < N, other=0)
+        gamma = tl.load(Gamma + pid * N + col, col < N, other=0)
+        tl.store(Y + row * N + col, x * gamma, col < N)
+
+
+@pytest.mark.parametrize("grid", [1, 3])
+def test_drf_licm_preserves_weight_updates_without_a_second_reader(device, grid):
+    _semantic_require_cuda(device)
+    m, n = 11, 128
+    x = torch.full((m, n), 2., device=device)
+    y = torch.full_like(x, 3.)
+    # With one program even a shared address has no second reader. With
+    # several programs, each reads its own first row via a PID-dependent
+    # address. Both are legal recurrences when Gamma aliases the start of Y.
+    kernel = _native_immutable_loop_tl if grid == 1 else _drf_per_program_weight
+    compiled = kernel[(grid, )](x, y[:grid], y, m, n, 128, num_stages=1, enable_drf_licm=True)
+    assert torch.all(y[:grid] == 6.)
+    assert torch.all(y[grid:] == 12.)
+    if grid > 1:
+        assert "tt.load" not in compiled.asm["ttgir"].split("scf.for", 1)[0]
+
+
+@triton.jit
+def _drf_shared_and_private_columns(State, M, N: tl.constexpr):
+    pid = tl.program_id(0)
+    grid = tl.num_programs(0)
+    col = tl.arange(0, N)
+    mine = col % grid == pid
+    for _ in tl.range(pid, M, grid):
+        scale = tl.load(State + col)
+        accum = tl.load(State + N + col, mine, other=0)
+        tl.store(State + N + col, accum + scale, mine)
+
+
+def test_drf_licm_only_hoists_replicated_bytes_of_same_argument(device):
+    _semantic_require_cuda(device)
+    # Every program reads the first half. In the second half the pointer
+    # expression is identical across programs but each column has one owner.
+    n, rows, grid = 128, 11, 3
+    state = torch.arange(2 * n, dtype=torch.float32, device=device)
+    expected = state.clone()
+    for row in range(rows):
+        col = slice(row % grid, n, grid)
+        expected[n:][col] += expected[:n][col]
+    kernel = _drf_shared_and_private_columns[(grid, )](state, rows, n, num_stages=1, enable_drf_licm=True)
+    assert torch.equal(state, expected)
+    assert kernel.asm["ttgir"].split("scf.for", 1)[0].count("tt.load") == 1
+
+
+@triton.jit
+def _drf_indirect_rows(State, Indices, Dest, M, N: tl.constexpr):
+    cols = tl.arange(0, N)
+    for row in tl.range(tl.program_id(0), M, tl.num_programs(0)):
+        idx = tl.load(Indices + cols)
+        x = tl.load(State + idx)
+        dst = tl.load(Dest + row * N + cols)
+        tl.store(State + dst, x + 1.)
+
+
+def test_drf_licm_indirect_reads_preserve_single_program_recurrence(device):
+    _semantic_require_cuda(device)
+    m, n = 7, 128
+    # Both sets span almost all of the allocation. Each lookup is followed
+    # by m interleaved output slots in the very same pointer argument.
+    state = torch.arange((m + 1) * n, device=device, dtype=torch.float32)
+    ids = torch.arange(n, device=device, dtype=torch.int32) * (m + 1)
+    dest = ids[None, :] + torch.arange(1, m + 1, device=device, dtype=torch.int32)[:, None]
+    expected = state.clone()
+    expected[dest] = state[ids] + 1.
+    kernel = _drf_indirect_rows[(3, )](state, ids, dest, m, n, enable_drf_licm=True)
+    assert torch.equal(state, expected)
+    fast, slow = kernel.asm["ttgir"].split("} else {")
+    before, body = fast.split("scf.for")
+    assert before.count("tt.load") == 2 and body.count("tt.load") == 1 and slow.count("tt.load") == 3
+
+    # One program may legally overwrite its own lookup elements on every
+    # iteration. Hoisting either the indirect value or the whole chain fails.
+    state.zero_()
+    dest[:] = ids
+    kernel[(1, 1, 1)](state, ids, dest, m, n)
+    assert torch.all(state[ids] == m)
+    empty = torch.empty(0, device=device, dtype=torch.int32)
+    kernel[(4, 1, 1)](state, empty, empty, 0, n)
+    assert torch.all(state[ids] == m)
+
+
+@triton.jit
+def _drf_shared_group_state(X, Counts, Y, Final):
+    group, column = tl.program_id(0), tl.program_id(1)
+    count = tl.load(Counts + group)
+    slot = group * tl.num_programs(1) + column
+    acc = 0.
+    for _ in range(count):
+        acc += tl.load(X + group)
+        tl.store(Y + slot, acc)
+    tl.store(Final + slot, acc)
+
+
+def test_drf_licm_replicated_within_group_and_carried_state(device):
+    _semantic_require_cuda(device)
+    counts = torch.tensor([0, 1, 4, 7], device=device, dtype=torch.int32)
+    x = torch.arange(1, 5, device=device, dtype=torch.float32)
+    y = torch.full((4, 3), -1., device=device)
+    final = torch.empty_like(y)
+    kernel = _drf_shared_group_state[(4, 3)](x, counts, y, final, enable_drf_licm=True)
+    assert "tt.get_num_programs y" in kernel.asm["ttgir"] and "scf.if" in kernel.asm["ttgir"]
+    assert torch.all(final == (counts * x)[:, None])
+    assert torch.all(y[0] == -1.) and torch.equal(y[1:], final[1:])
+    # Four independent groups still have only one reader per group here.
+    expected = x * torch.where(counts == 0, 0, 2.**(counts - 1))
+    kernel[(4, 1, 1)](x, counts, x, final)
+    assert torch.equal(final.view(-1)[:4], expected)
+
+
+@triton.jit(do_not_specialize=["col_stride"])
+def _drf_promote_tile(X, State, steps, row_stride, col_stride, SEED: tl.constexpr, PRIVATE: tl.constexpr):
+    base = tl.program_id(0) * 16 * row_stride
+    rows, lanes = tl.arange(0, 16), tl.arange(0, 8)
+    cols = tl.program_id(1) * 8 + lanes
+    ptrs = State + base + rows[:, None] * row_stride + cols[None, :] * col_stride
+    mask = (rows[:, None] < 13) & (cols[None, :] < 13)
+    if SEED:
+        tl.store(ptrs, 2., mask)
+    for i in range(steps):
+        offsets = cols if PRIVATE else lanes
+        x = tl.load(X + base + i * row_stride + offsets)
+        q = tl.load(ptrs, mask, other=3.)
+        update = tl.sum(q, axis=0) + x
+        tl.store(ptrs, q + update[None, :], mask)
+
+
+@pytest.mark.parametrize("seed, private", [(False, False), (True, False), (False, True)])
+def test_drf_promotion_masked_tile(device, seed, private):
+    _semantic_require_cuda(device)
+    sample = torch.empty((2, 16, 19), device=device)
+    kernel = _drf_promote_tile.warmup(sample, sample.clone(), 3, 19, 1, seed, private, grid=(2, 2),
+                                      num_stages=1, enable_drf_promotion=True)
+    ir = kernel.asm["ttgir"]
+    if private:
+        # The extra read depends on both program IDs. Neither axis gives a peer.
+        assert "iter_args" not in ir
+    else:
+        assert "tt.get_num_programs y" in ir and "scf.if" in ir
+        assert ir.count("iter_args") == 1 and ir.count("scf.for") == 2
+
+    # Reuse the binary for a padded stride, a non-unit column stride, zero
+    # trips, and a single reader per group. Different groups never overlap.
+    for tiles, steps, row_stride, col_stride in ((2, 3, 19, 1), (2, 3, 37, 2), (2, 0, 19, 1), (1, 3, 19, 1)):
+        state = torch.full((2, 16, row_stride), -1., device=device)
+        expected = state.clone()
+        width = min(8 * tiles, 13)
+        active = expected[:, :13, :width * col_stride:col_stride]
+        if seed:
+            active.fill_(2.)
+        # With grid.y == 1, X can be the very tile being updated. Delaying
+        # stores would make subsequent reads of row i observe stale data.
+        x = state if tiles == 1 else torch.arange(state.numel(), device=device).float().view_as(state) % 7
+        for i in range(steps):
+            extra = expected[:, i, :8] if tiles == 1 else x[:, i, :16]
+            if not private:
+                extra = extra[:, :8].repeat(1, tiles)
+            # Each load must restore other=3 on all three inactive rows.
+            active.add_((active.sum(1) + 3 * 3 + extra[:, :width])[:, None, :])
+        kernel[(2, tiles, 1)](x, state, steps, row_stride, col_stride, seed, private)
+        assert torch.equal(state, expected)
+    if not seed:
+        # A zero-trip loop without initialization may have no accessible tile.
+        empty = torch.empty(0, device=device)
+        kernel[(2, 2, 1)](empty, empty, 0, 19, 1, seed, private)
+        torch.cuda.synchronize()
+
+
+@triton.jit
+def _drf_promote_vector(State, steps, EFFECT: tl.constexpr):
+    cols = tl.arange(0, 128)
+    for _ in range(steps):
+        x = tl.load(State + cols, cols < 109, other=0., volatile=EFFECT == "volatile")
+        tl.store(State + cols, x + 1., cols < 109)
+        if EFFECT == "atomic":
+            tl.atomic_add(State + 128, 1.)
+
+
+@pytest.mark.parametrize("effect", ["ordinary", "volatile", "atomic"])
+def test_drf_promotion_vector_requires_ordinary_effects(device, effect):
+    _semantic_require_cuda(device)
+    state = torch.zeros(129, device=device)
+    kernel = _drf_promote_vector[(1, )](state, 5, effect, num_stages=1, enable_drf_promotion=True)
+    assert ("iter_args" in kernel.asm["ttgir"]) == (effect == "ordinary")
+    assert torch.all(state[:109] == 5.) and torch.all(state[109:128] == 0.)
+    assert state[128] == (5. if effect == "atomic" else 0.)
+
+
 @gluon.jit
 def _native_immutable_loop_gluon(X, Gamma, Y, M, N: gl.constexpr, BLOCK: gl.constexpr):
     col = gl.arange(0, BLOCK, layout=gl.BlockedLayout([1], [32], [4], [0]))

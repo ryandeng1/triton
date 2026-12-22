@@ -1,5 +1,6 @@
 #include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/LLVMIR/LLVMAttrs.h"
+#include "mlir/Dialect/SCF/IR/SCF.h"
 #include "mlir/IR/Matchers.h"
 #include "mlir/Transforms/LoopInvariantCodeMotionUtils.h"
 #include "triton/Analysis/GlobalMemoryEffects.h"
@@ -115,6 +116,54 @@ private:
                         });
   }
 
+  // Keep the original loop when there is no guaranteed second reader.
+  // Version once per loop, not once per load. The proof never becomes a
+  // function-wide immutability attribute or a promise to the pipeliner.
+  void versionReplicatedReads(scf::ForOp loop) {
+    if (isLICMDisabled(loop))
+      return;
+    auto plan = GlobalMemoryEffects::getReplicatedReads(loop);
+    if (!plan)
+      return;
+
+    IRRewriter builder(loop);
+    Location loc = loop.getLoc();
+    Value one = arith::ConstantIntOp::create(builder, loc, 1, 32);
+    auto greaterThanOne = [&](Value value) {
+      return arith::CmpIOp::create(builder, loc, arith::CmpIPredicate::sgt,
+                                   value, one);
+    };
+    Value grid = loop.getStep();
+    if (!plan->persistent)
+      grid = GetNumProgramsOp::create(builder, loc, plan->axis);
+    Value programs = greaterThanOne(grid);
+    Value rows = greaterThanOne(loop.getUpperBound());
+    Value guard = arith::AndIOp::create(builder, loc, programs, rows);
+    if (plan->persistent) {
+      // Guard the whole dependency chain. An inactive program must not
+      // evaluate an index or divide using an unspecified masked-off value.
+      Value active =
+          arith::CmpIOp::create(builder, loc, arith::CmpIPredicate::slt,
+                                loop.getLowerBound(), loop.getUpperBound());
+      guard = arith::AndIOp::create(builder, loc, guard, active);
+    }
+    auto branch = scf::IfOp::create(builder, loc, loop.getResultTypes(), guard,
+                                    /*withElseRegion=*/true);
+    builder.setInsertionPointToStart(branch.elseBlock());
+    auto fallback = cast<scf::ForOp>(builder.clone(*loop));
+    loop.replaceAllUsesWith(branch.getResults());
+    loop->moveBefore(branch.thenBlock(), branch.thenBlock()->begin());
+    if (loop.getNumResults()) {
+      scf::YieldOp::create(builder, loc, fallback.getResults());
+      builder.setInsertionPointAfter(loop);
+      scf::YieldOp::create(builder, loc, loop.getResults());
+    }
+    for (Operation *op : plan->operations)
+      op->moveBefore(loop);
+    // Hoist dependent pure operations (e.g. bf16 -> f32) in this branch.
+    moveLoopInvariantCode(loop);
+  }
+
   void runOnOperation() override {
     globalMemoryEffects.clear();
     isLoopMemoryEffectFreeOrOnlyRead.clear();
@@ -194,6 +243,14 @@ private:
             loopLike.moveOutOfLoop(op);
           });
     });
+    if (enableDRFLICM) {
+      // Only direct entry-block loops are eligible. Avoid walking the
+      // fallback clone or revisiting freshly inserted control flow.
+      for (FuncOp fn : getOperation().getOps<FuncOp>())
+        for (scf::ForOp loop :
+             llvm::make_early_inc_range(fn.getBody().getOps<scf::ForOp>()))
+          versionReplicatedReads(loop);
+    }
   }
 };
 

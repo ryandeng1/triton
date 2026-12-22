@@ -1,3 +1,4 @@
+#include "DensePipeline.h"
 #include "mlir/Dialect/Tensor/IR/Tensor.h"
 #include "mlir/Dialect/UB/IR/UBOps.h"
 #include "mlir/IR/TypeUtilities.h"
@@ -177,9 +178,19 @@ struct PipelinePass : public impl::TritonGPUPipelineBase<PipelinePass> {
   void runOnOperation() override {
     ModuleOp moduleOp = getOperation();
     DenseSet<Operation *> rejectedLoops;
+    DenseSet<Operation *> guarded;
+    if (densePipelineGuard == "interval" || densePipelineGuard == "drf")
+      guarded = guardDensePipelines(moduleOp, densePipelineGuard == "drf");
+    else if (densePipelineGuard != "none") {
+      moduleOp.emitError("expected dense-pipeline-guard=none, interval or drf");
+      return signalPassFailure();
+    }
     // Explicit latencies and serialized schedules are not memory-dependence
     // proofs. Reject before lowerLoops creates any asynchronous operations.
     moduleOp.walk([&](scf::ForOp loop) {
+      loop->removeAttr(kDensePipelineCandidate);
+      if (guarded.contains(loop))
+        return;
       bool containsRejectedLoop =
           loop.walk([&](scf::ForOp nested) {
                 return rejectedLoops.contains(nested)

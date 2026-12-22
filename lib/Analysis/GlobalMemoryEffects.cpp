@@ -1,12 +1,16 @@
 #include "triton/Analysis/GlobalMemoryEffects.h"
 
+#include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/SCF/IR/SCF.h"
+#include "mlir/IR/Matchers.h"
+#include "mlir/IR/SymbolTable.h"
 #include "mlir/Interfaces/SideEffectInterfaces.h"
 #include "mlir/Interfaces/LoopLikeInterface.h"
 #include "triton/Dialect/Triton/IR/Dialect.h"
 #include "triton/Dialect/Triton/IR/Utility.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
 #include "triton/Dialect/TritonNvidiaGPU/IR/Dialect.h"
+#include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/STLExtras.h"
 
 namespace mlir::triton {
@@ -138,6 +142,228 @@ bool GlobalMemoryEffects::mayModify(Value pointer) const {
   return llvm::any_of(writtenArguments, [&](BlockArgument written) {
     return mayAlias(arg, written);
   });
+}
+
+namespace {
+FuncOp unorderedEntry(scf::ForOp loop) {
+  // Only direct entry-block loops. Other finite conditionals may initialize
+  // or consume carried state, but their results never establish replication.
+  auto fn = dyn_cast<FuncOp>(loop->getParentOp());
+  if (!fn || !fn.isPublic() || !llvm::hasSingleElement(fn.getBody()))
+    return {};
+  auto uses = SymbolTable::getSymbolUses(fn, fn->getParentOp());
+  if (!uses || !uses->empty() ||
+      !GlobalMemoryEffects::hasOnlyOrdinaryEffects(fn))
+    return {};
+  if (Attribute attr =
+          fn->getParentOfType<ModuleOp>()->getAttr("ttg.num-ctas")) {
+    auto count = dyn_cast<IntegerAttr>(attr);
+    if (!count || !count.getValue().isOne())
+      return {};
+  }
+  if (fn.walk([&](Operation *op) {
+          if (op == fn || op == loop || isa<ReduceOp, scf::IfOp>(op))
+            return WalkResult::advance();
+          if (op->getNumRegions() ||
+              isa<ElementwiseInlineAsmOp, ExternElementwiseOp>(op))
+            return WalkResult::interrupt();
+          return WalkResult::advance();
+        }).wasInterrupted())
+    return {};
+
+  return fn;
+}
+
+// Track equality of logical values across programs differing on one axis.
+// Which induction variables and loaded values may seed this set depends on
+// the consumer. In particular, per-iteration equality does not imply LICM.
+bool propagateEquality(Operation &op, ProgramIDDim axis,
+                       DenseSet<Value> &replicated, bool &usesAxis) {
+  if (auto id = dyn_cast<GetProgramIdOp>(op)) {
+    usesAxis |= id.getAxis() == axis;
+    if (id.getAxis() == axis)
+      return false;
+  } else if (!isa<arith::ConstantOp, MakeRangeOp, GetNumProgramsOp, SplatOp,
+                  AddPtrOp, BroadcastOp, ExpandDimsOp, gpu::ConvertLayoutOp,
+                  arith::CmpIOp, arith::AndIOp, arith::OrIOp, arith::AddIOp,
+                  arith::SubIOp, arith::MulIOp, arith::DivSIOp, arith::RemSIOp,
+                  arith::ExtSIOp, arith::ExtUIOp, arith::TruncIOp>(op) ||
+             !llvm::all_of(op.getOperands(),
+                           [&](Value v) { return replicated.contains(v); }))
+    return false;
+  replicated.insert(op.getResults().begin(), op.getResults().end());
+  return true;
+}
+} // namespace
+
+std::optional<SmallVector<ProgramIDDim, 3>>
+GlobalMemoryEffects::getPrivateUpdateAxes(scf::ForOp loop, LoadOp state) {
+  auto fn = unorderedEntry(loop);
+  if (!fn || state->getParentOp() != loop || loop.getNumResults())
+    return std::nullopt;
+  bool otherLoads = false;
+  StoreOp store;
+  for (Operation &op : loop.getBody()->without_terminator()) {
+    if (auto write = dyn_cast<StoreOp>(op)) {
+      if (store || write.getPtr() != state.getPtr() ||
+          write.getMask() != state.getMask() || !state->isBeforeInBlock(write))
+        return std::nullopt;
+      store = write;
+    } else if (auto read = dyn_cast<LoadOp>(op)) {
+      auto ptr =
+          dyn_cast<PointerType>(getElementTypeOrSelf(read.getPtr().getType()));
+      if (!ptr || ptr.getAddressSpace() != PtrAddrSpace::Global)
+        return std::nullopt;
+      otherLoads |= read != state;
+    } else if (auto reduce = dyn_cast<ReduceOp>(op)) {
+      // The op itself is marked pure. Inspect the combiner as well so a
+      // nested read cannot observe a store we are about to delay.
+      if (reduce
+              .walk([&](Operation *nested) {
+                if (nested != &op &&
+                    (nested->getNumRegions() || !isMemoryEffectFree(nested)))
+                  return WalkResult::interrupt();
+                return WalkResult::advance();
+              })
+              .wasInterrupted())
+        return std::nullopt;
+    } else if (!isMemoryEffectFree(&op) || op.getNumRegions()) {
+      return std::nullopt;
+    }
+  }
+  if (!store || !loop.isDefinedOutsideOfLoop(state.getPtr()) ||
+      (state.getMask() && !loop.isDefinedOutsideOfLoop(state.getMask())))
+    return std::nullopt;
+  SmallVector<ProgramIDDim, 3> axes;
+  if (!otherLoads)
+    return axes;
+  for (auto axis : {ProgramIDDim::X, ProgramIDDim::Y, ProgramIDDim::Z}) {
+    DenseSet<Value> replicated;
+    for (BlockArgument arg : fn.getArguments())
+      if (isa<IntegerType, PointerType>(arg.getType()))
+        replicated.insert(arg);
+    bool usesAxis = false;
+    for (Operation &op : fn.getBody().front()) {
+      if (&op == loop.getOperation())
+        break;
+      propagateEquality(op, axis, replicated, usesAxis);
+    }
+    if (!replicated.contains(loop.getLowerBound()) ||
+        !replicated.contains(loop.getUpperBound()) ||
+        !replicated.contains(loop.getStep()))
+      continue;
+    // The same iteration exists in the peer. Never propagate state or
+    // other loaded values into the proof of a later address.
+    replicated.insert(loop.getInductionVar());
+    bool shared = true;
+    for (Operation &op : loop.getBody()->without_terminator()) {
+      if (auto load = dyn_cast<LoadOp>(op)) {
+        if (load != state &&
+            (!replicated.contains(load.getPtr()) ||
+             (load.getMask() && !replicated.contains(load.getMask())))) {
+          shared = false;
+          break;
+        }
+      } else {
+        propagateEquality(op, axis, replicated, usesAxis);
+      }
+    }
+    if (usesAxis && shared)
+      axes.push_back(axis);
+  }
+  if (axes.empty())
+    return std::nullopt;
+  return axes;
+}
+
+std::optional<GlobalMemoryEffects::ReplicatedReads>
+GlobalMemoryEffects::getReplicatedReads(scf::ForOp loop) {
+  // A persistent loop needs two active rows. In a lockstep loop we can
+  // instead pair programs along any axis on which its bounds do not depend.
+  if (loop.getUnsignedCmp() || !loop.getStep().getType().isInteger(32))
+    return std::nullopt;
+  auto pid = loop.getLowerBound().getDefiningOp<GetProgramIdOp>();
+  auto grid = loop.getStep().getDefiningOp<GetNumProgramsOp>();
+  APInt lower, step, upper;
+  bool persistent = pid && grid && pid.getAxis() == grid.getAxis();
+  if (!persistent &&
+      (!matchPattern(loop.getLowerBound(), m_ConstantInt(&lower)) ||
+       !lower.isZero() || !matchPattern(loop.getStep(), m_ConstantInt(&step)) ||
+       !step.isOne()))
+    return std::nullopt;
+  if (matchPattern(loop.getUpperBound(), m_ConstantInt(&upper)) && upper.sle(1))
+    return std::nullopt;
+
+  auto fn = unorderedEntry(loop);
+  if (!fn)
+    return std::nullopt;
+
+  // Only consider axes actually used by this kernel. Try Y first on ties
+  // because X is frequently a singleton when columns are tiled along Y.
+  std::optional<ReplicatedReads> best;
+  unsigned bestCount = 0;
+  for (auto axis : {ProgramIDDim::Y, ProgramIDDim::X, ProgramIDDim::Z}) {
+    if (persistent && axis != pid.getAxis())
+      continue;
+    bool usesAxis = false;
+    DenseSet<Value> replicated;
+    for (BlockArgument arg : fn.getArguments())
+      if (isa<IntegerType, PointerType>(arg.getType()))
+        replicated.insert(arg);
+    auto known = [&](Value v) { return replicated.contains(v); };
+
+    // Equality of entire logical tensors between two programs. Never seed
+    // loop-carried values or the induction variable from their initial values.
+    auto propagate = [&](Operation &op) {
+      return propagateEquality(op, axis, replicated, usesAxis);
+    };
+    // With two readers and no inter-program ordering, a store to any
+    // active byte would race with at least one reader. Thus an integer
+    // load can itself establish identical addresses for the next gather.
+    // An unspecified masked-off value cannot be used for that induction.
+    auto sharedRead = [&](LoadOp load) {
+      auto ptr =
+          dyn_cast<PointerType>(getElementTypeOrSelf(load.getPtr().getType()));
+      if (!ptr || ptr.getAddressSpace() != PtrAddrSpace::Global ||
+          !known(load.getPtr()) || (load.getMask() && !known(load.getMask())) ||
+          (load.getOther() && !loop.isDefinedOutsideOfLoop(load.getOther()) &&
+           !known(load.getOther())))
+        return false;
+      if (isa<IntegerType>(getElementTypeOrSelf(load.getType())) &&
+          (!load.getMask() || (load.getOther() && known(load.getOther()))))
+        replicated.insert(load.getResult());
+      return true;
+    };
+    for (Operation &op : fn.getBody().front()) {
+      if (&op == loop.getOperation())
+        break;
+      if (auto load = dyn_cast<LoadOp>(op))
+        sharedRead(load);
+      else
+        propagate(op);
+    }
+    if (!known(loop.getUpperBound()))
+      continue;
+
+    ReplicatedReads plan{axis, persistent, {}};
+    unsigned count = 0;
+    for (Operation &op : loop.getBody()->without_terminator()) {
+      if (isa<StoreOp>(op) || op.getNumRegions())
+        break;
+      if (auto load = dyn_cast<LoadOp>(op)) {
+        if (!sharedRead(load))
+          continue;
+        ++count;
+      } else if (!propagate(op))
+        continue;
+      plan.operations.push_back(&op);
+    }
+    if (usesAxis && count > bestCount) {
+      best = std::move(plan);
+      bestCount = count;
+    }
+  }
+  return best;
 }
 
 namespace {

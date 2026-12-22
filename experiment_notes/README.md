@@ -1,5 +1,62 @@
 # Semantic optimization findings
 
+## 2026-12-22 · Inferring ownership and carrying private updates across iterations
+
+The [ownership experiment](semantic_candidate_experiments/results/ownership_final/README.md)
+found 16 loops with a stable matching load, store and mask among 2,111
+deduplicated loops with both ordinary loads and stores. The new opt-in CUDA
+pass `enable_drf_promotion=True` proves when a program can keep its output
+tile in the loop and write once. It needs no source annotations.
+
+On a B200, the unchanged FlagGems `orgqr_kernel` gained **1.96–2.35×**
+at the provider configuration on three shapes with multiple readers.
+With one reader, the fallback ran at **0.99×**. Tuning both versions
+independently gave **1.48–2.58×** across the four shapes. These are FP32
+kernel timings. The [source survey](semantic_candidate_experiments/results/ownership_final/survey/README.md)
+also identified 54 loops where an advancing input might be prefetched
+while preserving a separate dependence.
+
+## 2026-12-22 · Indirect reads and ordered routing maps
+
+The [irregular access experiments](semantic_candidate_experiments/results/irregular_invariants_final/README.md)
+extend `enable_drf_licm=True` to indirect reads and to groups of programs
+that share a parameter. On a B200, the synthetic gather/scatter gains
+**1.270×** even though every read interval overlaps the write interval.
+Unchanged AITER recurrent gains **1.084×** at T1024 and regresses to
+**0.827×** at T500. Both retain the original loop for a lone reader.
+
+An independent source prototype exploits increasing valid destination IDs
+in Transformer Engine MoE routing. Reverse compaction replaces a sort.
+Across five shapes, all three map-building passes together gain
+**1.041–1.441×** over the original sort and **1.016–1.037×** over a tuned
+packed integer sort. Inferring this order across launches remains open.
+
+## 2026-12-22 · Inferring independence for software pipelining
+
+The [guarded pipeline experiment](semantic_candidate_experiments/results/drf_pipeline_final/README.md)
+pipelines both head loops in unchanged FlagGems rotary embedding without
+alias annotations. On a B200, assuming race freedom yields **1.759×** for
+FP32 T128 and **1.585×** for BF16 T1024 against independently tuned baselines.
+A runtime interval check recovers **1.741×** and **1.579×** with no
+race-freedom assumption. Prefetching explains the large gain. Race freedom
+simplifies the guard and gives little additional speedup on these layouts.
+CUDA `dense_pipeline_stages=4` opts into the interval check. Add
+`dense_pipeline_guard="drf"` to test the race-freedom rule.
+The recurrent T500 case still needs a different proof.
+
+## 2026-12-22 · Inferring stable reads from race freedom
+
+The [replicated-read experiment](semantic_candidate_experiments/results/rmsnorm_drf_final/README.md)
+hoists the weight load in unchanged persistent AITER RMSNorm without argument
+contracts. CUDA `enable_drf_licm=True` assumes race freedom and generates a
+runtime check for two active readers. A single program keeps the original
+loop. On B200, BF16 4096×4096 gains 1.09× at 592 programs and four warps,
+then measures 1.002× after independent launch tuning. The expanded four-shape
+study finds no material tuned win and a 0.890× result at 16384×4096. The
+explicit immutable control behaves similarly. The option defaults to off.
+
+## Earlier studies
+
 Consolidated 2026-11-09. Semantic information can improve Triton kernels when
 it establishes a missing dependence, ownership, or value fact and enables a
 profitable transformation. Reconstructing the compiler's own buffer protocol

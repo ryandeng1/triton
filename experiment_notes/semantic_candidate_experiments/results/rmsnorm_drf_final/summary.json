@@ -1,0 +1,405 @@
+{
+  "confirm": [
+    {
+      "shape": [
+        4096,
+        1024
+      ],
+      "fixed_grid_warps": [
+        592,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          4096,
+          4
+        ],
+        "drf": [
+          4096,
+          4
+        ],
+        "immutable": [
+          4096,
+          4
+        ]
+      },
+      "config_count": 6,
+      "timing": {
+        "median_us": {
+          "original": 4.816,
+          "drf": 4.89,
+          "immutable": 4.773
+        },
+        "median_speedup": {
+          "drf": 0.9854715970923756,
+          "immutable": 1.0089043456746425
+        },
+        "drf_per_seed": [
+          0.9854715970923756,
+          0.9859917847444981,
+          0.9841611391790561
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 3.6895,
+          "drf": 3.735,
+          "immutable": 3.766
+        },
+        "median_speedup": {
+          "drf": 0.9880856789332155,
+          "immutable": 0.979022800030195
+        },
+        "drf_per_seed": [
+          0.9898054847590095,
+          0.9868843309091775,
+          0.9880856789332155
+        ]
+      }
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "fixed_grid_warps": [
+        592,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          4096,
+          4
+        ],
+        "drf": [
+          592,
+          4
+        ],
+        "immutable": [
+          592,
+          4
+        ]
+      },
+      "config_count": 6,
+      "timing": {
+        "median_us": {
+          "original": 9.168,
+          "drf": 8.404,
+          "immutable": 8.2775
+        },
+        "median_speedup": {
+          "drf": 1.0913850885986565,
+          "immutable": 1.1078632126926244
+        },
+        "drf_per_seed": [
+          1.0913850885986565,
+          1.0903412759218287,
+          1.092078566568705
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 8.3205,
+          "drf": 8.3985,
+          "immutable": 8.2725
+        },
+        "median_speedup": {
+          "drf": 0.9904206816459237,
+          "immutable": 1.0054397795943024
+        },
+        "drf_per_seed": [
+          0.9909486513097802,
+          0.9903554306522607,
+          0.9904206816459237
+        ]
+      }
+    },
+    {
+      "shape": [
+        16384,
+        4096
+      ],
+      "fixed_grid_warps": [
+        4736,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          16384,
+          4
+        ],
+        "drf": [
+          4736,
+          4
+        ],
+        "immutable": [
+          4736,
+          4
+        ]
+      },
+      "config_count": 8,
+      "timing": {
+        "median_us": {
+          "original": 41.3335,
+          "drf": 45.8715,
+          "immutable": 45.6295
+        },
+        "median_speedup": {
+          "drf": 0.9012188093041934,
+          "immutable": 0.9058801667807925
+        },
+        "drf_per_seed": [
+          0.9010714792995709,
+          0.9012188093041934,
+          0.9015716525189925
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 41.1385,
+          "drf": 45.875,
+          "immutable": 45.6225
+        },
+        "median_speedup": {
+          "drf": 0.8966783849448287,
+          "immutable": 0.9016898444728436
+        },
+        "drf_per_seed": [
+          0.89667567692887,
+          0.8968399861970042,
+          0.8966783849448287
+        ]
+      }
+    }
+  ],
+  "expanded": [
+    {
+      "shape": [
+        4096,
+        1024
+      ],
+      "fixed_grid_warps": [
+        592,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          2368,
+          2
+        ],
+        "drf": [
+          2368,
+          2
+        ],
+        "immutable": [
+          2368,
+          2
+        ]
+      },
+      "config_count": 18,
+      "timing": {
+        "median_us": {
+          "original": 4.824,
+          "drf": 4.8955,
+          "immutable": 4.7725
+        },
+        "median_speedup": {
+          "drf": 0.9831855140766558,
+          "immutable": 1.0094162191615095
+        },
+        "drf_per_seed": [
+          0.9831855140766558,
+          0.9831478266063959,
+          0.9881329968694222
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 3.0225,
+          "drf": 3.088,
+          "immutable": 3.1215
+        },
+        "median_speedup": {
+          "drf": 0.9787888870717845,
+          "immutable": 0.9682845344953359
+        },
+        "drf_per_seed": [
+          0.9791127237347543,
+          0.9787888870717845,
+          0.9770300632491858
+        ]
+      }
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "fixed_grid_warps": [
+        592,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          2368,
+          4
+        ],
+        "drf": [
+          740,
+          4
+        ],
+        "immutable": [
+          740,
+          4
+        ]
+      },
+      "config_count": 18,
+      "timing": {
+        "median_us": {
+          "original": 9.159,
+          "drf": 8.3985,
+          "immutable": 8.2825
+        },
+        "median_speedup": {
+          "drf": 1.0898969939633976,
+          "immutable": 1.1052916518030445
+        },
+        "drf_per_seed": [
+          1.0897733144523825,
+          1.0919163841316437,
+          1.0898969939633976
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 7.8955,
+          "drf": 7.881,
+          "immutable": 7.838
+        },
+        "median_speedup": {
+          "drf": 1.0019032967827715,
+          "immutable": 1.0072723487723605
+        },
+        "drf_per_seed": [
+          1.0013318108363216,
+          1.0019032967827715,
+          1.002157817122221
+        ]
+      }
+    },
+    {
+      "shape": [
+        16384,
+        4096
+      ],
+      "fixed_grid_warps": [
+        4736,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          16384,
+          2
+        ],
+        "drf": [
+          4736,
+          4
+        ],
+        "immutable": [
+          4736,
+          4
+        ]
+      },
+      "config_count": 21,
+      "timing": {
+        "median_us": {
+          "original": 41.346,
+          "drf": 45.8895,
+          "immutable": 45.6495
+        },
+        "median_speedup": {
+          "drf": 0.9009903827365457,
+          "immutable": 0.9057711541688129
+        },
+        "drf_per_seed": [
+          0.9009903827365457,
+          0.9007690421553212,
+          0.9014268659140745
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 40.825,
+          "drf": 45.873,
+          "immutable": 45.638
+        },
+        "median_speedup": {
+          "drf": 0.8899569918320213,
+          "immutable": 0.8945528762009304
+        },
+        "drf_per_seed": [
+          0.8896456995807059,
+          0.8899569918320213,
+          0.8900382181206307
+        ]
+      }
+    },
+    {
+      "shape": [
+        8192,
+        2048
+      ],
+      "fixed_grid_warps": [
+        592,
+        4
+      ],
+      "tuned_grid_warps": {
+        "original": [
+          8192,
+          2
+        ],
+        "drf": [
+          1184,
+          4
+        ],
+        "immutable": [
+          1184,
+          4
+        ]
+      },
+      "config_count": 18,
+      "timing": {
+        "median_us": {
+          "original": 10.783,
+          "drf": 10.4265,
+          "immutable": 10.622
+        },
+        "median_speedup": {
+          "drf": 1.0332007359915447,
+          "immutable": 1.01515718238017
+        },
+        "drf_per_seed": [
+          1.0344877033526807,
+          1.0332007359915447,
+          1.032801062653674
+        ]
+      },
+      "tuned_timing": {
+        "median_us": {
+          "original": 7.836,
+          "drf": 7.8575,
+          "immutable": 7.8555
+        },
+        "median_speedup": {
+          "drf": 0.9985345688305829,
+          "immutable": 0.9978351761928679
+        },
+        "drf_per_seed": [
+          0.9985345688305829,
+          0.9970728675349292,
+          0.9987273800908056
+        ]
+      }
+    }
+  ]
+}
