@@ -1,4 +1,5 @@
 #include "mlir/IR/Dominance.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Analysis/Utility.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
 #include "triton/Dialect/TritonGPU/Transforms/MMAv5PipelineUtility.h"
@@ -32,20 +33,23 @@ template <typename... OpTypes> static bool containsAny(scf::ForOp forOp) {
   return result.wasInterrupted();
 }
 
-// Return true if the preconditions for pipelining the loop are met.
-bool isSafeToPipeline(scf::ForOp forOp) {
+static StringRef getScheduleBlocker(scf::ForOp forOp) {
   // Skip loop with distance > 1.
   if (loopHasDistGreaterThanOne(forOp))
-    return false;
+    return "distance_gt_one";
   // Don't pipeline outer loops.
   if (isOuterLoop(forOp))
-    return false;
+    return "outer_loop";
   // Skip loops with barriers, asserts or prints
   if (containsAny<ttg::BarrierOp, tt::GridDependencyWaitOp, tt::AssertOp,
                   tt::PrintOp>(forOp))
-    return false;
+    return "barrier_wait_assert_or_print";
 
-  return true;
+  return {};
+}
+
+bool isSafeToPipeline(scf::ForOp forOp) {
+  return getScheduleBlocker(forOp).empty();
 }
 
 // Find dependencies with distance of 1. They will go to the next stage,
@@ -252,9 +256,6 @@ CoarseSchedule scheduleKeyOps(scf::ForOp forOp,
 // the rest of the pass will backward propagate dependencies.
 CoarseSchedule getInitialSchedule(scf::ForOp forOp,
                                   const DenseMap<Operation *, int> &opLatency) {
-  if (!isSafeToPipeline(forOp))
-    return CoarseSchedule(0);
-
   // If the loop has assigned latencies, use them to determine the initial
   // schedule.
   if (hasLatenciesAssigned(forOp, opLatency))
@@ -350,12 +351,23 @@ CoarseSchedule::Cluster schedulePrologueAndEpilogue(scf::ForOp forOp,
   return afterPrologue;
 }
 
-void scheduleLoop(scf::ForOp forOp,
-                  const DenseMap<Operation *, int> &opLatency) {
+void scheduleLoop(scf::ForOp forOp, const DenseMap<Operation *, int> &opLatency,
+                  StringRef diagnosticPass) {
+  if (StringRef reason = getScheduleBlocker(forOp); !reason.empty()) {
+    recordOptimizationDecision(forOp, diagnosticPass, "rejected", reason);
+    return;
+  }
   // Based on the latencies, schedule the key ops to the stages.
   CoarseSchedule schedule = getInitialSchedule(forOp, opLatency);
-  if (schedule.empty())
+  if (schedule.empty()) {
+    // A second visit can retain the schedule from before partitioning.
+    if (optimizationDiagnosticsEnabled())
+      recordOptimizationDecision(forOp, diagnosticPass, "skipped",
+                                 forOp->hasAttr(kScheduledMaxStageAttrName)
+                                     ? "existing_schedule_retained"
+                                     : "no_initial_schedule");
     return;
+  }
   LLVM_DEBUG({
     schedule.serialize(forOp);
     DBGS() << "Initial coarse schedule:\n" << forOp << "\n";
@@ -385,17 +397,20 @@ void scheduleLoop(scf::ForOp forOp,
 
   // Write the schedule to the IR
   schedule.serialize(forOp);
+  recordOptimizationDecision(forOp, diagnosticPass, "accepted",
+                             schedule.getNumStages() > 1 ? "multi_stage"
+                                                         : "single_stage");
 }
 
 /// Schedule the loops based on the latencies assigned to the operations.
-void scheduleLoops(ModuleOp moduleOp) {
+void scheduleLoops(ModuleOp moduleOp, StringRef diagnosticPass) {
   DenseMap<Operation *, int> opLatency = deserializeLatencies(moduleOp);
   SmallVector<scf::ForOp> loops;
   moduleOp->walk([&](scf::ForOp forOp) { loops.push_back(forOp); });
   if (loops.empty())
     return;
   for (auto forOp : loops) {
-    scheduleLoop(forOp, opLatency);
+    scheduleLoop(forOp, opLatency, diagnosticPass);
   }
 }
 
@@ -411,7 +426,16 @@ void scheduleLoops(ModuleOp moduleOp) {
 struct ScheduleLoops : public impl::TritonGPUScheduleLoopsBase<ScheduleLoops> {
   using TritonGPUScheduleLoopsBase::TritonGPUScheduleLoopsBase;
 
-  void runOnOperation() override { scheduleLoops(getOperation()); }
+  StringRef diagnosticPass = "pipeline_schedule";
+  void runOnOperation() override {
+    scheduleLoops(getOperation(), diagnosticPass);
+  }
 };
+
+std::unique_ptr<Pass> createPostPartitionScheduleLoops() {
+  auto pass = std::make_unique<ScheduleLoops>();
+  pass->diagnosticPass = "pipeline_reschedule";
+  return pass;
+}
 
 } // namespace mlir::triton::gpu

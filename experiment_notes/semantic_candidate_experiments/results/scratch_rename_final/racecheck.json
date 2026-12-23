@@ -1,0 +1,158 @@
+{
+  "seed": 1,
+  "rounds": 0,
+  "order": "check off then on",
+  "device": "NVIDIA B200",
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "results": [
+    {
+      "kernel": "_create_row_idxs",
+      "grid": 20,
+      "warps": 8,
+      "variants": {
+        "off": {
+          "flag": "false",
+          "key": "2191f19bd37eadebf657af47448fc765710a9472d6e571b3b43f2e2775b3192e",
+          "ttir": "cf23ae74f59a47940fc11debf6b6af2c8610fbc327f26e7eacd543a586186204",
+          "cubin": "1e635efa8851421c2c60beb7c95d08c0ad9d0285954712eb558072a97d181437",
+          "cubin_bytes": 55448,
+          "bar_sync": 23,
+          "blocks_per_sm": 5,
+          "sm_count": 148,
+          "threads_per_block": 256,
+          "registers": 43,
+          "spills": 0,
+          "shared_bytes": 2048
+        },
+        "on": {
+          "flag": "true",
+          "key": "850b8b168fda7022fa610b82bd1e5bf672a6cedb32c41094d43e0a7b03f4f1c4",
+          "ttir": "cf23ae74f59a47940fc11debf6b6af2c8610fbc327f26e7eacd543a586186204",
+          "cubin": "375e19dae2a2cdd941b0b0f902d426af09b438b0626166abd0b10023b980b27c",
+          "cubin_bytes": 55344,
+          "bar_sync": 19,
+          "blocks_per_sm": 5,
+          "sm_count": 148,
+          "threads_per_block": 256,
+          "registers": 43,
+          "spills": 0,
+          "shared_bytes": 2048
+        }
+      },
+      "exact_checks_passed": true,
+      "cubin_changed": true
+    },
+    {
+      "kernel": "_bitmatrix_metadata_compute_stage1",
+      "grid": 2918,
+      "warps": 4,
+      "variants": {
+        "off": {
+          "flag": "false",
+          "key": "310982e1e9d022d320a6a14d686b3e6d689da48593e3d14ff74bf077f76b3b53",
+          "ttir": "546bc893758a919f24c9218768f25cb61508686bfd3189798418f54a431ac404",
+          "cubin": "f1a297da4579bf00949bd9449abed0c93446a85e4276e7678b9c508b712377a0",
+          "cubin_bytes": 30304,
+          "bar_sync": 10,
+          "blocks_per_sm": 12,
+          "sm_count": 148,
+          "threads_per_block": 128,
+          "registers": 36,
+          "spills": 0,
+          "shared_bytes": 2048
+        },
+        "on": {
+          "flag": "true",
+          "key": "1e9f7c710be5fe306b9b8cb5d356cb8e66d33e319316e32089e23c54158af6e6",
+          "ttir": "546bc893758a919f24c9218768f25cb61508686bfd3189798418f54a431ac404",
+          "cubin": "2079e672e3ff06d2cb5816d0182bc7fbc3c899a4db5b299d01a9b1ee55e6327b",
+          "cubin_bytes": 30232,
+          "bar_sync": 7,
+          "blocks_per_sm": 12,
+          "sm_count": 148,
+          "threads_per_block": 128,
+          "registers": 38,
+          "spills": 0,
+          "shared_bytes": 2048
+        }
+      },
+      "exact_checks_passed": true,
+      "cubin_changed": true
+    },
+    {
+      "kernel": "_layer_norm_bwd_dwdb",
+      "grid": 32,
+      "warps": 4,
+      "variants": {
+        "off": {
+          "flag": "false",
+          "key": "1b7be6082b450e97e17f4de276becde21dc89684dbe3fa8035b20d38fc2359dd",
+          "ttir": "b9530aa8ebf1f342d31cbd8935aee831ccd229310d6d44701c430eac517b6680",
+          "cubin": "56a552060fda13277fe183d0137237820c154da2f9f4be4af7254d9513c5fd1d",
+          "cubin_bytes": 24824,
+          "bar_sync": 7,
+          "blocks_per_sm": 12,
+          "sm_count": 148,
+          "threads_per_block": 128,
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 512
+        },
+        "on": {
+          "flag": "true",
+          "key": "b770c5010ae892208ac7e9fe973aec70985fa85a4c1cfafb825d05b633939686",
+          "ttir": "b9530aa8ebf1f342d31cbd8935aee831ccd229310d6d44701c430eac517b6680",
+          "cubin": "860762fa743bfddf8f59c6357910dbe8371e45617ba4fb287c2559ea4eb94d9a",
+          "cubin_bytes": 24816,
+          "bar_sync": 6,
+          "blocks_per_sm": 12,
+          "sm_count": 148,
+          "threads_per_block": 128,
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 512
+        }
+      },
+      "exact_checks_passed": true,
+      "cubin_changed": true
+    },
+    {
+      "kernel": "_matmul",
+      "grid": 500,
+      "warps": 2,
+      "variants": {
+        "off": {
+          "flag": "false",
+          "key": "906dfc65487c68933dca8663bef8ef4352f1dad321d858cac85f333f53d6e62e",
+          "ttir": "92627809c05da4cbc4c576e44137ff7602cc2cfa9bbc5896b8f1ee089eab8aff",
+          "cubin": "9b576dbf92bc64058ade437b3953daa2c95a249bd96168d38757510f27ab1cbf",
+          "cubin_bytes": 115376,
+          "bar_sync": 8,
+          "blocks_per_sm": 2,
+          "sm_count": 148,
+          "threads_per_block": 64,
+          "registers": 239,
+          "spills": 0,
+          "shared_bytes": 104448
+        },
+        "on": {
+          "flag": "true",
+          "key": "415613636b19e4603fd9ac128e69a8d4922986ea28dd96883d09c00b64d65316",
+          "ttir": "92627809c05da4cbc4c576e44137ff7602cc2cfa9bbc5896b8f1ee089eab8aff",
+          "cubin": "aba523bfffb91a45e6a2110e49d48454a203167b80424d015cccda12cfa47792",
+          "cubin_bytes": 115360,
+          "bar_sync": 7,
+          "blocks_per_sm": 2,
+          "sm_count": 148,
+          "threads_per_block": 64,
+          "registers": 239,
+          "spills": 0,
+          "shared_bytes": 104448
+        }
+      },
+      "exact_checks_passed": true,
+      "cubin_changed": true
+    }
+  ]
+}

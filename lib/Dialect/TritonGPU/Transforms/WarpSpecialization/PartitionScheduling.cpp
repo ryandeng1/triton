@@ -1,6 +1,7 @@
 #include "PartitionAttrs.h"
 #include "mlir/Pass/Pass.h"
 #include "mlir/Support/LLVM.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Dialect/Triton/IR/Dialect.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
 #include "triton/Dialect/TritonGPU/Transforms/Partition.h"
@@ -1588,9 +1589,15 @@ struct PartitionScheduling
       // Standalone partitioning must obey the same gate as the normal
       // assign-latencies path, including while and outer-loop source hints.
       if (!hasSafeGlobalPipelineAccesses(op)) {
+        recordOptimizationDecision(op, "partition_memory", "rejected",
+                                   op->hasAttr(kScheduledMaxStageAttrName)
+                                       ? "schedule_cleared"
+                                       : "hint_only");
         clearUnsafePipelineSchedule(op);
         continue;
       }
+      recordOptimizationDecision(op, "partition_memory", "accepted",
+                                 "global_independence");
       op->setAttr(kGlobalPipelineProofAttrName, UnitAttr::get(&getContext()));
       analyze(idx, op);
       if (hasPartition(op))

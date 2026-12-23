@@ -13,6 +13,7 @@
 #include "triton/Dialect/TritonNvidiaGPU/Transforms/ClusterBarrierInsertion.h"
 #include "triton/Dialect/TritonNvidiaGPU/Transforms/Passes.h"
 #include "triton/Dialect/TritonNvidiaGPU/Transforms/TMAUtilities.h"
+#include "triton/Tools/Sys/GetEnv.h"
 
 namespace mlir::triton {
 #define GEN_PASS_DEF_TRITONNVIDIAGPUMEMBAR
@@ -32,7 +33,9 @@ struct TritonNvidiaGPUMembar
     ModuleOp mod = getOperation();
     NVIDIA::TargetInfo targetInfo(computeCapability, ptxVersion);
     ModuleAllocation allocation(
-        mod, ttng::getNvidiaAllocationAnalysisScratchSizeFn(targetInfo));
+        mod, ttng::getNvidiaAllocationAnalysisScratchSizeFn(targetInfo),
+        /*sharedMemoryPartitionSize=*/0,
+        /*renameScratch=*/tools::getBoolEnv("TRITON_RENAME_SCRATCH"));
     auto solver = createDataFlowSolver();
     auto *regions = solver->load<triton::BufferRegionAnalysis>(
         triton::BufferRegionAnalysis::Mode::AllMemory, &allocation);

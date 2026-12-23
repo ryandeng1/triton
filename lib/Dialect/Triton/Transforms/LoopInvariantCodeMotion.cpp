@@ -4,6 +4,7 @@
 #include "mlir/IR/Matchers.h"
 #include "mlir/Transforms/LoopInvariantCodeMotionUtils.h"
 #include "triton/Analysis/GlobalMemoryEffects.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Dialect/Triton/IR/Dialect.h"
 #include "triton/Dialect/Triton/IR/Utility.h"
 #include "triton/Dialect/Triton/Transforms/Passes.h"
@@ -164,6 +165,69 @@ private:
     moveLoopInvariantCode(loop);
   }
 
+  // Empty means the effect and speculation checks succeeded. The generic
+  // LICM driver separately checks operand availability.
+  StringRef loadBlocker(LoadOp load, LoopLikeOpInterface loop, Region *region) {
+    if (load.getIsVolatile())
+      return "volatile";
+    auto *effects = getMemoryEffects(load);
+    bool readInvariant =
+        enableMemoryContracts && effects &&
+        hasInvariantContents(load.getPtr(), *effects) &&
+        GlobalMemoryEffects::hasOnlyOrdinaryEffects(
+            loop, effects->isExplicitlyImmutableGlobal(load.getPtr()));
+    if (readInvariant &&
+        (load->getParentRegion() != region || !hasStraightLinePrefix(load)))
+      return "conditional_execution";
+    if (auto whileOp = dyn_cast<scf::WhileOp>(loop.getOperation())) {
+      if (!readInvariant || region != &whileOp.getAfter() ||
+          !initialWhileCondition(whileOp).has_value())
+        return "while_entry_or_invariance";
+    } else if (!isa<scf::ForOp>(loop.getOperation())) {
+      return "unsupported_loop";
+    }
+    if (!isLoopMemoryEffectFreeOrOnlyRead.contains(loop))
+      isLoopMemoryEffectFreeOrOnlyRead[loop] =
+          isMemoryEffectFreeOrOnlyRead(loop);
+    if (!isMemoryEffectFreeOrOnlyRead(load))
+      return "load_effects";
+    if (!readInvariant && !isLoopMemoryEffectFreeOrOnlyRead[loop])
+      return "unproven_memory_stability";
+    return {};
+  }
+
+  // Inspect remaining direct loads after the fixed point. Counting visits
+  // inside shouldMoveOutOfRegion would both miss varying operands and count
+  // worklist retries. A load hoisted from an inner loop can face a new
+  // decision in its parent.
+  void reportRemainingLoads(LoopLikeOpInterface loop, bool disabled) {
+    if (!optimizationDiagnosticsEnabled())
+      return;
+    for (Region *region : loop.getLoopRegions()) {
+      for (LoadOp load : region->getOps<LoadOp>()) {
+        auto local = [&](Value v) {
+          return v && !loop.isDefinedOutsideOfLoop(v);
+        };
+        StringRef reason;
+        if (disabled)
+          reason = "disabled";
+        else if (local(load.getPtr()))
+          reason = "loop_local_pointer";
+        else if (local(load.getMask()))
+          reason = "loop_local_mask";
+        else if (local(load.getOther()))
+          reason = "loop_local_padding";
+        else {
+          reason = loadBlocker(load, loop, region);
+          if (reason.empty())
+            reason = "not_moved_by_driver";
+        }
+        recordOptimizationDecision(load, "licm_load",
+                                   disabled ? "skipped" : "rejected", reason);
+      }
+    }
+  }
+
   void runOnOperation() override {
     globalMemoryEffects.clear();
     isLoopMemoryEffectFreeOrOnlyRead.clear();
@@ -171,8 +235,10 @@ private:
     // This way, we first LICM from the inner loop, and place the ops in the
     // outer loop, which in turn can be further LICM'ed.
     getOperation()->walk([&](LoopLikeOpInterface loopLike) {
-      if (isLICMDisabled(loopLike))
+      if (isLICMDisabled(loopLike)) {
+        reportRemainingLoads(loopLike, true);
         return;
+      }
       moveLoopInvariantCode(
           loopLike.getLoopRegions(),
           // isDefinedOutsideOfRegion
@@ -184,34 +250,7 @@ private:
             auto load = dyn_cast<LoadOp>(op);
             if (!load)
               return isSpeculatable(op) && isMemoryEffectFree(op);
-            if (load.getIsVolatile())
-              return false;
-            auto *effects = getMemoryEffects(load);
-            bool readInvariant =
-                enableMemoryContracts && effects &&
-                hasInvariantContents(load.getPtr(), *effects) &&
-                GlobalMemoryEffects::hasOnlyOrdinaryEffects(
-                    loopLike,
-                    effects->isExplicitlyImmutableGlobal(load.getPtr()));
-            if (readInvariant && (load->getParentRegion() != region ||
-                                  !hasStraightLinePrefix(load)))
-              return false;
-            if (auto whileOp =
-                    dyn_cast<scf::WhileOp>(loopLike.getOperation())) {
-              // Only after-region loads are conditional on the entry test.
-              // Existing unannotated while behavior remains unchanged.
-              if (!readInvariant || region != &whileOp.getAfter() ||
-                  !initialWhileCondition(whileOp).has_value())
-                return false;
-            } else if (!isa<scf::ForOp>(loopLike.getOperation())) {
-              return false;
-            }
-            if (!isLoopMemoryEffectFreeOrOnlyRead.contains(loopLike))
-              isLoopMemoryEffectFreeOrOnlyRead[loopLike] =
-                  isMemoryEffectFreeOrOnlyRead(loopLike);
-            return isMemoryEffectFreeOrOnlyRead(op) &&
-                   (readInvariant ||
-                    isLoopMemoryEffectFreeOrOnlyRead[loopLike]);
+            return loadBlocker(load, loopLike, region).empty();
           },
           // moveOutOfRegion
           [&](Operation *op, Region *) {
@@ -239,9 +278,12 @@ private:
               Value newMask = getPredMask(rewriter, loadOp.getPtr().getType(),
                                           loadOp.getMask(), cond);
               loadOp.getMaskMutable().assign(newMask);
+              recordOptimizationDecision(loadOp, "licm_load", "accepted",
+                                         "hoisted");
             }
             loopLike.moveOutOfLoop(op);
           });
+      reportRemainingLoads(loopLike, false);
     });
     if (enableDRFLICM) {
       // Only direct entry-block loops are eligible. Avoid walking the

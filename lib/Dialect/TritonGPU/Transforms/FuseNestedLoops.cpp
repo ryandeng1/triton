@@ -6,6 +6,7 @@
 #include "mlir/Interfaces/SideEffectInterfaces.h"
 #include "mlir/Transforms/LoopInvariantCodeMotionUtils.h"
 #include "mlir/Transforms/RegionUtils.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Dialect/Triton/IR/Dialect.h"
 #include "triton/Dialect/TritonGPU/Transforms/Passes.h"
 #include "triton/Dialect/TritonGPU/Transforms/PipeliningUtility.h"
@@ -526,6 +527,8 @@ static void fuseOneLevel(LoopNestNode *parent, mlir::DominanceInfo &domInfo) {
             toHoist)) {
       // Add this child to the list of loops to fuse.
       innerLoops.push_back({child->loop, {}});
+      recordOptimizationDecision(outer, "fuse_nested", "accepted",
+                                 "invariant_bounds");
       continue;
     }
 
@@ -536,8 +539,12 @@ static void fuseOneLevel(LoopNestNode *parent, mlir::DominanceInfo &domInfo) {
             {inner.getLowerBound(), inner.getUpperBound(), inner.getStep()},
             slicedOps)) {
       innerLoops.push_back({child->loop, std::move(slicedOps)});
+      recordOptimizationDecision(outer, "fuse_nested", "accepted",
+                                 "sliced_bounds");
       continue;
     }
+    recordOptimizationDecision(outer, "fuse_nested", "rejected",
+                               "unsliceable_bounds");
   }
 
   // From the perspective of the overall analysis, we can delete all the
@@ -1046,15 +1053,33 @@ static void flattenLoopNest(LoopNestNode *node, mlir::DominanceInfo &domInfo) {
 // Pass Implementation
 //===----------------------------------------------------------------------===//
 
-// Fuse simple loop nests with a single outer and inner loop, and where the
-// inner loop has a `tt.dot` operation.
+// Only the test override can admit multiple fusion decisions in one nest.
 static bool shouldFuse(const LoopNest &nest) {
-  if (nest.root->loop->hasAttr(kAlwaysFuseAttrName))
+  scf::ForOp outer = nest.root->loop;
+  if (outer->hasAttr(kAlwaysFuseAttrName))
     return true;
 
-  // Only fuse simple loop nests.
-  return nest.nodes.size() == 2 && nest.root->children.size() == 1 &&
-         nest.root->loop->hasAttr(kFlattenAttr);
+  if (nest.nodes.size() == 1) {
+    // Region boundaries split nests during discovery. Distinguish a loop
+    // behind such a boundary from a standalone loop.
+    if (optimizationDiagnosticsEnabled())
+      recordOptimizationDecision(outer, "fuse_nested", "skipped",
+                                 outer->getParentOfType<scf::ForOp>()
+                                     ? "intervening_region"
+                                     : "no_inner_loop");
+    return false;
+  }
+  if (nest.nodes.size() != 2 || nest.root->children.size() != 1) {
+    recordOptimizationDecision(outer, "fuse_nested", "rejected",
+                               "unsupported_nest_shape");
+    return false;
+  }
+  if (!outer->hasAttr(kFlattenAttr)) {
+    recordOptimizationDecision(outer, "fuse_nested", "skipped",
+                               "flatten_not_requested");
+    return false;
+  }
+  return true;
 }
 
 // This function identifies a subgraph of cheap ops that can be sunk between two
@@ -1204,10 +1229,17 @@ static LogicalResult preprocessLoopNest(const LoopNest &nest,
 
   moveLoopInvariantCode(outerLoop);
   // LICM might have hoisted the inner loop
-  if (innerLoop->getBlock() != outerLoop.getBody())
+  if (innerLoop->getBlock() != outerLoop.getBody()) {
+    recordOptimizationDecision(outerLoop, "fuse_nested", "skipped",
+                               "inner_loop_hoisted");
     return failure();
+  }
   optimizeEpilogueDependencies(outerLoop, innerLoop, domInfo);
-  return speculateInnerLoopLength(outerLoop, innerLoop, domInfo);
+  auto result = speculateInnerLoopLength(outerLoop, innerLoop, domInfo);
+  if (failed(result))
+    recordOptimizationDecision(outerLoop, "fuse_nested", "rejected",
+                               "inner_bounds_not_invariant");
+  return result;
 }
 
 void FuseNestedLoopsPass::runOnOperation() {

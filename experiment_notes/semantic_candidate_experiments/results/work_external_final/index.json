@@ -1,0 +1,1913 @@
+{
+  "0065bc18d0d7cc3669332c76733cb16a1e7f386e654f23905549bcb4957e2e77": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "label_smoothing": 0.0,
+      "reduce_loss": true
+    },
+    "family": "cross_entropy",
+    "function": "cross_entropy_backward_kernel",
+    "line": 275,
+    "package": "TransformerEngine",
+    "path": "transformer_engine/common/triton/cross_entropy.py",
+    "repository": "NVIDIA/TransformerEngine",
+    "revision": "c1c2d4d2fa008386f247c2fec56a998e27134e0a",
+    "sha256": {
+      ".cubin": "ade9a8fe38d50436428b9351dce7c1c5fe06720917cabd229a6bf31efd641292",
+      ".json": "37a825de74c5414a8b1aa5c98fd24f80e9bf3dfa12a9f9ffaa9b806e8cb437d7",
+      ".ttgir": "e0d9bb8db85613a1235ece95d93e4c94b4854ff68dd745a971b286a811d290c8",
+      ".ttir": "71070b9198e3e174e2216107846d4a79011aff33250fa56523ed3b8b6cbfa532"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "Y_ptr": "*i64",
+      "grad_output_ptr": "*fp32",
+      "grad_output_stride": "i32",
+      "ignore_idx": "i32",
+      "label_smoothing": "constexpr",
+      "n_cols": "i32",
+      "n_non_ignore_ptr": "*i32",
+      "rank": "i32",
+      "reduce_loss": "constexpr",
+      "saved_input_ptr": "*bf16",
+      "stats_ptr": "*fp32",
+      "world_size": "i32"
+    },
+    "site": "cross_entropy.py:275/cross_entropy_backward_kernel",
+    "source_sha256": "9ff240af6a96aed84303c6f5308d3d40bec4683e28b7daf3be8edcdaeb409675"
+  },
+  "035eb1ce5bc7c270a87b060bf3d455ac65f6f176e886199c8ea1010a45736d9c": {
+    "constants": {
+      "BLOCK_MID": 512
+    },
+    "family": "cosine_embedding_loss",
+    "function": "_cosine_embedding_loss_final_reduce_kernel",
+    "line": 111,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/cosine_embedding_loss.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "8b87f6801da48ba70074fcb3a83273f8eb524685a034dde906493d9c99f09296",
+      ".json": "c632d93e91018c7f71ff2456eb0c837e7d23ccfd86d2e34b3592de20ee433e39",
+      ".ttgir": "66ae0c89d7848d1e677c987f03fff7a69b67279a0a5cf69b2e1768018eada489",
+      ".ttir": "3bd0c54f1c905ceb95165c6767a8b726489b91db2fe0d4897ef3659d1838be6e"
+    },
+    "signature": {
+      "BLOCK_MID": "constexpr",
+      "inv_scale": "fp32",
+      "mid_ptr": "*fp32",
+      "mid_size": "i32",
+      "out_ptr": "*fp32"
+    },
+    "site": "cosine_embedding_loss.py:111/_cosine_embedding_loss_final_reduce_kernel",
+    "source_sha256": "d58cd46a7be2cc6327046571690bfacfc0d003e3591de97f6e992c42e9739219"
+  },
+  "03bc09d2d1d09a405020b737293784266a2eae9aaf3c5d3067dbb255d3c7f4f2": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "HAS_LABEL": true,
+      "ignore_index": -100
+    },
+    "family": "fused_linear_kl_div",
+    "function": "_kl_div_kernel",
+    "line": 43,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/fused_linear_kl_div.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "ac36dffde54e49001a6b74f04eb56442a141e0977d444a586b2a38bf4a9263e7",
+      ".json": "5a369ab596eef90d33e77295bc23c9ec3c621bbe8cfe8f0ff584cd515a6e6f90",
+      ".ttgir": "fd82abca29d6d92ef69d38f00ac0654e3621eb97834cad820cf6cf0accbc278c",
+      ".ttir": "cd75d11928f845de964295577126333c612c1235a1be4c8e74b310b41f27bb72"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "HAS_LABEL": "constexpr",
+      "Q_ptr": "*bf16",
+      "Q_stride": "i32",
+      "X_ptr": "*bf16",
+      "X_stride": "i32",
+      "eps": "fp32",
+      "ignore_index": "constexpr",
+      "label_ptr": "*i64",
+      "loss_ptr": "*fp32",
+      "loss_stride": "i32",
+      "n_cols": "i32",
+      "scale": "fp32",
+      "temperature": "fp32"
+    },
+    "site": "fused_linear_kl_div.py:43/_kl_div_kernel",
+    "source_sha256": "1103d8fd7b4244c0ca8d182466d81c5712b2b84970634bc2573ce5692e2a3160"
+  },
+  "03c7fc43b63534c4950b1ed7229ec4f8430c9aeb3031ac37b228a0ca5c8fd324": {
+    "constants": {
+      "BLOCK_K": 32,
+      "BLOCK_M": 64
+    },
+    "family": "mm",
+    "function": "mm_kernel_syrk",
+    "line": 454,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/mm.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "be1fdb76d8e941a597ce528c23cc05054d995fa5bceab1c8716ab3f74718348b",
+      ".json": "cbb76792719042dc84f187bcbfc744ca1b71d742e2bb49816db655bc0b5f7cbf",
+      ".ttgir": "f70f9b2772f29c4f8433eb435e1cf5ce6fef39462ccdefb544ddf288f93b9b0a",
+      ".ttir": "1054ec1ca99ac68749d8dac704673289cb20b224bafeea909783b4d60d509389"
+    },
+    "signature": {
+      "A": "*fp16",
+      "BLOCK_K": "constexpr",
+      "BLOCK_M": "constexpr",
+      "C": "*fp16",
+      "K": "i32",
+      "M": "i32",
+      "stride_ak": "i32",
+      "stride_am": "i32",
+      "stride_cm": "i32",
+      "stride_cn": "i32"
+    },
+    "site": "mm.py:454/mm_kernel_syrk",
+    "source_sha256": "d37eb3ca6511b79340f2c199428873baf7d1e704f34146e154c61c1801aa8d89"
+  },
+  "047871fb93b6fafa6e2bb7f70b0510148a1d153a540d89094fc63876bae2767b": {
+    "constants": {
+      "BLOCK_SIZE": 256
+    },
+    "family": "cummax",
+    "function": "cummaxmin_backward_kernel",
+    "line": 493,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/cummax.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "ce9455d6cf24389ab01dce595bcbe579132d70ccade25083643d7300e6145ac5",
+      ".json": "d15e94947dba2fbbe9b3285c78f785d9a53f2cfd0d28766525c7e5e32bc31924",
+      ".ttgir": "c935713c1a5a9df5f731d4b0c00c12739514ecb9d4c16f29c271564bcca31933",
+      ".ttir": "a26ff8ea8681dfe83a3812941a992aa40aa3908dafe1d8136d9783765e83ef46"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "grad_input_ptr": "*fp32",
+      "grad_ptr": "*fp32",
+      "indices_ptr": "*i64",
+      "inner_size": "i32",
+      "red_stride": "i32",
+      "reduction_size": "i32"
+    },
+    "site": "cummax.py:493/cummaxmin_backward_kernel",
+    "source_sha256": "cb3bbd8a530c5ac42649551f1b9bcbcadb6f05551d70fbf2439319ec765bcfd4"
+  },
+  "09ca1ca21eafe51a7899aec302be2ebbf383e2bb8e8c5b8d685a7e3789c94318": {
+    "constants": {
+      "BLOCK_KB": 256
+    },
+    "family": "block_lut",
+    "function": "_block_attn_mask_to_lut_kernel",
+    "line": 24,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/attention/block_lut.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "b352da2304f39afebd353d3b0efc98ae566b425796529731869117885cddb122",
+      ".json": "048f8d01a08355e99b37113b363d6b8aa5de7a8b4ba97f9750223c7f6e76510a",
+      ".ttgir": "e9d3850a5c2020e1862590cc003f9f57f83b0855629a46c57a59620e71aa5e38",
+      ".ttir": "4a43a3cd7bd3a9c3d8555fd7e9eaecd61854f1570f56cdcd6866c0aa7039f23e"
+    },
+    "signature": {
+      "BLOCK_KB": "constexpr",
+      "kv_block_indices_ptr": "*i32",
+      "lut_count_ptr": "*i32",
+      "lut_start_ptr": "*i32",
+      "mask_ptr": "*i8",
+      "num_heads": "i32",
+      "num_kv_blocks": "i32",
+      "num_q_blocks": "i32",
+      "stride_mask_b": "i32",
+      "stride_mask_h": "i32",
+      "stride_mask_kb": "i32",
+      "stride_mask_qb": "i32"
+    },
+    "site": "block_lut.py:24/_block_attn_mask_to_lut_kernel",
+    "source_sha256": "2c82a24ed82213a5ba661b7f4b42c04a9c375c389fac4564f4e50bf9a82ee03a"
+  },
+  "0b07ef6bc6455d4c201e646a5452d230e7376967fadb396554548e569fb3d61e": {
+    "constants": {
+      "COMPRESS_RATIO": 4,
+      "TOP_K": 64,
+      "WINDOW_SIZE": 128
+    },
+    "family": "sparse_attention_dsv4",
+    "function": "_compute_combined_lens_kernel",
+    "line": 136,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/attention/sparse_attention_dsv4.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "d3fd8445f1337d6dba670d444a751eab73f926053b27dd76947a2e104b66df7a",
+      ".json": "f116dc8760dda980bfb0559ed780c0705fb034067528b8fdadf5b69dac0d2449",
+      ".ttgir": "b20e8b9402a0c2dc420cf54230bb01856b6408c5cfc47c499653c94a752917ca",
+      ".ttir": "a7a8723dbc36e5eab95c5e69017164af1ae7e3b8550a188b8a57cb9e67c2b301"
+    },
+    "signature": {
+      "COMPRESS_RATIO": "constexpr",
+      "TOP_K": "constexpr",
+      "WINDOW_SIZE": "constexpr",
+      "combined_lens_ptr": "*i32",
+      "query_start_loc_ptr": "*i32",
+      "seq_lens_ptr": "*i32"
+    },
+    "site": "sparse_attention_dsv4.py:136/_compute_combined_lens_kernel",
+    "source_sha256": "3463f35844d70fd7f6aa8362119ebf3d9519b11d20ea2528478b72aad194ff92"
+  },
+  "0b15e5688da875963cb964ede80428995adc6238cfbce00d2915a8a466321c1f": {
+    "constants": {
+      "BLOCK_M": 8,
+      "BLOCK_N": 128
+    },
+    "family": "std",
+    "function": "_std_fused_dim_kernel",
+    "line": 67,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/std.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "936861816d962984755c57d148cad38f17163eb0556319d092e07535a196aa02",
+      ".json": "4c88fbeb020d970a2df89e058c32bccaaacbf36d28fedee3e1af55cdc9622d84",
+      ".ttgir": "c864eafa44c728cab2bda984f1a94395f3e586ae5824c441300077d45da8b4ee",
+      ".ttir": "ad9c27b1c354f47b08e433ac7072012089682dd1a229b920764b18b99227cd30"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "M": "i32",
+      "N": "i32",
+      "Out": "*fp32",
+      "X": "*fp32",
+      "correction": "fp32",
+      "stride_x_col": "i32",
+      "stride_x_row": "i32"
+    },
+    "site": "std.py:67/_std_fused_dim_kernel",
+    "source_sha256": "868f445c7ff8c6beddc9780a607da2d18c9d082edaf6796c1832202e9eece8f3"
+  },
+  "0f67adb556e02c4c4a24d938908fb6736811e8ad0116bde0ec00199b54b98da5": {
+    "constants": {
+      "BLOCK_K": 256
+    },
+    "family": "convert_indices_from_coo_to_csr",
+    "function": "_coo_to_csr_lower_bound_kernel",
+    "line": 60,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/convert_indices_from_coo_to_csr.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "745ee6cd88e92195f6421d7cfe9be154f7b1c44703124a7869d830db22be8c8e",
+      ".json": "712d374dddb4daf577c35e0a0502d74fad9eb930da8dba4cc3bb4bd509f2d989",
+      ".ttgir": "ea0223cb866c7df64aa4f4f5c5621a3007683bd68e5d1ff35267148bbf32cf7c",
+      ".ttir": "1872d3b1d8d5d8e209c434639d3608b1b47b63b2535bce842128abc5a99afa54"
+    },
+    "signature": {
+      "BLOCK_K": "constexpr",
+      "idx_ptr": "*i32",
+      "n": "i32",
+      "out_ptr": "*i32",
+      "size": "i32",
+      "steps": "i32",
+      "stride": "i32"
+    },
+    "site": "convert_indices_from_coo_to_csr.py:60/_coo_to_csr_lower_bound_kernel",
+    "source_sha256": "17915f9dd9900d8419d07bb5fe0eb337d8085bb2eaf4e5737140836acc4506d8"
+  },
+  "11893de9f707f95b4409180d1c0ad45030baae72e484a29b65fc176197ce989a": {
+    "constants": {
+      "BLOCK_SIZE": 256,
+      "LOOP": 4
+    },
+    "family": "scatter_add",
+    "function": "scatter_add_kernel_1",
+    "line": 127,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/scatter_add.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "e4762c7310febeb08009407e93af36154ab6d5e0bb98ddf2dca6e0722a3d9041",
+      ".json": "25b7b5abaeaf21b9ccd5033be2ea1e1ca96fe64a7c77a1eaf9f3ba821cdf19ea",
+      ".ttgir": "c2587141dbb0070adfb4d794da79ed3d5e9e5ea0d91e180ec1f4450013f2a44d",
+      ".ttir": "009f262404f2ead12afc7258200cb1fb2ebb11988cedc53d10e0d609c7a1bce6"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "LOOP": "constexpr",
+      "index_dim_n": "i32",
+      "index_ptr": "*i64",
+      "inp_dim_n": "i32",
+      "n_elements": "i32",
+      "out_ptr": "*fp32",
+      "src_ptr": "*fp32"
+    },
+    "site": "scatter_add.py:127/scatter_add_kernel_1",
+    "source_sha256": "6f4f0a89f755379b41406e726f57a3c62e65bfb92579d2a595db07c34b8c43a6"
+  },
+  "12aef47447a017de84201f0a2cbf15a36eb384a8a1876fd1d5c79ce6663657f2": {
+    "constants": {
+      "BLOCK_M": 256,
+      "HAS_W": true
+    },
+    "family": "cov",
+    "function": "_cov_mean_kernel",
+    "line": 34,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/cov.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "a69b322d5eb1e7cff310bfacb394ffd75d92abf01562a2361f5e5ead9221a03e",
+      ".json": "44aa8c6457be8229583ff48bdd5b10fe2f1ae311d042cc61463870ba4b32b4c0",
+      ".ttgir": "05aeb98435adc3028cef17fb47b870de1c0aababa5a662e79db15593f510c128",
+      ".ttir": "06e4655b0d8bc8055b792a52ad1f90be502b2d96487f28b28b9f18723f9d9161"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "HAS_W": "constexpr",
+      "mean_ptr": "*fp32",
+      "n_cols": "i32",
+      "n_rows": "i32",
+      "stride_xm": "i32",
+      "stride_xn": "i32",
+      "w_ptr": "*fp32",
+      "w_sum": "fp32",
+      "x_ptr": "*fp32"
+    },
+    "site": "cov.py:34/_cov_mean_kernel",
+    "source_sha256": "bae153221e29c38e9cc495eeeb7bf7ff4b0646842f7e34cd049b8eb6420d9d4a"
+  },
+  "139dd9633f95e36e4c4d2f7dd85c586782b11ec2848f27920f16261c818d780a": {
+    "constants": {
+      "BLOCK_D": 128,
+      "BLOCK_M": 8,
+      "SWAP": true
+    },
+    "family": "triplet_margin_loss",
+    "function": "triplet_margin_loss_p2_kernel",
+    "line": 92,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/triplet_margin_loss.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "02a04c8f14943e209cb76b02cd30c44fbb8bdb9f4e0011ca53ea6b3fd3acdace",
+      ".json": "0257872a03ab6516a9437a28815922c078a5169820c66bbd6d5d85e79bfb96b3",
+      ".ttgir": "dcabb029dee3958780b6613d615374f68cb1bdbd62a4c00bef9adb6da7d92bb6",
+      ".ttir": "705b7b2517f319450a9485094ffb724dd1f627c5d03127b47ce99a44e6f2ac3c"
+    },
+    "signature": {
+      "BLOCK_D": "constexpr",
+      "BLOCK_M": "constexpr",
+      "D": "i32",
+      "N": "i32",
+      "SWAP": "constexpr",
+      "anchor_ptr": "*fp32",
+      "eps": "fp32",
+      "margin": "fp32",
+      "negative_ptr": "*fp32",
+      "out_ptr": "*fp32",
+      "positive_ptr": "*fp32"
+    },
+    "site": "triplet_margin_loss.py:92/triplet_margin_loss_p2_kernel",
+    "source_sha256": "06a39d6caa3a8b6c17fa2c1f90760bb91a49fb680048c4242aaf0c1ff08e8b07"
+  },
+  "258b52ebec01b713abfa9803097d8383de3fe96963ddddf96586e4690469a7a3": {
+    "constants": {
+      "BLOCK_H": 128,
+      "BLOCK_K": 8,
+      "H": 1024,
+      "MAX_K": 8,
+      "is_varlen_K": false,
+      "stride_outH": 1,
+      "stride_outT": 1024,
+      "stride_xH": 1,
+      "stride_xM": 1024,
+      "w_is_None": false
+    },
+    "family": "token_gather",
+    "function": "token_gather_sum_kernel",
+    "line": 23,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/moe/sonicmoe/token_gather.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "e53834303b7cd13f9d280b55f71f71f3fde5b6942ec36cae782a9d5eb2b39cf2",
+      ".json": "08a671398310bf636024397943cd1536103ca12796e6bdeb7118ee68af8a5e3f",
+      ".ttgir": "92a83d2a98673919557c43bcf46c95e36d8a152002f2db976ec04e69157432ce",
+      ".ttir": "97078de8ad29195a2dada9065370f2ed653a40500fb74e8ca812425fa821a916"
+    },
+    "signature": {
+      "BLOCK_H": "constexpr",
+      "BLOCK_K": "constexpr",
+      "H": "constexpr",
+      "MAX_K": "constexpr",
+      "M_offset_ptr": "*i32",
+      "M_perm_ptr": "*i32",
+      "T": "i32",
+      "is_varlen_K": "constexpr",
+      "out_ptr": "*bf16",
+      "stride_outH": "constexpr",
+      "stride_outT": "constexpr",
+      "stride_xH": "constexpr",
+      "stride_xM": "constexpr",
+      "w_is_None": "constexpr",
+      "w_ptr": "*fp32",
+      "x_ptr": "*bf16"
+    },
+    "site": "token_gather.py:23/token_gather_sum_kernel",
+    "source_sha256": "6d3b6b08fb36c38194763d4c987317b75114509022f2e8c8dcdb766b6a046090"
+  },
+  "2872007c0bce87460cc96f24266ca398e0eef8dbd9880d17438c551ab0c2ae0a": {
+    "constants": {
+      "BLOCK_D": 256,
+      "MAX_BLOCKS": 4
+    },
+    "family": "attn_res",
+    "function": "_attn_res_bwd_kernel",
+    "line": 117,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/attn_res.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "7cd8b4c4a36ac1e930df6b24220770cbbe941d415f62e9ddc7e6a58819ec353b",
+      ".json": "987bece381111fe3af69a07975080e27dddfd0ed64a66dad9c3b03bcfc4cc68a",
+      ".ttgir": "92b31e2e1ddd53b3a41fcdd1d0a32edb2b788bdcdb8db32b86e53f04c3066e06",
+      ".ttir": "011e1b61ece917e74b60a19c500a7070a172d7dd674c61913ce7aeb9e5e10efe"
+    },
+    "signature": {
+      "Alpha_ptr": "*fp32",
+      "BLOCK_D": "constexpr",
+      "D": "i32",
+      "MAX_BLOCKS": "constexpr",
+      "RSTD_ptr": "*fp32",
+      "V_ptr": "*bf16",
+      "W_norm_ptr": "*bf16",
+      "W_query_ptr": "*bf16",
+      "dOut_ptr": "*bf16",
+      "dV_ptr": "*bf16",
+      "dW_norm_ptr": "*fp32",
+      "dW_query_ptr": "*fp32",
+      "eps": "fp32",
+      "n_blocks": "i32",
+      "n_tokens": "i32"
+    },
+    "site": "attn_res.py:117/_attn_res_bwd_kernel",
+    "source_sha256": "ad7a4bcc718de2021b8d9341766c76e68732854a9c3b2fac0211bffa977a27a0"
+  },
+  "290b28eba0b26da86b7cb7a2c75748bee4d710128895cbd2385f920e96e1c877": {
+    "constants": {
+      "BLOCK_D": 128,
+      "BLOCK_H": 8
+    },
+    "family": "fused_qk_norm_rope_cached",
+    "function": "_fused_qk_norm_rope_cached_kernel",
+    "line": 16,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/rope/fused_qk_norm_rope_cached.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "e4a06957c411c258ec0f4a637d9e17282a03a8e22f73c5433d7b277e99a95e81",
+      ".json": "2ebdad02332b84fc258fd54a51255b42c3d7b69ea5336118eb1404fd1380c433",
+      ".ttgir": "106d8638147ecf38bf471044b73b08b8213e8b687a9171a536a6309e1aa8f26a",
+      ".ttir": "a9f5220192f5c6e0d86b1061261636f2d847fd919f0590925e5a8bedf277d360"
+    },
+    "signature": {
+      "BLOCK_D": "constexpr",
+      "BLOCK_H": "constexpr",
+      "D": "i32",
+      "H": "i32",
+      "ROT": "i32",
+      "cache_ptr": "*fp32",
+      "eps": "fp32",
+      "k_ptr": "*bf16",
+      "kw_ptr": "*bf16",
+      "q_ptr": "*bf16",
+      "qw_ptr": "*bf16",
+      "stride_cache_tok": "i32",
+      "stride_k_tok": "i32",
+      "stride_q_tok": "i32"
+    },
+    "site": "fused_qk_norm_rope_cached.py:16/_fused_qk_norm_rope_cached_kernel",
+    "source_sha256": "c514eca0b56e286f3901ed55480a533b7499b559cc23d72977d6bc93a0d0506f"
+  },
+  "30f9d06ca06f06c320da1b1e70fd3b08a4ef59d0c1885b7e342e2198db8f2505": {
+    "constants": {
+      "BLOCK_D": 256,
+      "MAX_BLOCKS": 4,
+      "eps": 1e-05
+    },
+    "family": "attn_res",
+    "function": "_attn_res_fwd_kernel",
+    "line": 34,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/attn_res.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "83f6c335f44087d229e038e5b0bcd842b145137f480316f5c51fb1e50e183ca1",
+      ".json": "798489554d7e47b4b6817f0b63af762980283ae44214c52861359a457eccdc86",
+      ".ttgir": "b1e0c94e140ee55ff9317391d4112083c18ca4c08dd9966a1235dfb0aa14c5f3",
+      ".ttir": "1f2bc60dad5ae06eecf427f8008d6fd00f66b85c53edbce85e95c11dc1d17e2f"
+    },
+    "signature": {
+      "Alpha_ptr": "*fp32",
+      "BLOCK_D": "constexpr",
+      "D": "i32",
+      "MAX_BLOCKS": "constexpr",
+      "Out_ptr": "*bf16",
+      "RSTD_ptr": "*fp32",
+      "V_ptr": "*bf16",
+      "W_norm_ptr": "*bf16",
+      "W_query_ptr": "*bf16",
+      "eps": "constexpr",
+      "n_blocks": "i32",
+      "n_tokens": "i32"
+    },
+    "site": "attn_res.py:34/_attn_res_fwd_kernel",
+    "source_sha256": "ad7a4bcc718de2021b8d9341766c76e68732854a9c3b2fac0211bffa977a27a0"
+  },
+  "35c88b769e0575ab187c4c0aa9b96ca92dc412822770bc156b956eb8738d050e": {
+    "constants": {
+      "BLOCK": 512,
+      "IS_P2": true
+    },
+    "family": "norm_except_dim",
+    "function": "_acc_inner_kernel",
+    "line": 27,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/norm_except_dim.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "653ef1b2a3d953bab6477459c1ba36ed4b8863072d8c70e067b1a1cda027adeb",
+      ".json": "e21d0129c45c4d58ec78d2ca7f3b6e1f8a34ea36164c9f3db51258d5935b6548",
+      ".ttgir": "550470d11222ebbc2e88f923567ca42d240d1a6f8845f6f5fd1e5980d01cfbde",
+      ".ttir": "9349c0cd4b3c154b29cc628512cb0f19afd0896ebf27537d458dd0d997ae4b85"
+    },
+    "signature": {
+      "BLOCK": "constexpr",
+      "D": "i32",
+      "IS_P2": "constexpr",
+      "POW": "fp32",
+      "chunk": "i32",
+      "inner": "i32",
+      "out_ptr": "*fp32",
+      "v_ptr": "*fp32"
+    },
+    "site": "norm_except_dim.py:27/_acc_inner_kernel",
+    "source_sha256": "479c815fa4364e5cde288c115989cbdb699270e2dc2a5a02ebf6b8641893e7a9"
+  },
+  "3bc5fc1ab3ea6e1208259df38cd5bb32bbefa59931115ebea3f0c128c4d735de": {
+    "constants": {
+      "BLOCK_SIZE": 512,
+      "inp_stride": 1,
+      "other_stride": 1
+    },
+    "family": "vdot",
+    "function": "dot_kernel",
+    "line": 134,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/vdot.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "67663f55865560dd5d81190420e3ba4c3f93cea611bf73ca4331c4d2230597a8",
+      ".json": "8d058820ff852b6bbcfda70a6343d84728cab56bfe0746e4007d562d7422b20c",
+      ".ttgir": "7422e7d6b3c072868ba58876d88ef72a806fc53443b4f225f6ee5b95c768de69",
+      ".ttir": "72ccfc6181fa2042bc78a8592019a01d4b1888abe0f56afb11387d5ca6813982"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "inp_ptr": "*fp32",
+      "inp_stride": "constexpr",
+      "n_elements": "i32",
+      "other_ptr": "*fp32",
+      "other_stride": "constexpr",
+      "out_ptr": "*fp32"
+    },
+    "site": "vdot.py:134/dot_kernel",
+    "source_sha256": "99b9af5e21c4d04b6269fcf3e928800f655af9f303b18b19fc2fe56289b42656"
+  },
+  "3c28038ca23afcafb82db1bb4a8d13301f81fbba7e762854b1591321247062f2": {
+    "constants": {
+      "BLOCK_N": 1024,
+      "L": 128,
+      "N": 4096,
+      "TEMPERATURE": 1.0
+    },
+    "family": "grpo_loss",
+    "function": "_selective_log_softmax_kernel",
+    "line": 25,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/grpo_loss.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "eb84e224dd14db1207a62a82506e5e5a8abd9a88f075284522f21ad429f2bbe9",
+      ".json": "127353d9477ec143d602bb5d09d66f6ef29c2c013e0c42e21b1e6849032ca9c7",
+      ".ttgir": "4244d0d653c5aa953342c172457d72c1cc4c09cd41098dd06a438c2e3b7da584",
+      ".ttir": "73bb5d137b93dd63b345cb92e80bea2fcdaecbb8e8dbfdc94b1c3cb1cee50344"
+    },
+    "signature": {
+      "BLOCK_N": "constexpr",
+      "INPUT_IDS": "*i64",
+      "L": "constexpr",
+      "LOGITS": "*bf16",
+      "LOG_P": "*fp32",
+      "LSE": "*fp32",
+      "MASK": "*i8",
+      "N": "constexpr",
+      "TEMPERATURE": "constexpr",
+      "stride_input_ids_b": "i32",
+      "stride_input_ids_l": "i32",
+      "stride_mask_b": "i32",
+      "stride_mask_l": "i32"
+    },
+    "site": "grpo_loss.py:25/_selective_log_softmax_kernel",
+    "source_sha256": "ddcdd76dd758c3179791465161bfe9080b649f2d82e61f01fee53de07300b945"
+  },
+  "3e7fcb7f3e34dda630897439bba3f759621ac1ab7db16aeb740c70c76bb280f8": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "softmax",
+    "function": "_softmax_single_block_backward_kernel",
+    "line": 64,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/softmax.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "7cf28f4e6a87da798811656fe5aa7d585f3f3e59d778bb6e20b4c26da2df35e9",
+      ".json": "4ab7d1fced6159c7f292706f753431cca4821e195fb898246e2d181c7831afe7",
+      ".ttgir": "ee3445dca9f20734271427d0b78da7e3fb8a20d00c56e32316e32dd14b7997ba",
+      ".ttir": "7364c1223d4cd65564cde1e22b4654f8592aeedf8e8a72220ecdd8bfe8fa369a"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "dx_ptr": "*bf16",
+      "dx_stride": "i32",
+      "dy_ptr": "*bf16",
+      "dy_stride": "i32",
+      "n_cols": "i32",
+      "y_ptr": "*bf16",
+      "y_stride": "i32"
+    },
+    "site": "softmax.py:64/_softmax_single_block_backward_kernel",
+    "source_sha256": "244839b2f900329f3a67b5771faae9b4ef7514d1c6fb83766ba0da0d26ba7bf9"
+  },
+  "43f936e8a56f4623cf745645c6f85a39d9eb09c44178b5d709c829a32d4dac37": {
+    "constants": {
+      "BLOCK_SIZE": 512,
+      "has_running_mean": true
+    },
+    "family": "batch_norm_update_stats",
+    "function": "batch_norm_update_stats_kernel",
+    "line": 32,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/batch_norm_update_stats.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "54e099dec0d8b311bf59ed62b99c00002ba47093560f454b6983d7567ae59437",
+      ".json": "8bc9727c574df5ef8cad9d2df1ca97fdaeedc336ce56eafd8e53064561c5124f",
+      ".ttgir": "39d747afbc523cbcbe4f60a72ce8ecba39caafd6ad39ff5eee221b0727d78e42",
+      ".ttir": "8c09c66c8a7e498bcbeecb2e1b6b0a4329ea4713f52c53732191915b0d345e9b"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "C": "i32",
+      "N": "i32",
+      "has_running_mean": "constexpr",
+      "input_ptr": "*fp16",
+      "momentum": "fp32",
+      "out_invstd_ptr": "*fp32",
+      "out_mean_ptr": "*fp32",
+      "running_mean_ptr": "*fp32",
+      "running_var_ptr": "*fp32",
+      "spatial": "i32"
+    },
+    "site": "batch_norm_update_stats.py:32/batch_norm_update_stats_kernel",
+    "source_sha256": "c9b593b2232f03444179f5e8600fc30c035b8215bf8cf570324fed79e5a1413b"
+  },
+  "44f1fd571f6a1984ac1ef2664c0ee70c5ef3eb2d1b428f8617ad94c71bb131ff": {
+    "constants": {
+      "BLOCK_K": 32,
+      "BLOCK_M": 64,
+      "BLOCK_N": 64
+    },
+    "family": "_native_multi_head_attention",
+    "function": "_out_projection_kernel",
+    "line": 354,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/_native_multi_head_attention.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "717b0785058382a097ac2c286abf5cd95da2a2666dcc56e64ca07a49954dd2af",
+      ".json": "8732bb763ee46ca0473bb763d5f2da8172f576c8c5e2ce35976e84619a9e81e7",
+      ".ttgir": "b70428026e8218bf09c8d9badc608cc61dff971ffabe9220667b4b2fe023a3ce",
+      ".ttir": "f5141c8d5570bc3b8013793047cdeac1ee9332c2ba55543f7becf16ddbb38465"
+    },
+    "signature": {
+      "BLOCK_K": "constexpr",
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "Bias": "*fp16",
+      "D": "i32",
+      "Input": "*fp16",
+      "M": "i32",
+      "Out": "*fp16",
+      "W": "*fp16"
+    },
+    "site": "_native_multi_head_attention.py:354/_out_projection_kernel",
+    "source_sha256": "7d6611b3e66826b43d4f300bbeb90a1c59caf54a390ce00d1a91db6165a3d6cd"
+  },
+  "57375d3fa9a13274c9eb5ad32835aecb5a83593f27d6803aa29fd238f4d73c48": {
+    "constants": {
+      "BLOCK_M": 16,
+      "BLOCK_N": 128
+    },
+    "family": "batch_norm_stats",
+    "function": "batch_norm_stats_kernel",
+    "line": 104,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/batch_norm_stats.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "342b787c8c5d0750b6d7a6e74a687482d887dc903cf4c9133c032c9224a5c12e",
+      ".json": "24993d559e0e9e54b77978cca9900024b2d7543dd965f7c7e6d7ce08b6b997fb",
+      ".ttgir": "f8fe3b2399914d77152fcb693f28add596f4d5fe373fa5565367f6cceadadbc9",
+      ".ttir": "503881140a7e781e95abf32325d50fd37eefa836676c4b30da16643aa2e62535"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "batch_dim": "i32",
+      "eps": "fp32",
+      "input_batch_stride": "i32",
+      "input_feat_stride": "i32",
+      "input_pointer": "*fp16",
+      "input_spatial_stride": "i32",
+      "invstd_pointer": "*fp32",
+      "mean_pointer": "*fp32",
+      "spatial_dim": "i32"
+    },
+    "site": "batch_norm_stats.py:104/batch_norm_stats_kernel",
+    "source_sha256": "f4a60b8ac8ebca790d175368c6f51b9f7b6cd316c12f15a6faad5bf792c5a2eb"
+  },
+  "5ddcd2f16f32582e81c736b41f2f37e85fd238fa9975ae25d98bff9516e34c29": {
+    "constants": {
+      "BLOCK_M": 16,
+      "BLOCK_N": 64,
+      "M": 256,
+      "N": 256
+    },
+    "family": "tril",
+    "function": "_tril_rows_kernel",
+    "line": 72,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/tril.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "d1e4208f4fff8614a502bbb00f746b98ac9e2e43385431d63a34ef651e0520fb",
+      ".json": "d087b6b6d61f71fc5d9c475e87204f16c02f795f1dcca874fd9e5bc5f728c365",
+      ".ttgir": "be1e5dde9ce7204ad81934bb66c33d710873bc9662d41e116300130572229b5d",
+      ".ttir": "15e396077d35a5014616db4f37553add4a92597c5d41ad5fe6d421c7f0ed0418"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "M": "constexpr",
+      "N": "constexpr",
+      "diag": "i32",
+      "in_ptr": "*fp32",
+      "out_ptr": "*fp32"
+    },
+    "site": "tril.py:72/_tril_rows_kernel",
+    "source_sha256": "875b800677fa88a6cb985ea062b9558c6701651a79f8f3f1cbd9e40ec92ae2be"
+  },
+  "5f3df1e1040197125fd1fba34c8d6c6575c5647abc1ab8296d6e78d0815f415e": {
+    "constants": {
+      "BLOCK_D": 128,
+      "BLOCK_G": 16
+    },
+    "family": "sparse_mla_dsv4_train",
+    "function": "_bwd_dkv_gather_kernel",
+    "line": 364,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/attention/sparse_mla_dsv4_train.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "09d876a8ca6be8e8a8fd1384a20d521b3ad03f1517d02f8973636ea570f1dfb4",
+      ".json": "768e209d5612f30527b08cabb03b0de792b7355876b8129a9f81d8e70e476fa0",
+      ".ttgir": "f67903c536ebef436f34128809550154f78b19073ac8c6bef4c32845689ac294",
+      ".ttir": "040ff1d0dd9744d21087836b5857e4b8b0bc6c6cf96af68807eae38043d972ad"
+    },
+    "signature": {
+      "BLOCK_D": "constexpr",
+      "BLOCK_G": "constexpr",
+      "dkv_ptr": "*fp32",
+      "dkv_stride_n": "i32",
+      "head_dim": "i32",
+      "interm_ptr": "*fp32",
+      "interm_stride_k": "i32",
+      "interm_stride_t": "i32",
+      "inv_data_ptr": "*i32",
+      "inv_ptr_ptr": "*i32",
+      "num_tokens": "i32",
+      "topk": "i32"
+    },
+    "site": "sparse_mla_dsv4_train.py:364/_bwd_dkv_gather_kernel",
+    "source_sha256": "56db3b46c58f8fb30912d4564189b214e2c9a37fa2138a155b45a4ce51b5c844"
+  },
+  "6736dd5aee43d2624aeb9c1c1380c003c85214c9780b51e1e67d340d0ec577ed": {
+    "constants": {
+      "BLOCK_M": 256
+    },
+    "family": "corrcoef",
+    "function": "_corrcoef_mean_kernel",
+    "line": 26,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/corrcoef.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "b49df72c1db555901af1b3304f8a0e5fe4e02d6703a244a95fcaaf0b034fda8e",
+      ".json": "719d78522a00cd50e113143f3802fc16bd9899173680cf34bc3242987e50d49c",
+      ".ttgir": "6af41b573107d24e08eca9c8349da31c261df536db406e9e8655026fe67ca74f",
+      ".ttir": "46fd53be04618650392c52af2b965f1eeffb6f43b627adc3cf4c9a79fce2190d"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "mean_ptr": "*fp32",
+      "n_cols": "i32",
+      "n_rows": "i32",
+      "stride_xm": "i32",
+      "stride_xn": "i32",
+      "x_ptr": "*fp32"
+    },
+    "site": "corrcoef.py:26/_corrcoef_mean_kernel",
+    "source_sha256": "1cffa914b2c2f9dd092854b765b47f809a3e4f42ef4082b3323c3593d7d75906"
+  },
+  "6b8bf4f560fc120a30ce56846cbc1786e601610e0776e9585fba7d57b328f167": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "softmax",
+    "function": "_softmax_kernel_online",
+    "line": 15,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/softmax.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "5ed896da7171120b9020194d6faf1857bfa259d969d6aaaa55c85adc862bb1fa",
+      ".json": "7957719b29f2df10e494d1210e410114e94b33d38cd128bf6b39bf826e5d4772",
+      ".ttgir": "9e5853729db5944c4cde9ff300e7733d320e967293f3009641dd271f798cff2b",
+      ".ttir": "e188411a9aba46e9ad66b8477b89d92d1895f77335c158314c084570b24ff4ab"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "input_ptr": "*bf16",
+      "input_row_stride": "i32",
+      "n_cols": "i32",
+      "output_ptr": "*bf16",
+      "output_row_stride": "i32"
+    },
+    "site": "softmax.py:15/_softmax_kernel_online",
+    "source_sha256": "9daf4b1f8375bff60b4002d53a900c0cbdb85314847168ef447f399be1aa067e"
+  },
+  "717f218470d444cb87d97c1926d93402d8093e93c6398d1d66c541b32269c679": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "cross_entropy",
+    "function": "_ce_grad_scale_kernel",
+    "line": 200,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/cross_entropy.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "0cffbbcb3a31f7d19e3610271e2a88d7f3e1dbc0e6df5424e535b22c706f28e1",
+      ".json": "2fd84fa86cb42b4eb582b8e518cf1f9bdb176132efd1ab5513ebe34203ac3601",
+      ".ttgir": "9d0c6f9f44a330b2269d06fffc28629c43f6babe2d310be92671125ac2ba44f1",
+      ".ttir": "95c6fc04086fca69a8405c6713b2b64ce0f2d37a30970e6cf003cdb530d10172"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "X_ptr": "*bf16",
+      "X_stride": "i32",
+      "grad_ptr": "*fp32",
+      "grad_stride": "i32",
+      "n_cols": "i32"
+    },
+    "site": "cross_entropy.py:200/_ce_grad_scale_kernel",
+    "source_sha256": "41a46e081bdb9918e1ce435d5632bcf4ea190f73100a5d85cdfc8550a9e3c8c7"
+  },
+  "75721e77e86e484329c8928f8c95adb2f8acf6d36116f2844cd4d333ef919cf8": {
+    "constants": {
+      "TRITON_BLOCK_SIZE": 256
+    },
+    "family": "sparse_attention_dsv4",
+    "function": "_compute_topk_lens_kernel",
+    "line": 68,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/attention/sparse_attention_dsv4.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "b6fce2f533b028e78ebcb9017740df6bc088d41a6942c14c99716f09e01e7bbb",
+      ".json": "99161fa8373da3b2acbf9c566110f35646b5ba6c06fb997493d82c8ae8349432",
+      ".ttgir": "8dd91bd82cadaadcfad6d8a83d115a834b9ffe83175a4d3709374ced2aed1b85",
+      ".ttir": "f64b60f0fef44dda2aa1e01edbfd68653bc8d3cf687fbd4638f90a6440a104ec"
+    },
+    "signature": {
+      "TRITON_BLOCK_SIZE": "constexpr",
+      "is_valid_token_ptr": "*i1",
+      "topk": "i32",
+      "topk_indices_ptr": "*i32",
+      "topk_indices_stride": "i32",
+      "topk_lens_ptr": "*i32"
+    },
+    "site": "sparse_attention_dsv4.py:68/_compute_topk_lens_kernel",
+    "source_sha256": "3463f35844d70fd7f6aa8362119ebf3d9519b11d20ea2528478b72aad194ff92"
+  },
+  "7bea5f5d15aa450ced1deb8f4836c15dfc5b97d0a5773cc890934e7b52bf0a10": {
+    "constants": {
+      "BLOCK_W": 128,
+      "align_corners": false
+    },
+    "family": "affine_grid_generator_backward",
+    "function": "_affine_grid_generator_backward_2d_kernel",
+    "line": 26,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/affine_grid_generator_backward.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "8302c94cf53dd7ce328f8d8dfd74dc44ad84177c775ef13c4d4ca217562e27c6",
+      ".json": "bc6ca68bd3d7871f0a054951bda46ef195700ce5774f9ef0062557d60a6a48d4",
+      ".ttgir": "0070c0a53648e6927224afee8debc84e9be08c070ce681f36065dcff63f65fec",
+      ".ttir": "1eb48eaf614e559ebf89b5330abeb9cb4f26101deb97eaae518632df7600cb17"
+    },
+    "signature": {
+      "BLOCK_W": "constexpr",
+      "H": "i32",
+      "N": "i32",
+      "W": "i32",
+      "align_corners": "constexpr",
+      "grad_output_ptr": "*fp32",
+      "grad_theta_ptr": "*fp32"
+    },
+    "site": "affine_grid_generator_backward.py:26/_affine_grid_generator_backward_2d_kernel",
+    "source_sha256": "7e452166a7b32eb45ef52fa10485cede4e1562e5f0ce26b2898a639d14e97f2a"
+  },
+  "7c3656b861252b6f07de5776b559cce0d6eac591b8ca255537d062b777e2d15a": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "nanmean",
+    "function": "nanmean_global_single_kernel",
+    "line": 87,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/nanmean.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "3bfb07eca708f508e834f3d1f8b5123b9096e10d532576ebaeae6a16163fa933",
+      ".json": "3570c42122f7332648fcfd3c49f45cb9a35387543085ec8cd01549ae0de6bf79",
+      ".ttgir": "d1b9a007594d0e124ddca64b348a60aae641136a3c383fe77e33090ba149e491",
+      ".ttir": "32e5114929b10ab3427fa55606fc171c20f636b183adc66c96c0ef7c9fe80a7f"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "M": "i32",
+      "inp": "*fp32",
+      "out": "*fp32"
+    },
+    "site": "nanmean.py:87/nanmean_global_single_kernel",
+    "source_sha256": "49b0fdc635fe97a25f02ae5bc1703168216dcaac61c31dd01c24af7f567045b2"
+  },
+  "7f1c53a7fd2205573ec29826fda8cb8e372fae3db5795bac89afb42779c91fc4": {
+    "constants": {
+      "BLOCK": 1024
+    },
+    "family": "argwhere",
+    "function": "argwhere_scan_kernel",
+    "line": 61,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/argwhere.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "a285f46699d9f26d39b3127b18ae446b319adff37a8e20ad1a48d00ce0eb73ef",
+      ".json": "b0ab8a3458f3dcacb43026b805daa103fa239622019f555073ca38fcdae01bfb",
+      ".ttgir": "7d0c5eeebcf2a60740de17b72532332a5b6883bfece23d6d2a2cef707082b4f0",
+      ".ttir": "92847037db57ae4dd75e6f97ccb16f398128db228d9d24c46577dd12b8144dc9"
+    },
+    "signature": {
+      "BLOCK": "constexpr",
+      "block_counts": "*i32",
+      "block_offsets": "*i32",
+      "num_blocks": "i32",
+      "total": "*i32"
+    },
+    "site": "argwhere.py:61/argwhere_scan_kernel",
+    "source_sha256": "3750295acd87a70aeedbb39869cc1729a98735242aa1c2f4c6293d79f2c48675"
+  },
+  "84fb78ef4b4697c3a647ec066f2533f3c247a59a9f04aa0cf5b203e7c369e578": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "ignore_index": -100
+    },
+    "family": "fused_ce_tvd",
+    "function": "_fused_ce_tvd_backward_kernel",
+    "line": 145,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/fused_ce_tvd.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "7523c818691d4220ec0e14daabc77d331b052af8d3b83ae79d2f3163a4d4a233",
+      ".json": "35197981b94e8aa0cc0ab84df92aa68e409ec96a5d531ea1c15f118a3548015a",
+      ".ttgir": "3e1818a14ac3bb6b97560aa2451063753c0dab5aeedf9b879e8357044d597f8b",
+      ".ttir": "4714c0117124c91105d411f46949128e2ebf0f9448ad87f05a9635b7f852af51"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "grad_ce_ptr": "*fp32",
+      "grad_student_ptr": "*bf16",
+      "grad_student_stride": "i32",
+      "grad_tvd_ptr": "*fp32",
+      "ignore_index": "constexpr",
+      "n_cols": "i32",
+      "sigma_ptr": "*fp32",
+      "student_lse_ptr": "*fp32",
+      "student_ptr": "*bf16",
+      "student_stride": "i32",
+      "target_ptr": "*i64",
+      "teacher_lse_ptr": "*fp32",
+      "teacher_ptr": "*bf16",
+      "teacher_stride": "i32"
+    },
+    "site": "fused_ce_tvd.py:145/_fused_ce_tvd_backward_kernel",
+    "source_sha256": "11e3e3539e485c300e4efca64ff58335b932a18617bcd653e128f84e3cff1d09"
+  },
+  "874f6d2998a8f29e4d85083d352de1bc22623083d6b816be45ec4e2d983805de": {
+    "constants": {
+      "BLOCK_R": 128,
+      "M": 256,
+      "N": 1,
+      "TALL": true
+    },
+    "family": "svd",
+    "function": "_rank1_svd_kernel",
+    "line": 2902,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/svd.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "f24eda3020f93046600ba2740a87fbcd1af48250c692d25ba9cde5f292d6ebec",
+      ".json": "3928e6836ec6f38afb3ef5daef87b4cb997b51a2976256b013ed64ca3dc100be",
+      ".ttgir": "af90ba92a57b4fb8002263e561fbbf246b3a34e5c522a144849189fbd19a68e9",
+      ".ttir": "d0d626d46be298a8fa469bdec5d944be8f93369f814c87f29185d1664100f234"
+    },
+    "signature": {
+      "A": "*fp32",
+      "BLOCK_R": "constexpr",
+      "M": "constexpr",
+      "N": "constexpr",
+      "S": "*fp32",
+      "TALL": "constexpr",
+      "U": "*fp32",
+      "V": "*fp32"
+    },
+    "site": "svd.py:2902/_rank1_svd_kernel",
+    "source_sha256": "91910f8242ec6fe2ab2225a68bebc3af29c40f2deda82f4df1cf5d1f81ffd1e3"
+  },
+  "87e5e524b4947a3bfb87070872451af426eda99e915ec32e50b88a698ac4c7b8": {
+    "constants": {
+      "BLOCK_SIZE": 256
+    },
+    "family": "trace",
+    "function": "trace_kernel",
+    "line": 29,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/trace.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "f1505271a5ad9657684be76730dbf368daca900b0b3f42c8b35f3401865739b3",
+      ".json": "d0448e7142f3e7164bfb0597e769a069b9e12cf664eaa14bae9b39f226f60fd7",
+      ".ttgir": "37395340decb6747bfdb87d3be489cc784f5e472a6393d67797bc1f346dfabff",
+      ".ttir": "bda9ae86eede0fcf46bb554cea6ae9107edf731cb42231858915da3a0f94d635"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "inp_ptr": "*fp32",
+      "num_diag": "i32",
+      "out_ptr": "*fp32",
+      "stride0": "i32",
+      "stride1": "i32"
+    },
+    "site": "trace.py:29/trace_kernel",
+    "source_sha256": "aeb2cf31218d98e79349cccf5f8540637a03b30b42d70986dba86e8933cdbb0e"
+  },
+  "9b63bb01ae3e13a0a31801678638590004fe57c08af1cbe50acf42da2260be53": {
+    "constants": {
+      "BLOCK_SIZE": 256
+    },
+    "family": "digamma_",
+    "function": "digamma_kernel",
+    "line": 107,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/digamma_.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "15d83cb034072d3db653f701f84a9e7919626ec4ae20e96ef32c960f276c7e6f",
+      ".json": "e884f40bba525f2d0dbccbd8bf36f1b09697820e8cd5f201beffb9ee9185e933",
+      ".ttgir": "338b8ffd43bc34b416602431e78125749eec087bda94054959fa01f58ed5f976",
+      ".ttir": "da2491ea2992b49bbe352b11301dfd1715349eb09f49249b9d47dee04d1c9542"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "n_elements": "i32",
+      "output_ptr": "*fp32",
+      "x_ptr": "*fp32"
+    },
+    "site": "digamma_.py:107/digamma_kernel",
+    "source_sha256": "cd1282e7938ad603323603e435a4e425e0b894077190c4a9a156d1bfe5f862b1"
+  },
+  "9beb53b9f4c2f39515f11bb4ff12aec4ddbf88aa5d8f64acc2074dfcef123fc6": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "HAS_LABEL_SMOOTHING": false
+    },
+    "family": "vocab_parallel_cross_entropy",
+    "function": "liger_vocab_parallel_ce_forward_kernel",
+    "line": 56,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/vocab_parallel_cross_entropy.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "b5dad69a55ba9a197a8fe7a18144d877bb49716501f112d6398e495957b57450",
+      ".json": "593c5af3401197bc07da10c04899f0207641bce39d99b31a9e92e851f78ffb8b",
+      ".ttgir": "04512c28fc51437a12c3adf1545bbac871c35ef521453e32da8d2f30a7429b39",
+      ".ttir": "cf97eff264af09cdef67160ad784e301aa7dd64fb5ee56bdd8d884ea35082e95"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "EXP_ptr": "*fp32",
+      "EXP_stride": "i32",
+      "HAS_LABEL_SMOOTHING": "constexpr",
+      "X_ptr": "*bf16",
+      "X_stride": "i32",
+      "Y_ptr": "*i64",
+      "ignore_index": "i32",
+      "logits_max_ptr": "*fp32",
+      "n_cols": "i32",
+      "pred_ptr": "*fp32",
+      "sum_exp_ptr": "*fp32",
+      "vocab_start": "i32"
+    },
+    "site": "vocab_parallel_cross_entropy.py:56/liger_vocab_parallel_ce_forward_kernel",
+    "source_sha256": "4a68cf7e8478764854d27eb140efe12d3afd110cad78f43647b8a7ec06e9bfb8"
+  },
+  "9e939778f54781b49475bbee81b227f8e6caf832e2ed8b9ea96d1ca451cec7c4": {
+    "constants": {
+      "BLOCK_DIM": 64,
+      "BLOCK_N2": 16
+    },
+    "family": "cdist",
+    "function": "_cdist_backward_kernel",
+    "line": 202,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/cdist.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "642d0cd75ef5ea637c819962ed40136679edd9577d349150aafc288338ccd690",
+      ".json": "1d86d2d817d6eef84fe4cc91a02aa5535e1f3cb26b6a91ae63bb4f1aed6f84ce",
+      ".ttgir": "d05c32fee114ff6591229dd950139d60f35451ba78f72f055dd62d3bba83636f",
+      ".ttir": "ecc9e6ec1f90d88ea5880a1d587e81328c6bad5f688da6bc23ca73289d1eaedf"
+    },
+    "signature": {
+      "BLOCK_DIM": "constexpr",
+      "BLOCK_N2": "constexpr",
+      "batch_size": "i32",
+      "cdist_ptr": "*fp32",
+      "dim": "i32",
+      "grad_ptr": "*fp32",
+      "grad_x1_ptr": "*fp32",
+      "n1": "i32",
+      "n2": "i32",
+      "p": "fp32",
+      "x1_ptr": "*fp32",
+      "x2_ptr": "*fp32"
+    },
+    "site": "cdist.py:202/_cdist_backward_kernel",
+    "source_sha256": "1884cec916c9178485a4512ae0d5146b11bb703523cb35524c3ab9b7ca8ca389"
+  },
+  "9ee98c794274d283d89958f8b0c8d6e1f230e91afa0ddae19a8c99e352097f84": {
+    "constants": {
+      "BLOCK_SIZE_M": 32,
+      "BLOCK_SIZE_N": 32
+    },
+    "family": "norm",
+    "function": "_layernorm_bwd_dwdb_triton_v2",
+    "line": 852,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/normalization/norm.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "305ee3b2f3e0c1c155fcd493dce99c0384f4afbde719b2191246ef7d0c8b7ca7",
+      ".json": "4992d92958eb634fc47c9c451a4483182476d56bd98ceeb54de88736971861ed",
+      ".ttgir": "a442855b22a93abd0778617192bb391947e9800a5e1396e21fd20e438f318093",
+      ".ttir": "90cbe772236c3a4b26c75d05542c418b47457bb3c00c238915fcab95465de19b"
+    },
+    "signature": {
+      "BLOCK_SIZE_M": "constexpr",
+      "BLOCK_SIZE_N": "constexpr",
+      "DY": "*bf16",
+      "FINAL_DB": "*fp32",
+      "FINAL_DW": "*fp32",
+      "M": "i32",
+      "Mean": "*fp32",
+      "N": "i32",
+      "Rstd": "*fp32",
+      "X": "*bf16",
+      "stride": "i32"
+    },
+    "site": "norm.py:852/_layernorm_bwd_dwdb_triton_v2",
+    "source_sha256": "173e0c95b2660a57bc58c4146b1c3fbdb9745d080012304be57938ce671b4cde"
+  },
+  "a112b53c420441d20dfb7a179b75195a8b16ad57d5ffb64a2a4c1745aed901ff": {
+    "constants": {
+      "BLOCK_H": 64,
+      "BLOCK_M": 16,
+      "HAS_SCALES": true,
+      "N_ROW_SPLITS": 4
+    },
+    "family": "grouped_dbias_dscales",
+    "function": "_grouped_dbias_kernel",
+    "line": 12,
+    "package": "TransformerEngine",
+    "path": "transformer_engine/common/triton/grouped_dbias_dscales.py",
+    "repository": "NVIDIA/TransformerEngine",
+    "revision": "c1c2d4d2fa008386f247c2fec56a998e27134e0a",
+    "sha256": {
+      ".cubin": "9ec8ac6655663b5c404d76270dadb943d370902b417335e51563befa746b710c",
+      ".json": "144efa9ccb7ad719c58cad0fb88f4a6d5ecc9575e90bd6257b422acc19c842ac",
+      ".ttgir": "e84d1d04af98b789dc598c5d901682c2f8d31e0f3b3e22cc4d63aeae13718d7a",
+      ".ttir": "9a8412401c5e0f24505a332fb4428ef5a54e3b721d790cd71248f3d283b3ec64"
+    },
+    "signature": {
+      "BLOCK_H": "constexpr",
+      "BLOCK_M": "constexpr",
+      "HAS_SCALES": "constexpr",
+      "N_ROW_SPLITS": "constexpr",
+      "bias_ptr": "*bf16",
+      "dbias_ptr": "*fp32",
+      "dscales_ptr": "*fp32",
+      "dy_ptr": "*bf16",
+      "hidden": "i32",
+      "offsets_ptr": "*i32",
+      "scales_ptr": "*fp32"
+    },
+    "site": "grouped_dbias_dscales.py:12/_grouped_dbias_kernel",
+    "source_sha256": "e3ac4bb49104f02141d01d199a0ff88e17fd9d606992db4d732433020baf7a76"
+  },
+  "a383d3b06407184540a72405bc8009b182bd10a13c8aaed79183340b5edf6c91": {
+    "constants": {
+      "BLOCK_SIZE": 512,
+      "rows_per_program": 4
+    },
+    "family": "poly_norm",
+    "function": "_poly_norm_backward_kernel",
+    "line": 102,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/poly_norm.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "0d8bb2487a2532b04e6565bfa9133b5344781217ef3079b184da6f5f5cef0c49",
+      ".json": "d3dfce0fdac5337c856c2e153b2dd989598a328416256393e7e1332f33c89678",
+      ".ttgir": "68287039432a217660b05cade4edabe173c36b19b99ba259c308a4c448ddc4f4",
+      ".ttir": "d569ee4d221f6e78d45de8b9db6899903577812d738a24eeea1523905f394d21"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "RSTD_ptr": "*fp32",
+      "RSTD_row_stride": "i32",
+      "W_ptr": "*bf16",
+      "X_ptr": "*bf16",
+      "X_row_stride": "i32",
+      "dB_ptr": "*bf16",
+      "dW_ptr": "*fp32",
+      "dW_row_stride": "i32",
+      "dX_ptr": "*bf16",
+      "dX_row_stride": "i32",
+      "dY_ptr": "*bf16",
+      "dY_row_stride": "i32",
+      "n_cols": "i32",
+      "n_rows": "i32",
+      "rows_per_program": "constexpr"
+    },
+    "site": "poly_norm.py:102/_poly_norm_backward_kernel",
+    "source_sha256": "69fea6dfb29b06ed95a04bd1da6b6571c45215a22c8e91e426bbb7c3c510f71a"
+  },
+  "ac54bee0db7d92c1ab503caa625e4badb86a4219561de0d603da82f0e071638c": {
+    "constants": {
+      "BLOCK_N": 256,
+      "EVEN_N": false
+    },
+    "family": "reduce",
+    "function": "_scatter_grouped",
+    "line": 23,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/moe/reduce.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "948e08dcc2814beb5214a430513b450fd43a66186ef5f050e3f10d8a8d2942be",
+      ".json": "e896fa1c5251828df575a2101ee873e83dc133514ad8a3aed1fe262a7b908593",
+      ".ttgir": "7f4d7fe120070857ac6cee242f98e4e19197ce4830e51391f2bb06a38681fda8",
+      ".ttir": "fdd0e00b3456402af188f8fe510fdfd052176e2733b36e9cbabd11d13cbf5ac3"
+    },
+    "signature": {
+      "B": "i32",
+      "BLOCK_N": "constexpr",
+      "DstRow": "*i32",
+      "EVEN_N": "constexpr",
+      "M": "i32",
+      "N": "i32",
+      "Out": "*bf16",
+      "X": "*bf16",
+      "num_blocks": "i32",
+      "stride_om": "u64",
+      "stride_on": "i32",
+      "stride_xb": "u64",
+      "stride_xm": "u64",
+      "stride_xn": "i32"
+    },
+    "site": "reduce.py:23/_scatter_grouped",
+    "source_sha256": "d7e01e59585e719f93537e73b75739dddf8c515163709500940a9c41bc1f959a"
+  },
+  "acfc21b71b2beeb944adae61cc2d68022adb73aaec93e176e162da0ba764dc79": {
+    "constants": {
+      "BLOCK_M": 16,
+      "BLOCK_N": 128
+    },
+    "family": "one_hot",
+    "function": "one_hot_kernel",
+    "line": 25,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/one_hot.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "2f0a9e0a943c15bf6402ed660b51811ace5f80dfed9559b8544712f2aeaa217a",
+      ".json": "6da115beb197039106dd56b493bd6b4a680b6777a8a635874ca80fd8a3b49e9f",
+      ".ttgir": "8c8c2aae1d7ad5f4e4b2c81c84220e33ac0e26892753ed2733ce79f11b0a75c5",
+      ".ttir": "7dbf68c4e4eb8d0079cad8e6f0ddc4e99d97727efc08edd628dc144d63c4b76f"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "index_ptr": "*i64",
+      "num_classes": "i32",
+      "numel": "i32",
+      "out_ptr": "*i32"
+    },
+    "site": "one_hot.py:25/one_hot_kernel",
+    "source_sha256": "20e88ab2c0233eabb2e3b6fd44fb2679b4750ef0f2ae9af2d893864b42ba51b4"
+  },
+  "ad6d0694c04c5ddbce64ebc8db3f405447e76997ed8f24d907bad4421c50a1a6": {
+    "constants": {
+      "BLOCK_D": 128,
+      "NUM_BLOCKS": 128
+    },
+    "family": "_embedding_bag_per_sample_weights_backward",
+    "function": "_embedding_bag_per_sample_weights_backward_kernel",
+    "line": 15,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/_embedding_bag_per_sample_weights_backward.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "f85cd309da5fa169fc5b29786269722ec98fec2b41856e2081ab4059df4ba6a2",
+      ".json": "6b5fde07ae3a03c5fa0debe0545a65f50f2e6907161ffb9cd3ee02ce0c1c05e3",
+      ".ttgir": "4e70e8feffd928668f0a95b421b3c76d013cf9d52ce441822d5074862616e84b",
+      ".ttir": "cdc0c0db979021bb9663c581e0d0197973ca5344ec0d84e2dd76c317ab24efeb"
+    },
+    "signature": {
+      "BLOCK_D": "constexpr",
+      "NUM_BLOCKS": "constexpr",
+      "embedding_dim": "i32",
+      "grad_ptr": "*fp16",
+      "indices_ptr": "*i64",
+      "num_samples": "i32",
+      "offset2bag_ptr": "*i64",
+      "output_ptr": "*fp16",
+      "stride_grad": "i32",
+      "stride_weight": "i32",
+      "weight_ptr": "*fp16"
+    },
+    "site": "_embedding_bag_per_sample_weights_backward.py:15/_embedding_bag_per_sample_weights_backward_kernel",
+    "source_sha256": "b911a6a9f8b5cdc420dfaadee84730c1aa5fd4694f15bc83812933325113f427"
+  },
+  "bfc0c7b22b43566112a610dad21245faddfc52ecb9386e05939dbfaffe0a17b6": {
+    "constants": {
+      "BLOCK": 1024
+    },
+    "family": "choose_qparams_optimized",
+    "function": "_minmax_kernel",
+    "line": 165,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/choose_qparams_optimized.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "b59d7b40325884861200aacaad79e5e0691ddbb9023391ca1b5b273968859047",
+      ".json": "e6b354afd1ce5d613ca57c89c5c5c19c4f5f177ae399af2b2052d0c225dfc214",
+      ".ttgir": "5b65f038d12303c10ea25b10c83eca136dff6f393be15f489e5bf39e5c71622a",
+      ".ttir": "d626a2a9e5ff3a40661a3c5c3bc66aa1241f9a1a196bf36605006975b89c6247"
+    },
+    "signature": {
+      "BLOCK": "constexpr",
+      "numel": "i32",
+      "out_ptr": "*fp32",
+      "x_ptr": "*fp32"
+    },
+    "site": "choose_qparams_optimized.py:165/_minmax_kernel",
+    "source_sha256": "b4b0259084900f424a547391bcbef45a71abd31063db902e860988b68789f865"
+  },
+  "c309bb4d159ab90bb9067e8cab255ee4115e41717252e8f451e7801f5b55b7ab": {
+    "constants": {
+      "BLOCK_K": 32,
+      "BLOCK_M": 64,
+      "BLOCK_N": 64,
+      "C_pad": 128,
+      "GROUP_SIZE_M": 8,
+      "K_out": 128,
+      "T": 128
+    },
+    "family": "conv_3x3_winograd_f4x3",
+    "function": "_winograd_f4x3_batched_gemm_kernel",
+    "line": 175,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/conv/conv_3x3_winograd_f4x3.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "a96872552ffdcf028c6043cb7475845c93175c2bb7e8dba869ea63a7f070ada8",
+      ".json": "7ec580f5fab38acbea67b3ff6f02f67f82deda2efcee42e7f9df0be355f2cf7a",
+      ".ttgir": "87c1a1a9a785584f31ce8ea1782225de77897217390eefbbfdc913426a556c23",
+      ".ttir": "90e7b49bcde0bd21aced1719c95c9d19e77fa0881528a94b0565cb2dceb04825"
+    },
+    "signature": {
+      "BLOCK_K": "constexpr",
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "C_pad": "constexpr",
+      "GROUP_SIZE_M": "constexpr",
+      "K_out": "constexpr",
+      "M_out": "*fp32",
+      "T": "constexpr",
+      "U": "*fp16",
+      "V": "*fp16"
+    },
+    "site": "conv_3x3_winograd_f4x3.py:175/_winograd_f4x3_batched_gemm_kernel",
+    "source_sha256": "6b63226b8fa1fae52715a6e5f1dfeaccdd8b251ca61013795b43c5950e1333cc"
+  },
+  "c394de3cc5558ffa48f9a85a760e86cc1c7c8e0f71391b270359b8e81b0404b6": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "cross_entropy",
+    "function": "_ce_local_softmax_stats_kernel",
+    "line": 37,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/cross_entropy.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "929aa949c634ee0ad78909b7fe3d8b5764a7c50a7e72c51bd70eae0072517d72",
+      ".json": "d3f87db1b963e0c4cbc704b42edb9dd9dc47e1644aef46696b97a56c3bb1b34e",
+      ".ttgir": "8671156844047e411896f0ffe0a39aeae9baf4d9ce7ab3339747ecb1a4727efd",
+      ".ttir": "efcda983feb45aab6e77bd32c673837e615c957f9861fa2bd5f53984b6eae9a2"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "X_ptr": "*bf16",
+      "X_stride": "i32",
+      "Y_ptr": "*i64",
+      "Y_stride": "i32",
+      "m_d_Xy_ptr": "*fp32",
+      "m_d_Xy_stride": "i32",
+      "n_cols": "i32",
+      "rank": "i32"
+    },
+    "site": "cross_entropy.py:37/_ce_local_softmax_stats_kernel",
+    "source_sha256": "41a46e081bdb9918e1ce435d5632bcf4ea190f73100a5d85cdfc8550a9e3c8c7"
+  },
+  "c909805384adce5fbdfbea835d119beec7173b944ce61868e3ee8ba9f26389f0": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "USE_BLOCKED": true
+    },
+    "family": "rmsnorm",
+    "function": "_rms_norm_kernel",
+    "line": 55,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/normalization/rmsnorm.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "11fb99a1752efd7075e81c8468e5b12f1fbf8b4d8d6bf4f0a16debabe10f4d2a",
+      ".json": "416c87bdf5aaf155cec3c9e229e51a164c641137a7291289b5cbae92eeb74bbf",
+      ".ttgir": "1299951719148f72c0f1f4f764fb755eb00057d271a081726573285bae59b5a4",
+      ".ttir": "b39ce041d02e134b674bf3706d12ede82b24c99304a270f7ae784f1358d6cbae"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "USE_BLOCKED": "constexpr",
+      "epsilon": "fp32",
+      "g_ptr": "*bf16",
+      "input_ptr": "*bf16",
+      "input_row_stride": "i32",
+      "n_cols": "i32",
+      "n_rows": "i32",
+      "output_ptr": "*bf16",
+      "output_row_stride": "i32",
+      "rsigma_ptr": "*fp32"
+    },
+    "site": "rmsnorm.py:55/_rms_norm_kernel",
+    "source_sha256": "acfe1840a6ae0e0ff38d5f50fde8aeec6e63ad2b04d8e0e962207903c79194db"
+  },
+  "cccd764dfdc8e7349cbb997fbfba0e6d861f4b6db6555b96388549e2d205796d": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "softmax",
+    "function": "_softmax_single_block_forward_kernel",
+    "line": 12,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/softmax.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "dbd2254291955451b56bf157f4e17bb593274e53ba16f1b187def75e31ed3b52",
+      ".json": "b0ba3323285aeea75f8fb5a7b2fa0ce54b67257db75e936d3a5cdadc9e580a70",
+      ".ttgir": "21a903efdb57d84dba0f3bac7c51e4a6b49d648fc6154c5ebb9cf5039ac287b9",
+      ".ttir": "2c0321cab60725606b676cd033d53da35832307e7d38f266cc64d0c2909fa83d"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "X_ptr": "*bf16",
+      "X_row_stride": "i32",
+      "Y_ptr": "*bf16",
+      "Y_row_stride": "i32",
+      "n_cols": "i32"
+    },
+    "site": "softmax.py:12/_softmax_single_block_forward_kernel",
+    "source_sha256": "244839b2f900329f3a67b5771faae9b4ef7514d1c6fb83766ba0da0d26ba7bf9"
+  },
+  "dd6dbf415a5bb58014c636151de29dd94be9576569d8e468e7b587245d334405": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "HAS_LABEL_SMOOTHING": false
+    },
+    "family": "vocab_parallel_cross_entropy",
+    "function": "liger_vocab_parallel_ce_backward_kernel",
+    "line": 122,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/vocab_parallel_cross_entropy.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "e2869577c9d65df37e95b322b9641a8e14c12b7f56fef3cb0ef69e240f75e9a4",
+      ".json": "da316b95ca661bacbe778a06c907d8c806c9637e9f6f46eb8e47053ce4e6136e",
+      ".ttgir": "918434350a8eb003e449ce94f1f275406452514bb5d9bb042131b6dbe029b336",
+      ".ttir": "ff8de196bfad95aabc9d8fee838451f1cce202b119639efbe0ea0c31026eb4dc"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "EXP_ptr": "*fp32",
+      "EXP_stride": "i32",
+      "HAS_LABEL_SMOOTHING": "constexpr",
+      "Y_ptr": "*i64",
+      "alpha_eff": "fp32",
+      "eps_eff": "fp32",
+      "grad_out_ptr": "*fp32",
+      "ignore_index": "i32",
+      "n_cols": "i32",
+      "sum_exp_ptr": "*fp32",
+      "vocab_start": "i32"
+    },
+    "site": "vocab_parallel_cross_entropy.py:122/liger_vocab_parallel_ce_backward_kernel",
+    "source_sha256": "4a68cf7e8478764854d27eb140efe12d3afd110cad78f43647b8a7ec06e9bfb8"
+  },
+  "e14c8bbcb6b93068c177f9ecfc38e4aebff62b0044894fca27da29cd053dc263": {
+    "constants": {
+      "BLOCK_SIZE": 64,
+      "head_dim_half": 64,
+      "n_k_heads": 4,
+      "n_q_heads": 16
+    },
+    "family": "llama4_rope",
+    "function": "_llama4_rope_kernel",
+    "line": 20,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/llama4_rope.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "2cc59ff278bb59784cb3529b4b8f225853fbc84bfc81ecb865f92e3615df9df0",
+      ".json": "1d0c0701bf61fe117e2f73671073c208e420a99662cc77009cb5a66a25a4274b",
+      ".ttgir": "a0d32079d71e3bd6c975a0b9b331666a46efed6027742aa0078430f2c548424c",
+      ".ttir": "57846be751b8383860c743d9d7f01f632c88e2d8e25461730adb4e94fc88b585"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "batch_size": "i32",
+      "freqs_complex_ptr": "*fp32",
+      "freqs_row_stride": "i32",
+      "head_dim_half": "constexpr",
+      "imag_sign": "fp32",
+      "k_head_stride": "i32",
+      "k_ptr": "*bf16",
+      "k_row_stride": "i32",
+      "n_k_heads": "constexpr",
+      "n_q_heads": "constexpr",
+      "q_head_stride": "i32",
+      "q_ptr": "*bf16",
+      "q_row_stride": "i32",
+      "seq_len": "i32"
+    },
+    "site": "llama4_rope.py:20/_llama4_rope_kernel",
+    "source_sha256": "263576853c98d5f164faba2bb22a45f69721ee2102a9338f677a548fab1ced5b"
+  },
+  "e3bfb510746a22e112ebddaaf3da0ff96355d62200603b73df9892f44a6d6e85": {
+    "constants": {
+      "BLOCK_SIZE_M": 32,
+      "BLOCK_SIZE_N": 32
+    },
+    "family": "rmsnorm",
+    "function": "_rmsnorm_bwd_dg_reduce_triton",
+    "line": 977,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/normalization/rmsnorm.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "843527c8257bbe8ac995d15b1e579ad36dd2cce3444a4650ece2f1cc7b75c005",
+      ".json": "f28152457c600811015053f2ca5bc14fee7487465e89e28b49ebf262debdd049",
+      ".ttgir": "c9f0545b1a55eb97befba4fbee5f140bd8f5b0145e65f6f4302e13c8ce27f278",
+      ".ttir": "1f52a54f34083eb4b971d47e5370abe0337e42fa16edc294801cf54701486d56"
+    },
+    "signature": {
+      "BLOCK_SIZE_M": "constexpr",
+      "BLOCK_SIZE_N": "constexpr",
+      "dg_in_ptr": "*fp32",
+      "dg_in_stride": "i32",
+      "dg_out_ptr": "*fp32",
+      "n_cols": "i32",
+      "n_rows": "i32"
+    },
+    "site": "rmsnorm.py:977/_rmsnorm_bwd_dg_reduce_triton",
+    "source_sha256": "acfe1840a6ae0e0ff38d5f50fde8aeec6e63ad2b04d8e0e962207903c79194db"
+  },
+  "e94bb1f07ef8e04a85eb6cfa50809e79fb773098a45d9ecfd2ad8fe85b035406": {
+    "constants": {
+      "BLOCK_M": 128
+    },
+    "family": "geqrf",
+    "function": "_geqrf_panel_factor_kernel",
+    "line": 96,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/geqrf.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "d57391a94bb880a2a955c097fc006f2fc65765e49de70bf3772f29ee0ac69f32",
+      ".json": "7727c1d8dacb96890cfc8771bce706ba88d0f99fcb053c95d71f1b9e5e187df8",
+      ".ttgir": "7dd1795486bfa34cb4354a53deaaac8cd901e119abfc1e57088941b78a67fa2f",
+      ".ttir": "17370291e9daed7c350e187ec84abb41093034c5a85c8716524c6a96048a3d69"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "j0": "i32",
+      "jend": "i32",
+      "k": "i32",
+      "m": "i32",
+      "sWb": "i32",
+      "tau_ptr": "*fp32",
+      "w_ptr": "*fp32"
+    },
+    "site": "geqrf.py:96/_geqrf_panel_factor_kernel",
+    "source_sha256": "8846d11f07b18ff3be733b686969f97993a8ed3ce73da83ced290ab6cc84bf81"
+  },
+  "efd9417e1867025224a2d259f6067420431f4a1e3deb7c476d7a748aa8741fa1": {
+    "constants": {
+      "BLOCK_I": 64,
+      "BLOCK_TK": 16,
+      "CONCAT_LAYOUT": false,
+      "E": 8,
+      "I": 512
+    },
+    "family": "backward",
+    "function": "db1_kernel",
+    "line": 98,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/moe/sonicmoe/backward.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "d1594059602109819d2780813a1b131f6713a2e352c42b99b9253d6135d2c1b2",
+      ".json": "262256dd17f67df50c14c1a50774635087043bf7d44ce1fad575594470d9225b",
+      ".ttgir": "41cef1da069337385fb323bc9755775a6de89ec1404023a9cba9222cdc6390df",
+      ".ttir": "83c1c002ef82b1a046c64ff66462f9dd98273c80ee0766699dc12feb399fee9f"
+    },
+    "signature": {
+      "BLOCK_I": "constexpr",
+      "BLOCK_TK": "constexpr",
+      "CONCAT_LAYOUT": "constexpr",
+      "E": "constexpr",
+      "I": "constexpr",
+      "db1_ptr": "*fp32",
+      "dh_ptr": "*bf16",
+      "expert_offset_ptr": "*i32"
+    },
+    "site": "backward.py:98/db1_kernel",
+    "source_sha256": "08c4ed9ed01effc73f508e5ccf10dea8684d2e360d7135c40b3a30a65b23514d"
+  },
+  "f0320042130d41c0a8245e71fb256e1dc3d8807fd4cc9fdda2e0f2f5bc5f43bb": {
+    "constants": {
+      "BLOCK_SIZE": 1024
+    },
+    "family": "norm",
+    "function": "_layernorm_kernel",
+    "line": 39,
+    "package": "AITER",
+    "path": "aiter/ops/triton/_triton_kernels/normalization/norm.py",
+    "repository": "ROCm/aiter",
+    "revision": "ef0a5a26b8cb38ea1308f827985e36cde964a6ab",
+    "sha256": {
+      ".cubin": "8d80c2c3029fb39b7844bb21e0a1dba6848e58fa3986dc863d0c1fc35264c73e",
+      ".json": "e96fe94489a536887f3bf56d7596579725cff2d799ec9bdd29c99161a06e494f",
+      ".ttgir": "47f9a8b27080046316730f4d138222fb4cbe5fa47077cc7fb67fc475afac23c8",
+      ".ttir": "3debd33c33ce41743fd142e1fa5a59e699f3b9b806273f467dba290ed4b92bcf"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "b_ptr": "*bf16",
+      "eps": "fp32",
+      "mean_ptr": "*fp32",
+      "n_cols": "i32",
+      "n_rows": "i32",
+      "rstd_ptr": "*fp32",
+      "w_ptr": "*bf16",
+      "x_ptr": "*bf16",
+      "x_row_stride": "i32",
+      "y_ptr": "*bf16",
+      "y_row_stride": "i32"
+    },
+    "site": "norm.py:39/_layernorm_kernel",
+    "source_sha256": "173e0c95b2660a57bc58c4146b1c3fbdb9745d080012304be57938ce671b4cde"
+  },
+  "f661dd0204371c9a4dd1f61590e4d43e27f79d04c3cb07d581cad6b275b7dd57": {
+    "constants": {
+      "BLOCK_M": 64,
+      "BLOCK_N": 16
+    },
+    "family": "corrcoef",
+    "function": "_corrcoef_cov_kernel",
+    "line": 43,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/corrcoef.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "045ea2ec14b1deabe04fc0342d7246809dc0c51a9973986442757738cdcbde1c",
+      ".json": "4d142d1c861e1ae43e1f6240378be707fd47251b765df21c6303a75e0198863b",
+      ".ttgir": "cc23c25d47320aecaf3863308d2f3a13198376735f304269d9186c8006378460",
+      ".ttir": "303604ab9160b1c952fdd8244b14bca0eb37693e9cfc22568dc4093d75272007"
+    },
+    "signature": {
+      "BLOCK_M": "constexpr",
+      "BLOCK_N": "constexpr",
+      "c_ptr": "*fp32",
+      "mean_ptr": "*fp32",
+      "n_cols": "i32",
+      "n_rows": "i32",
+      "stride_cm": "i32",
+      "stride_cn": "i32",
+      "stride_xm": "i32",
+      "stride_xn": "i32",
+      "x_ptr": "*fp32"
+    },
+    "site": "corrcoef.py:43/_corrcoef_cov_kernel",
+    "source_sha256": "1cffa914b2c2f9dd092854b765b47f809a3e4f42ef4082b3323c3593d7d75906"
+  },
+  "f6fe5f568e844090b4fbd7dfb492c1e1772876c0d0fb54e45a67d4ffd84eb395": {
+    "constants": {
+      "BLOCK_SIZE": 1024,
+      "ignore_index": -100
+    },
+    "family": "fused_ce_tvd",
+    "function": "_fused_ce_tvd_forward_kernel",
+    "line": 44,
+    "package": "Liger",
+    "path": "src/liger_kernel/ops/fused_ce_tvd.py",
+    "repository": "linkedin/Liger-Kernel",
+    "revision": "e44de705ecc9b43eb33aa35ad10ee9d59a054c3b",
+    "sha256": {
+      ".cubin": "47ca56cbce7b4e810a4b8d3eacaee40afbe8355073ff2e65a99fdded36d74bf8",
+      ".json": "25e04c5e6b75ef1bb00359b38cdd8c89bfea7ef505e45346f5240f7234ab92f4",
+      ".ttgir": "09e23a5ee713c66381deb7339fa08b63741e562bcd12c34f2a7c9e07446a7587",
+      ".ttir": "34979984ef352a1c8b3d644c379de29beeba47e8edf77cd0b6ad218e7116a05e"
+    },
+    "signature": {
+      "BLOCK_SIZE": "constexpr",
+      "ce_ptr": "*fp32",
+      "ignore_index": "constexpr",
+      "n_cols": "i32",
+      "sigma_ptr": "*fp32",
+      "student_lse_ptr": "*fp32",
+      "student_ptr": "*bf16",
+      "student_stride": "i32",
+      "target_ptr": "*i64",
+      "teacher_lse_ptr": "*fp32",
+      "teacher_ptr": "*bf16",
+      "teacher_stride": "i32",
+      "tvd_ptr": "*fp32"
+    },
+    "site": "fused_ce_tvd.py:44/_fused_ce_tvd_forward_kernel",
+    "source_sha256": "11e3e3539e485c300e4efca64ff58335b932a18617bcd653e128f84e3cff1d09"
+  },
+  "fbdd201ea29b3daf362f2caea727816ccc6a14712fd39353a6953f1378fa89fe": {
+    "constants": {
+      "BLOCK_C": 128,
+      "HAS_WEIGHT": true,
+      "P": 2,
+      "USE_DEVICE_ASSERT": false
+    },
+    "family": "multi_margin_loss",
+    "function": "_multi_margin_loss_kernel",
+    "line": 84,
+    "package": "FlagGems",
+    "path": "src/flag_gems/ops/multi_margin_loss.py",
+    "repository": "flagos-ai/FlagGems",
+    "revision": "3f1f896fd90f5db42d167d64fcb9691326071bc2",
+    "sha256": {
+      ".cubin": "3c7571464272cbde0f444542f68eaf5c33e03754605feb00902ce9f342d76f42",
+      ".json": "168bbc3bf323479b9bd611bd6361825bb34d6249be0636dd39d7edd62fa8b083",
+      ".ttgir": "e8ab76a1399bcc255a54c9a288bba5f1f365df5aaaa8c64d7a3cc32cce0226eb",
+      ".ttir": "72d833055b4cffe293741996b8333d6e6756cdd90d7559d63e8c617e506680e6"
+    },
+    "signature": {
+      "BLOCK_C": "constexpr",
+      "C": "i32",
+      "HAS_WEIGHT": "constexpr",
+      "N": "i32",
+      "P": "constexpr",
+      "USE_DEVICE_ASSERT": "constexpr",
+      "input_ptr": "*fp32",
+      "margin": "fp32",
+      "output_ptr": "*fp32",
+      "target_ptr": "*i64",
+      "weight_ptr": "*fp32"
+    },
+    "site": "multi_margin_loss.py:84/_multi_margin_loss_kernel",
+    "source_sha256": "a9e64ce32d90c67eb400ee888cf9c5040b664f3a517fe28dedb2e91ce199cacf"
+  }
+}

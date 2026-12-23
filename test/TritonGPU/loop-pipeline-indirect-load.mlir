@@ -1,4 +1,16 @@
 // RUN: triton-opt %s -tritongpu-assign-latencies=num-stages=2 -tritongpu-schedule-loops -tritongpu-pipeline=num-stages=2 | FileCheck %s
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s -tritongpu-assign-latencies=num-stages=2 -tritongpu-schedule-loops -tritongpu-pipeline=num-stages=2 2>&1 | FileCheck %s --check-prefix=DECISION
+// DECISION: pipeline_load rejected insufficient_stages_for_indirection
+// DECISION-COUNT-2: pipeline_load accepted selected_for_latency
+// DECISION: pipeline_latency accepted inferred_latency
+// DECISION: pipeline_schedule accepted multi_stage
+// DECISION: pipeline_memory accepted global_independence
+// DECISION: pipeline_expand accepted multi_stage
+// Automatic warp specialization reruns the scheduler even on ordinary loops.
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s -tritongpu-assign-latencies=num-stages=2 -tritongpu-schedule-loops -tritongpu-automatic-warp-specialization=num-stages=2 -o /dev/null 2>&1 | FileCheck %s --check-prefix=RESCHEDULE
+// RESCHEDULE: pipeline_schedule accepted multi_stage
+// RESCHEDULE-NOT: pipeline_schedule
+// RESCHEDULE: pipeline_reschedule skipped existing_schedule_retained
 // CHECK-LABEL: @indirect_load_two_stages
 // CHECK: scf.for
 // CHECK: tt.dot

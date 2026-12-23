@@ -7,6 +7,7 @@
 #include "mlir/Support/LLVM.h"
 #include "mlir/Transforms/GreedyPatternRewriteDriver.h"
 #include "triton/Analysis/AxisInfo.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Analysis/Utility.h"
 #include "triton/Dialect/Triton/IR/Utility.h"
 #include "triton/Dialect/Triton/Transforms/LoopPeeling.h"
@@ -139,9 +140,18 @@ static void expandLoops(ModuleOp moduleOp) {
         triton::pipelineForLoop(rewriter, forOp, options);
 
     if (failed(newForOp)) {
+      recordOptimizationDecision(forOp, "pipeline_expand", "rejected",
+                                 "expansion_failed");
       continue;
     }
     forOp = *newForOp;
+    if (optimizationDiagnosticsEnabled()) {
+      bool multi = llvm::any_of(finalSchedule, [](const auto &entry) {
+        return entry.second > 0;
+      });
+      recordOptimizationDecision(forOp, "pipeline_expand", "accepted",
+                                 multi ? "multi_stage" : "single_stage");
+    }
     if (customEpiloguePeeling) {
       mlir::triton::peelLoopEpilogue(forOp, processPeeledEpilogueOp);
     }
@@ -189,16 +199,36 @@ struct PipelinePass : public impl::TritonGPUPipelineBase<PipelinePass> {
     // proofs. Reject before lowerLoops creates any asynchronous operations.
     moduleOp.walk([&](scf::ForOp loop) {
       loop->removeAttr(kDensePipelineCandidate);
-      if (guarded.contains(loop))
+      if (guarded.contains(loop)) {
+        recordOptimizationDecision(loop, "pipeline_memory", "accepted",
+                                   "runtime_guard");
         return;
+      }
       bool containsRejectedLoop =
           loop.walk([&](scf::ForOp nested) {
                 return rejectedLoops.contains(nested)
                            ? WalkResult::interrupt()
                            : WalkResult::advance();
               }).wasInterrupted();
-      if (containsRejectedLoop ||
-          !hasSafeGlobalPipelineAccesses(loop, /*allowCompilerProtocols=*/true)) {
+      bool rejected = containsRejectedLoop ||
+                      !hasSafeGlobalPipelineAccesses(
+                          loop, /*allowCompilerProtocols=*/true);
+      // The safety check runs on unscheduled loops too. Only attribute a
+      // lost schedule to memory dependence if one was actually present.
+      if (optimizationDiagnosticsEnabled()) {
+        if (!loop->hasAttr(kScheduledMaxStageAttrName))
+          recordOptimizationDecision(loop, "pipeline_memory", "skipped",
+                                     "no_schedule");
+        else if (rejected)
+          recordOptimizationDecision(loop, "pipeline_memory", "rejected",
+                                     containsRejectedLoop
+                                         ? "nested_rejection"
+                                         : "unproven_global_independence");
+        else
+          recordOptimizationDecision(loop, "pipeline_memory", "accepted",
+                                     "global_independence");
+      }
+      if (rejected) {
         rejectedLoops.insert(loop);
         clearUnsafePipelineSchedule(loop);
       }

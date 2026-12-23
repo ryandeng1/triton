@@ -1,4 +1,5 @@
 #include "triton/Analysis/Membar.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Analysis/Utility.h"
 #include "triton/Dialect/Triton/IR/Utility.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
@@ -333,23 +334,34 @@ bool MembarAnalysis::mayNotifyPeer(Operation *op) {
   });
 }
 
-bool MembarAnalysis::requiresThreadSync(const BlockInfo &pending,
-                                        const BlockInfo &effects) {
+// Report the first sufficient condition in the same order as the decision.
+static const char *threadSyncReason(const BlockInfo &pending,
+                                    const BlockInfo &effects) {
   const auto &sync = pending.threadSync;
   const auto &demands = effects.threadDemands;
   if (sync.effectIssuers.empty() || !demands.hasDemand)
-    return false;
+    return nullptr;
   // The maps also include implicit scratch and translated callee accesses.
   bool hasSharedAccesses =
       !effects.syncReadSlices.empty() || !effects.syncWriteSlices.empty();
-  return sync.completion == CompletionSync::All ||
-         (sync.completion == CompletionSync::Shared &&
-          (hasSharedAccesses || demands.hasDemandBeyondGlobalReads)) ||
-         (!demands.publicationIssuers.empty() &&
-          !sync.effectIssuers.hasSameKnownIssuer(demands.publicationIssuers)) ||
-         // A notification can let a peer advance a pending wait's phase.
-         // Private counter updates are already ordered by the slice hazards.
-         (sync.peerWaitNeedsSync && demands.mayNotifyPeer);
+  if (sync.completion == CompletionSync::All)
+    return "cta_completion_all";
+  if (sync.completion == CompletionSync::Shared &&
+      (hasSharedAccesses || demands.hasDemandBeyondGlobalReads))
+    return "cta_completion_shared";
+  if (!demands.publicationIssuers.empty() &&
+      !sync.effectIssuers.hasSameKnownIssuer(demands.publicationIssuers))
+    return "cta_publication";
+  // A notification can let a peer advance a pending wait's phase.
+  // Private counter updates are already ordered by the slice hazards.
+  if (sync.peerWaitNeedsSync && demands.mayNotifyPeer)
+    return "cta_peer_notification";
+  return nullptr;
+}
+
+bool MembarAnalysis::requiresThreadSync(const BlockInfo &pending,
+                                        const BlockInfo &effects) {
+  return threadSyncReason(pending, effects) != nullptr;
 }
 
 Operation *MembarAnalysis::syncIfNeeded(Operation *op, const BlockInfo &effects,
@@ -358,17 +370,28 @@ Operation *MembarAnalysis::syncIfNeeded(Operation *op, const BlockInfo &effects,
   if (!builder)
     return nullptr;
   auto &pending = membarInfo->pending;
+  const char *reason = nullptr;
   auto canSkip = [&](Operation *before, Operation *after, bool beforeIsRead,
                      bool afterIsRead, Allocation *allocation,
                      const AllocationSlice &beforeSlice,
                      const AllocationSlice &afterSlice) {
     // Effects issued by the same thread are ordered with respect to each other.
     // A fixed thread-zero issuer and an elected warp-zero leader may differ.
-    return (!pending.threadSync.effectIssuers.empty() &&
-            !effects.threadSync.effectIssuers.empty() &&
-            haveSameThreadSyncIssuer(before, after)) ||
-           (filter && filter(before, after, beforeIsRead, afterIsRead,
-                             allocation, beforeSlice, afterSlice));
+    if ((!pending.threadSync.effectIssuers.empty() &&
+         !effects.threadSync.effectIssuers.empty() &&
+         haveSameThreadSyncIssuer(before, after)) ||
+        (filter && filter(before, after, beforeIsRead, afterIsRead, allocation,
+                          beforeSlice, afterSlice)))
+      return true;
+    // isIntersected stops at the first unfiltered potential hazard. Do not
+    // replay the filters, which may maintain backend-specific state.
+    if (beforeIsRead)
+      reason = cluster ? "cluster_war" : "cta_war";
+    else if (afterIsRead)
+      reason = cluster ? "cluster_raw" : "cta_raw";
+    else
+      reason = cluster ? "cluster_waw" : "cta_waw";
+    return false;
   };
   if (!requiresThreadSync(pending, effects) &&
       !pending.isIntersected(effects, canSkip, &allocation, sliceFilter))
@@ -377,6 +400,15 @@ Operation *MembarAnalysis::syncIfNeeded(Operation *op, const BlockInfo &effects,
   // follow it, including a scratch write that conflicts with a pending read.
   builder->setInsertionPoint(op);
   Operation *barrier = insertBarrier(op, builder, cluster);
+  // Count insertions only. The fixed-point solver can revisit the same op.
+  if (triton::optimizationDiagnosticsEnabled()) {
+    if (!reason)
+      reason =
+          cluster ? "cluster_thread_sync" : threadSyncReason(pending, effects);
+    // A backend may override requiresThreadSync, e.g. for TMEM publication.
+    triton::recordOptimizationDecision(op, "membar", "inserted",
+                                       reason ? reason : "cta_backend_sync");
+  }
   membarInfo->sync();
   return barrier;
 }
@@ -384,8 +416,15 @@ Operation *MembarAnalysis::syncIfNeeded(Operation *op, const BlockInfo &effects,
 Operation *MembarAnalysis::insertBarrier(Operation *op, OpBuilder *builder,
                                          bool cluster) {
   OpBuilder::InsertionGuard g(*builder);
-  if (cluster)
+  if (cluster) {
+    // ClusterBarrierAnalysis inserts an unconditional kernel exit barrier
+    // directly, without testing pending memory hazards.
+    if (op->hasTrait<OpTrait::ReturnLike>() &&
+        isa<FunctionOpInterface>(op->getParentOp()))
+      triton::recordOptimizationDecision(op, "membar", "inserted",
+                                         "cluster_exit");
     return ttng::ClusterBarrierOp::create(*builder, op->getLoc());
+  }
   return triton::gpu::BarrierOp::create(*builder, op->getLoc(),
                                         triton::gpu::AddrSpace::Local);
 }
@@ -558,6 +597,8 @@ void MembarAnalysis::update(Operation *op, MembarInfo *membarInfo,
       membarInfo->pending.threadSync.completion == CompletionSync::All) {
     builder->setInsertionPoint(op);
     insertBarrier(op, builder);
+    triton::recordOptimizationDecision(op, "membar", "inserted",
+                                       "cta_loop_entry_completion");
     membarInfo->sync();
   }
   updateMemoryEffects(op, membarInfo, funcMap, builder, /*cluster=*/false,
@@ -692,6 +733,8 @@ void MembarAnalysis::updateMemoryEffects(Operation *op, MembarInfo *membarInfo,
     triton::gpu::BarrierOp::create(*builder, op->getLoc(),
                                    triton::gpu::AddrSpace::Local,
                                    triton::gpu::BarrierScope::Warp);
+    triton::recordOptimizationDecision(op, "membar", "inserted",
+                                       "warp_publication");
     membarInfo->syncWarps();
   }
 

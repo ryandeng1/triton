@@ -8,15 +8,21 @@
 #include "triton/Dialect/TritonGPU/Transforms/PipelineExpander.h"
 #include "llvm/ADT/ArrayRef.h"
 #include <list>
+#include <memory>
 #include <vector>
 
 namespace mlir {
+class Pass;
 namespace triton {
 
 namespace gpu {
 
 /// Lower the loops to prepare them for pipeline expansion.
 void lowerLoops(ModuleOp moduleOp);
+
+/// Run the same scheduler after warp specialization, with a separate
+/// diagnostic label for the second visit to the module.
+std::unique_ptr<Pass> createPostPartitionScheduleLoops();
 
 bool hasGpuBarriers(scf::ForOp forOp);
 bool isSafeToPipeline(scf::ForOp forOp);

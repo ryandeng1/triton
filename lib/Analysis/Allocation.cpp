@@ -7,6 +7,9 @@
 #include "mlir/Analysis/Liveness.h"
 #include "mlir/Support/LLVM.h"
 #include "triton/Analysis/Alias.h"
+#include "triton/Analysis/BufferRegion.h"
+#include "triton/Analysis/Membar.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Dialect/Triton/IR/Dialect.h"
 #include "triton/Dialect/Triton/IR/Utility.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
@@ -210,11 +213,13 @@ public:
                      Allocation::FuncAllocMapT *funcAllocMap,
                      Allocation *allocation,
                      AllocationAnalysisScratchSizeFn scratchSizeGetter,
-                     size_t partitionSize)
+                     size_t partitionSize, bool renameScratch)
       : operation(operation), funcAllocMap(funcAllocMap),
         allocation(allocation), scratchSizeGetter(scratchSizeGetter),
         partitionSize(partitionSize) {
     run();
+    if (renameScratch)
+      renameScratchBuffers();
   }
 
 private:
@@ -231,6 +236,8 @@ private:
     resolveLiveness();
     computeOffsets();
   }
+
+  void renameScratchBuffers();
 
   /// Initializes explicitly defined shared memory values for a given operation.
   void getExplicitValueSize(Operation *op) {
@@ -847,13 +854,130 @@ private:
   size_t partitionSize;
 };
 
+// Reuse the normal allocator's live intervals, including alias extensions.
+// The shared memory budget and every explicit allocation are fixed. Only
+// change transient scratch in a single, sequential execution region.
+void AllocationAnalysis::renameScratchBuffers() {
+  auto mod = operation->getParentOfType<ModuleOp>();
+  auto peak = allocation->getSharedMemorySize();
+  auto matches = [](Operation *op, StringRef name, size_t value) {
+    auto attr = op->getAttrOfType<IntegerAttr>(name);
+    return attr && attr.getValue().getZExtValue() == value;
+  };
+  if (!mod || allocation->opScratch.size() < 2 || partitionSize ||
+      !matches(mod, "ttg.num-ctas", 1) || !matches(mod, "ttg.shared", peak) ||
+      !llvm::hasSingleElement(mod.getOps<FunctionOpInterface>()))
+    return;
+
+  // Proxy fence insertion has already seen the attached offsets. Leave
+  // functions using the async proxy unchanged. Sequential liveness alone
+  // cannot establish independence across callees or concurrent regions.
+  auto unsupported = [](Operation *op) {
+    if (isa<CallOpInterface>(op) || op->hasTrait<OpTrait::AsyncRegions>() ||
+        hasSharedAccess(op, gpu::SharedKind::Async))
+      return WalkResult::interrupt();
+    return WalkResult::advance();
+  };
+  if (operation->walk(unsupported).wasInterrupted())
+    return;
+
+  auto eligible = [&](Operation *op) {
+    return isa<ReduceOp, ScanOp, GatherOp, gpu::ConvertLayoutOp>(op) &&
+           getLocalBarrierStages(op, allocation).betweenMemoryEffects;
+  };
+  auto interval = [&](BufferT *buf) {
+    return allocation->getAllocatedInterval(buf->id);
+  };
+  // Check the attached layout before changing any offsets. If Membar runs
+  // again, honor a previous scratch placement only after checking alignment,
+  // bounds and all live aliases. Scratch lifetimes are single, distinct
+  // operation IDs in the sequential regions admitted above.
+  SmallVector<std::pair<BufferT *, size_t>> existing;
+  for (auto &[buf, live] : bufferRange) {
+    auto attr = buf->owner->getAttrOfType<IntegerAttr>("allocation.offset");
+    if (!attr || !buf->neighbors.empty())
+      return;
+    size_t offset = attr.getValue().getZExtValue();
+    if (buf->kind == BufferT::BufferKind::Scratch &&
+        !matches(buf->owner, "allocation.size", buf->size))
+      return;
+    if (offset == buf->offset)
+      continue;
+    if (buf->kind != BufferT::BufferKind::Scratch || !eligible(buf->owner) ||
+        offset % buf->alignment || offset > peak - buf->size)
+      return;
+    Interval placed(offset, offset + buf->size);
+    for (auto &[other, range] : bufferRange)
+      if (other != buf && live.intersects(range) &&
+          placed.intersects(interval(other)))
+        return;
+    existing.emplace_back(buf, offset);
+  }
+  if (!existing.empty()) {
+    for (auto [buf, offset] : existing)
+      buf->offset = offset;
+    return;
+  }
+
+  auto &scratch = allocation->opScratch;
+  for (size_t i = 1; i < scratch.size(); ++i) {
+    auto [prevOp, prev] = scratch.begin()[i - 1];
+    auto [op, buf] = scratch.begin()[i];
+    if (prevOp->getBlock() != op->getBlock() || !eligible(prevOp) ||
+        !eligible(op) || !interval(prev).intersects(interval(buf)))
+      continue;
+
+    // A preexisting rendezvous already orders the two scratch uses.
+    auto between =
+        llvm::make_range(std::next(prevOp->getIterator()), op->getIterator());
+    if (llvm::any_of(between, [](Operation &other) {
+          return other.getNumRegions() || isa<gpu::BarrierOp>(other) ||
+                 hasSharedAccess(&other);
+        }))
+      continue;
+
+    SmallVector<Interval<size_t>> blocked{interval(prev)};
+    auto live = bufferRange.lookup(buf);
+    for (auto &[other, range] : bufferRange)
+      if (other != buf && live.intersects(range))
+        blocked.push_back(interval(other));
+
+    // Avoid transferring a conflict to an already disjoint successor.
+    if (i + 1 < scratch.size()) {
+      auto [nextOp, next] = scratch.begin()[i + 1];
+      if (nextOp->getBlock() == op->getBlock() &&
+          !interval(buf).intersects(interval(next)))
+        blocked.push_back(interval(next));
+    }
+    llvm::sort(blocked);
+    size_t offset = 0;
+    for (auto span : blocked) {
+      if (offset + buf->size <= span.start())
+        break;
+      offset = std::max(offset, llvm::alignTo(span.end(), buf->alignment));
+    }
+    if (offset + buf->size > peak) {
+      recordOptimizationDecision(op, "scratch_rename", "rejected",
+                                 "no_aligned_space");
+      continue;
+    }
+    // Both BufferRegionAnalysis and the final lowering must see this offset.
+    buf->offset = offset;
+    op->setAttr(
+        "allocation.offset",
+        IntegerAttr::get(IntegerType::get(op->getContext(), 32), offset));
+    recordOptimizationDecision(op, "scratch_rename", "accepted", "relocated");
+  }
+}
+
 } // namespace triton
 
 void Allocation::run(FuncAllocMapT &funcAllocMap,
                      triton::AllocationAnalysisScratchSizeFn scratchSizeGetter,
-                     size_t sharedMemoryPartitionSize) {
+                     size_t sharedMemoryPartitionSize, bool renameScratch) {
   triton::AllocationAnalysis(getOperation(), &funcAllocMap, this,
-                             scratchSizeGetter, sharedMemoryPartitionSize);
+                             scratchSizeGetter, sharedMemoryPartitionSize,
+                             renameScratch);
 }
 
 void Allocation::addPartitionBuffers(Value key, unsigned numPartitions,

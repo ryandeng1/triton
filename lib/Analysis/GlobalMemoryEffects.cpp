@@ -1,4 +1,5 @@
 #include "triton/Analysis/GlobalMemoryEffects.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 
 #include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/SCF/IR/SCF.h"
@@ -550,6 +551,8 @@ struct ScopedGlobalAccesses {
   SmallVector<Value> reads;
   SmallVector<Value> stores;
   bool supported = true;
+  StringRef blocker = "unsupported_effect";
+  Operation *blockingOp = nullptr;
 };
 
 bool isPrivateScratch(gpu::GlobalScratchAllocOp alloc) {
@@ -579,16 +582,27 @@ ScopedGlobalAccesses collectGlobalAccesses(Operation *scope,
                                          bool allowCompilerProtocols = false) {
   ScopedGlobalAccesses accesses;
   accesses.supported = !scope->walk([&](Operation *op) {
+    // On interruption the last visited operation identifies the effect.
+    // Retain the loop location separately for the independence decision.
+    accesses.blockingOp = op;
     if (orderedDescriptorStores && op != scope && isa<LoopLikeOpInterface>(op))
       return WalkResult::interrupt();
-    if (isa<CallOp, AtomicOpInterface, AtomicPollOp, gpu::BarrierOp>(op))
+    if (isa<CallOp, AtomicOpInterface, AtomicPollOp, gpu::BarrierOp>(op)) {
+      accesses.blocker = isa<CallOp>(op)           ? "call"
+                         : isa<gpu::BarrierOp>(op) ? "barrier"
+                                                   : "atomic";
       return WalkResult::interrupt();
+    }
     if (auto copy = dyn_cast<gpu::AsyncCopyGlobalToLocalOp>(op);
-        copy && copy.getIsVolatile())
+        copy && copy.getIsVolatile()) {
+      accesses.blocker = "volatile";
       return WalkResult::interrupt();
+    }
     if (auto copy = dyn_cast<nvidia_gpu::AsyncTMACopyGlobalToLocalOp>(op);
-        copy && copy.getIsVolatile())
+        copy && copy.getIsVolatile()) {
+      accesses.blocker = "volatile";
       return WalkResult::interrupt();
+    }
     if (!allowCompilerProtocols &&
         isa<nvidia_gpu::InitBarrierOp, nvidia_gpu::InvalBarrierOp>(op))
       return WalkResult::interrupt();
@@ -616,8 +630,10 @@ ScopedGlobalAccesses collectGlobalAccesses(Operation *scope,
         return WalkResult::advance();
     }
     if (auto load = dyn_cast<LoadOp>(op)) {
-      if (orderedDescriptorStores || load.getIsVolatile())
+      if (orderedDescriptorStores || load.getIsVolatile()) {
+        accesses.blocker = "volatile";
         return WalkResult::interrupt();
+      }
       accesses.reads.push_back(load.getPtr());
       return WalkResult::advance();
     }
@@ -627,9 +643,12 @@ ScopedGlobalAccesses collectGlobalAccesses(Operation *scope,
       accesses.stores.push_back(store.getPtr());
       return WalkResult::advance();
     }
-    if (isa<DescriptorStoreLikeOpInterface>(op))
-      return orderedDescriptorStores ? WalkResult::advance()
-                                     : WalkResult::interrupt();
+    if (isa<DescriptorStoreLikeOpInterface>(op)) {
+      if (orderedDescriptorStores)
+        return WalkResult::advance();
+      accesses.blocker = "descriptor_write";
+      return WalkResult::interrupt();
+    }
     if (auto effects = dyn_cast<MemoryEffectOpInterface>(op)) {
       SmallVector<MemoryEffects::EffectInstance> instances;
       effects.getEffects(instances);
@@ -674,19 +693,42 @@ ScopedGlobalAccesses collectGlobalAccesses(Operation *scope,
 bool GlobalMemoryEffects::hasIndependentGlobalMemoryAccesses(
     Operation *scope, bool allowCompilerProtocols) const {
   auto accesses = collectGlobalAccesses(scope, false, allowCompilerProtocols);
-  if (!accesses.supported)
+  // A query can run both before scheduling and before expansion. Report
+  // the first failed proof separately from actual scheduling decisions.
+  auto reject = [&](StringRef reason) {
+    recordOptimizationDecision(scope, "global_independence", "rejected",
+                               reason);
     return false;
+  };
+  if (!accesses.supported) {
+    recordOptimizationDecision(accesses.blockingOp, "global_effect", "rejected",
+                               accesses.blocker);
+    return reject(accesses.blocker);
+  }
   for (Value read : accesses.reads) {
     if (isExplicitlyImmutableGlobal(read))
       continue;
-    if (llvm::any_of(accesses.stores,
-                     [&](Value store) { return mayAlias(read, store); }))
-      return false;
+    for (Value store : accesses.stores) {
+      if (!mayAlias(read, store))
+        continue;
+      if (!optimizationDiagnosticsEnabled())
+        return false;
+      if (read == store)
+        return reject("read_write_same_pointer");
+      auto src = getArgumentRoot(read), dst = getArgumentRoot(store);
+      if (!src || !dst)
+        return reject("read_write_unknown_root");
+      return reject(src == dst ? "read_write_same_argument"
+                               : "read_write_distinct_arguments");
+    }
   }
   for (auto [index, store] : llvm::enumerate(accesses.stores))
     for (Value other : ArrayRef<Value>(accesses.stores).drop_front(index + 1))
       if (mayAlias(store, other))
-        return false;
+        return reject("write_write_may_alias");
+  recordOptimizationDecision(scope, "global_independence", "accepted",
+                             accesses.stores.empty() ? "no_stores"
+                                                     : "independent");
   return true;
 }
 

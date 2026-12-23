@@ -5,6 +5,7 @@ add_triton_library(TritonAnalysis
   BufferIndexAnalysis.cpp
   GlobalMemoryEffects.cpp
   Membar.cpp
+  OptimizationDiagnostics.cpp
   Alias.cpp
   Utility.cpp
 

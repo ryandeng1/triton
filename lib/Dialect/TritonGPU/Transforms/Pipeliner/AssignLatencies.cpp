@@ -1,6 +1,7 @@
 #include "DensePipeline.h"
 #include "triton/Analysis/AxisInfo.h"
 #include "triton/Analysis/GlobalMemoryEffects.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "mlir/IR/Matchers.h"
 #include "mlir/Interfaces/SideEffectInterfaces.h"
 #include "triton/Dialect/TritonGPU/IR/Dialect.h"
@@ -148,14 +149,13 @@ public:
     return !incompatible;
   }
 
-  static bool
-  isPipeliningBeneficial(Operation *op, Operation *finalUser,
-                         tt::ModuleAxisInfoAnalysis &axisInfoAnalysis,
-                         bool filterSmall) {
+  static StringRef
+  getLoadBlocker(Operation *op, tt::ModuleAxisInfoAnalysis &axisInfoAnalysis,
+                 bool filterSmall) {
     if (auto loadOp = dyn_cast<tt::LoadOp>(op)) {
       if (filterSmall && !canBeConvertedToAsyncLoad(loadOp, axisInfoAnalysis)) {
         LDBG("Load " << *loadOp << " is too small for pipelining");
-        return false;
+        return "async_width_under_32_bits";
       }
     }
     if (auto loadOp = dyn_cast<tt::DescriptorLoadLikeOpInterface>(op)) {
@@ -164,13 +164,13 @@ public:
         LDBG("TMA load " << *op
                          << " has a per-stage allocation that is not aligned "
                             "for pipelining");
-        return false;
+        return "tma_stage_alignment";
       }
-      return true;
+      return {};
     }
     if (!canHaveSharedEncoding(cast<tt::LoadOp>(op))) {
       LDBG("Load " << *op << " cannot have shared encoding");
-      return false;
+      return "incompatible_shared_encoding";
     }
 
     ttg::SharedEncodingTrait localAllocEnc;
@@ -189,7 +189,7 @@ public:
         if (enc != localAllocEnc) {
           // If the load is used by a LocalAllocOp, all the users need to have
           // the same encoding.
-          return false;
+          return "conflicting_local_alloc_encodings";
         }
       }
     }
@@ -199,11 +199,11 @@ public:
       auto vecBytes = getCopyVecBytes(registerTy, localAllocEnc);
       if (filterSmall && vecBytes < 4) {
         // At least 4 bytes need to be consecutive for cp.async
-        return false;
+        return "copy_vector_under_4_bytes";
       }
     }
 
-    return true;
+    return {};
   }
 };
 
@@ -317,8 +317,13 @@ void assignLatencies(ModuleOp moduleOp, int defaultNumStages) {
   SmallVector<scf::ForOp> loops;
   moduleOp->walk([&](scf::ForOp forOp) {
     // Bail out for loops with num_stage <= 1.
-    if (preCondition(forOp) &&
-        getNumStagesOrDefault(forOp, defaultNumStages) > 1)
+    if (!preCondition(forOp))
+      recordOptimizationDecision(forOp, "pipeline_latency", "skipped",
+                                 "unsupported_loop");
+    else if (getNumStagesOrDefault(forOp, defaultNumStages) <= 1)
+      recordOptimizationDecision(forOp, "pipeline_latency", "skipped",
+                                 "single_stage");
+    else
       loops.push_back(forOp);
   });
   if (loops.empty())
@@ -328,11 +333,20 @@ void assignLatencies(ModuleOp moduleOp, int defaultNumStages) {
   for (auto forOp : loops) {
     if (hasLatenciesAssigned(forOp)) {
       assignUserProvidedLatencies(forOp, opLatency);
+      recordOptimizationDecision(forOp, "pipeline_latency", "accepted",
+                                 "explicit_latency");
       continue;
     }
+    auto before = opLatency.size();
     int numStages = getNumStagesOrDefault(forOp, defaultNumStages);
     AssignLoadLatencies(forOp, numStages, opLatency).run();
     AssignMMALatencies(forOp, opLatency).run();
+    if (opLatency.size() == before)
+      recordOptimizationDecision(forOp, "pipeline_latency", "skipped",
+                                 "no_inferred_latency");
+    else
+      recordOptimizationDecision(forOp, "pipeline_latency", "accepted",
+                                 "inferred_latency");
   }
   serializeLatencies(moduleOp, opLatency);
 }
@@ -412,15 +426,24 @@ loadOpsToIndirectionLevel(scf::ForOp forOp, bool pipelineWithoutDot,
   llvm::MapVector<Operation *, std::pair<int, Operation *>> loadOpToIndLevel;
   DenseSet<Operation *> seen;
   DenseSet<Operation *> excluded;
+  // A load can be reached along several DFS paths and later dropped. Record
+  // only the final decision for each direct load after pruning the map.
+  bool trace = optimizationDiagnosticsEnabled();
+  DenseMap<Operation *, StringRef> blockers;
+  bool hasRoot = false;
 
   std::function<void(Operation *, Operation *, int)> dfs =
       [&](Operation *op, Operation *finalUser, int distance) {
         if (!seen.insert(op).second || excluded.contains(op))
           return;
         if (isa<tt::LoadOp, tt::DescriptorLoadLikeOpInterface>(op)) {
-          if (!AssignLoadLatencies::isPipeliningBeneficial(
-                  op, finalUser, axisInfoAnalysis, filterSmall))
+          StringRef reason = AssignLoadLatencies::getLoadBlocker(
+              op, axisInfoAnalysis, filterSmall);
+          if (!reason.empty()) {
+            if (trace)
+              blockers[op] = reason;
             return;
+          }
           if (loadOpToIndLevel.contains(op)) {
             int level = loadOpToIndLevel[op].first;
             if (level != distance) {
@@ -431,6 +454,8 @@ loadOpsToIndirectionLevel(scf::ForOp forOp, bool pipelineWithoutDot,
                            << level << " and " << distance);
               loadOpToIndLevel.erase(op);
               excluded.insert(op);
+              if (trace)
+                blockers[op] = "conflicting_use_distances";
               return;
             }
           } else {
@@ -460,6 +485,7 @@ loadOpsToIndirectionLevel(scf::ForOp forOp, bool pipelineWithoutDot,
     // with legacy code when we weren't hoisting tmem allocas.
     if (!isa<mlir::triton::DotOpInterface, ttng::TMEMStoreOp>(op))
       continue;
+    hasRoot = true;
     seen.clear();
     dfs(&op, &op, 0);
   }
@@ -478,12 +504,30 @@ loadOpsToIndirectionLevel(scf::ForOp forOp, bool pipelineWithoutDot,
   // with dist >= 1. In general, when dist is equal to numStages - 1, we
   // should not pipeline it.
   for (auto iter = loadOpToIndLevel.begin(); iter != loadOpToIndLevel.end();) {
-    if (iter->second.first >= numStages - 1)
+    if (iter->second.first >= numStages - 1) {
+      if (trace)
+        blockers[iter->first] = "insufficient_stages_for_indirection";
       iter = loadOpToIndLevel.erase(iter);
-    else
+    } else
       ++iter;
   }
 
+  if (trace) {
+    for (Operation &op : forOp.getBody()->without_terminator()) {
+      if (!isa<tt::LoadOp, tt::DescriptorLoadLikeOpInterface>(op))
+        continue;
+      if (loadOpToIndLevel.contains(&op))
+        recordOptimizationDecision(&op, "pipeline_load", "accepted",
+                                   "selected_for_latency");
+      else if (StringRef reason = blockers.lookup(&op); !reason.empty())
+        recordOptimizationDecision(&op, "pipeline_load", "rejected", reason);
+      else
+        recordOptimizationDecision(&op, "pipeline_load", "skipped",
+                                   !hasRoot && !pipelineWithoutDot
+                                       ? "no_dot_or_tmem_root"
+                                       : "not_reached_by_search");
+    }
+  }
   return loadOpToIndLevel;
 }
 

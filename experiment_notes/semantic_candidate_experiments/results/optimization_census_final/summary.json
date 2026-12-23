@@ -1,0 +1,5697 @@
+{
+  "all": {
+    "counts": {
+      "fuse_nested": {
+        "events": 1576,
+        "inputs": 1539,
+        "mean_site_fraction": 0.552503,
+        "sites": 67
+      },
+      "fuse_nested accepted": {
+        "events": 266,
+        "inputs": 266,
+        "mean_site_fraction": 0.022881,
+        "sites": 4
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 231,
+        "inputs": 231,
+        "mean_site_fraction": 0.020992,
+        "sites": 4
+      },
+      "fuse_nested accepted sliced_bounds": {
+        "events": 35,
+        "inputs": 35,
+        "mean_site_fraction": 0.001889,
+        "sites": 1
+      },
+      "fuse_nested rejected": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.016949,
+        "sites": 2
+      },
+      "fuse_nested rejected inner_bounds_not_invariant": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "fuse_nested rejected unsupported_nest_shape": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 1307,
+        "inputs": 1271,
+        "mean_site_fraction": 0.521147,
+        "sites": 65
+      },
+      "fuse_nested skipped flatten_not_requested": {
+        "events": 117,
+        "inputs": 117,
+        "mean_site_fraction": 0.025141,
+        "sites": 4
+      },
+      "fuse_nested skipped intervening_region": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.016949,
+        "sites": 2
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 1187,
+        "inputs": 1154,
+        "mean_site_fraction": 0.496006,
+        "sites": 61
+      },
+      "global_effect": {
+        "events": 1392,
+        "inputs": 412,
+        "mean_site_fraction": 0.082316,
+        "sites": 12
+      },
+      "global_effect rejected": {
+        "events": 1392,
+        "inputs": 412,
+        "mean_site_fraction": 0.082316,
+        "sites": 12
+      },
+      "global_effect rejected descriptor_write": {
+        "events": 884,
+        "inputs": 237,
+        "mean_site_fraction": 0.067797,
+        "sites": 8
+      },
+      "global_effect rejected descriptor_write tt.descriptor_store": {
+        "events": 884,
+        "inputs": 237,
+        "mean_site_fraction": 0.067797,
+        "sites": 8
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 508,
+        "inputs": 176,
+        "mean_site_fraction": 0.022994,
+        "sites": 5
+      },
+      "global_effect rejected unsupported_effect llvm.intr.assume": {
+        "events": 471,
+        "inputs": 157,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect ttng.clc_try_cancel_sync": {
+        "events": 36,
+        "inputs": 18,
+        "mean_site_fraction": 0.006045,
+        "sites": 3
+      },
+      "global_effect rejected unsupported_effect ttng.init_barrier": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "global_independence": {
+        "events": 4570,
+        "inputs": 1539,
+        "mean_site_fraction": 0.552503,
+        "sites": 67
+      },
+      "global_independence accepted": {
+        "events": 2921,
+        "inputs": 1193,
+        "mean_site_fraction": 0.434202,
+        "sites": 55
+      },
+      "global_independence accepted independent": {
+        "events": 36,
+        "inputs": 18,
+        "mean_site_fraction": 0.026985,
+        "sites": 4
+      },
+      "global_independence accepted no_stores": {
+        "events": 2885,
+        "inputs": 1177,
+        "mean_site_fraction": 0.424166,
+        "sites": 53
+      },
+      "global_independence rejected": {
+        "events": 1649,
+        "inputs": 531,
+        "mean_site_fraction": 0.261546,
+        "sites": 34
+      },
+      "global_independence rejected descriptor_write": {
+        "events": 884,
+        "inputs": 237,
+        "mean_site_fraction": 0.067797,
+        "sites": 8
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 240,
+        "inputs": 114,
+        "mean_site_fraction": 0.136857,
+        "sites": 17
+      },
+      "global_independence rejected read_write_same_argument": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "global_independence rejected read_write_same_pointer": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.033898,
+        "sites": 4
+      },
+      "global_independence rejected read_write_unknown_root": {
+        "events": 3,
+        "inputs": 1,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 508,
+        "inputs": 176,
+        "mean_site_fraction": 0.022994,
+        "sites": 5
+      },
+      "licm_load": {
+        "events": 2680,
+        "inputs": 1200,
+        "mean_site_fraction": 0.455731,
+        "sites": 57
+      },
+      "licm_load accepted": {
+        "events": 58,
+        "inputs": 58,
+        "mean_site_fraction": 0.001311,
+        "sites": 1
+      },
+      "licm_load accepted hoisted": {
+        "events": 58,
+        "inputs": 58,
+        "mean_site_fraction": 0.001311,
+        "sites": 1
+      },
+      "licm_load rejected": {
+        "events": 2622,
+        "inputs": 1200,
+        "mean_site_fraction": 0.455731,
+        "sites": 57
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 2602,
+        "inputs": 1186,
+        "mean_site_fraction": 0.45417,
+        "sites": 57
+      },
+      "licm_load rejected unproven_memory_stability": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.001561,
+        "sites": 1
+      },
+      "licm_load rejected while_entry_or_invariance": {
+        "events": 6,
+        "inputs": 1,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "load_reuse": {
+        "events": 100,
+        "inputs": 34,
+        "mean_site_fraction": 0.010202,
+        "sites": 2
+      },
+      "load_reuse rejected": {
+        "events": 100,
+        "inputs": 34,
+        "mean_site_fraction": 0.010202,
+        "sites": 2
+      },
+      "load_reuse rejected no_contract": {
+        "events": 94,
+        "inputs": 32,
+        "mean_site_fraction": 0.001727,
+        "sites": 1
+      },
+      "load_reuse rejected no_contract_different_padding": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "membar": {
+        "events": 16666,
+        "inputs": 2739,
+        "mean_site_fraction": 0.607177,
+        "sites": 79
+      },
+      "membar inserted": {
+        "events": 16666,
+        "inputs": 2739,
+        "mean_site_fraction": 0.607177,
+        "sites": 79
+      },
+      "membar inserted cluster_exit": {
+        "events": 319,
+        "inputs": 319,
+        "mean_site_fraction": 0.031073,
+        "sites": 6
+      },
+      "membar inserted cluster_exit tt.return": {
+        "events": 319,
+        "inputs": 319,
+        "mean_site_fraction": 0.031073,
+        "sites": 6
+      },
+      "membar inserted cluster_war": {
+        "events": 35,
+        "inputs": 22,
+        "mean_site_fraction": 0.016949,
+        "sites": 2
+      },
+      "membar inserted cluster_war ttg.local_alloc": {
+        "events": 22,
+        "inputs": 22,
+        "mean_site_fraction": 0.016949,
+        "sites": 2
+      },
+      "membar inserted cluster_war ttng.init_barrier": {
+        "events": 13,
+        "inputs": 13,
+        "mean_site_fraction": 0.007768,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all": {
+        "events": 2638,
+        "inputs": 1171,
+        "mean_site_fraction": 0.166363,
+        "sites": 20
+      },
+      "membar inserted cta_completion_all llvm.intr.assume": {
+        "events": 130,
+        "inputs": 130,
+        "mean_site_fraction": 0.007017,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.assert": {
+        "events": 41,
+        "inputs": 41,
+        "mean_site_fraction": 0.004237,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 374,
+        "inputs": 359,
+        "mean_site_fraction": 0.031347,
+        "sites": 5
+      },
+      "membar inserted cta_completion_all tt.reduce": {
+        "events": 32,
+        "inputs": 24,
+        "mean_site_fraction": 0.001295,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 482,
+        "inputs": 482,
+        "mean_site_fraction": 0.073877,
+        "sites": 10
+      },
+      "membar inserted cta_completion_all tt.store": {
+        "events": 36,
+        "inputs": 36,
+        "mean_site_fraction": 0.013385,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttg.convert_layout": {
+        "events": 84,
+        "inputs": 80,
+        "mean_site_fraction": 0.012362,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttg.global_scratch_alloc": {
+        "events": 353,
+        "inputs": 260,
+        "mean_site_fraction": 0.031685,
+        "sites": 4
+      },
+      "membar inserted cta_completion_all ttg.local_alloc": {
+        "events": 57,
+        "inputs": 39,
+        "mean_site_fraction": 0.018784,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttg.local_store": {
+        "events": 97,
+        "inputs": 97,
+        "mean_site_fraction": 0.008757,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all ttng.clc_load_result": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 6.9e-05,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.fence_mbarrier_init_release_cluster": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 545,
+        "inputs": 545,
+        "mean_site_fraction": 0.038999,
+        "sites": 6
+      },
+      "membar inserted cta_completion_all ttng.inval_barrier": {
+        "events": 127,
+        "inputs": 126,
+        "mean_site_fraction": 0.029592,
+        "sites": 4
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 261,
+        "inputs": 261,
+        "mean_site_fraction": 0.040942,
+        "sites": 6
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 1147,
+        "inputs": 440,
+        "mean_site_fraction": 0.144224,
+        "sites": 21
+      },
+      "membar inserted cta_completion_shared tt.reduce": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 9.2e-05,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared tt.store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 9.2e-05,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 153,
+        "inputs": 142,
+        "mean_site_fraction": 0.03028,
+        "sites": 8
+      },
+      "membar inserted cta_completion_shared ttg.local_alloc": {
+        "events": 39,
+        "inputs": 30,
+        "mean_site_fraction": 0.004817,
+        "sites": 4
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 227,
+        "inputs": 191,
+        "mean_site_fraction": 0.055779,
+        "sites": 11
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 249,
+        "inputs": 245,
+        "mean_site_fraction": 0.103041,
+        "sites": 16
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 388,
+        "inputs": 193,
+        "mean_site_fraction": 0.087882,
+        "sites": 13
+      },
+      "membar inserted cta_completion_shared ttng.tmem_alloc": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.000404,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.tmem_load": {
+        "events": 76,
+        "inputs": 69,
+        "mean_site_fraction": 0.039548,
+        "sites": 6
+      },
+      "membar inserted cta_completion_shared ttng.tmem_store": {
+        "events": 4,
+        "inputs": 2,
+        "mean_site_fraction": 9.2e-05,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion": {
+        "events": 223,
+        "inputs": 223,
+        "mean_site_fraction": 0.019162,
+        "sites": 3
+      },
+      "membar inserted cta_loop_entry_completion cf.br": {
+        "events": 223,
+        "inputs": 223,
+        "mean_site_fraction": 0.019162,
+        "sites": 3
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 835,
+        "inputs": 376,
+        "mean_site_fraction": 0.150315,
+        "sites": 22
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 117,
+        "inputs": 117,
+        "mean_site_fraction": 0.04986,
+        "sites": 9
+      },
+      "membar inserted cta_peer_notification ttg.local_alloc": {
+        "events": 136,
+        "inputs": 135,
+        "mean_site_fraction": 0.025859,
+        "sites": 4
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 73,
+        "inputs": 41,
+        "mean_site_fraction": 0.016446,
+        "sites": 4
+      },
+      "membar inserted cta_peer_notification ttng.async_tma_copy_global_to_local": {
+        "events": 281,
+        "inputs": 182,
+        "mean_site_fraction": 0.042518,
+        "sites": 8
+      },
+      "membar inserted cta_peer_notification ttng.fence_mbarrier_init_release_cluster": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.002119,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.init_barrier": {
+        "events": 32,
+        "inputs": 32,
+        "mean_site_fraction": 0.007605,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.inval_barrier": {
+        "events": 10,
+        "inputs": 10,
+        "mean_site_fraction": 0.004604,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 185,
+        "inputs": 88,
+        "mean_site_fraction": 0.054079,
+        "sites": 8
+      },
+      "membar inserted cta_publication": {
+        "events": 1789,
+        "inputs": 1075,
+        "mean_site_fraction": 0.253512,
+        "sites": 33
+      },
+      "membar inserted cta_publication ttng.arrive_barrier": {
+        "events": 32,
+        "inputs": 32,
+        "mean_site_fraction": 0.007605,
+        "sites": 2
+      },
+      "membar inserted cta_publication ttng.barrier_expect": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.006045,
+        "sites": 3
+      },
+      "membar inserted cta_publication ttng.tc_gen5_commit": {
+        "events": 252,
+        "inputs": 156,
+        "mean_site_fraction": 0.03296,
+        "sites": 5
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 1244,
+        "inputs": 810,
+        "mean_site_fraction": 0.190595,
+        "sites": 27
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma_scaled": {
+        "events": 243,
+        "inputs": 217,
+        "mean_site_fraction": 0.05961,
+        "sites": 9
+      },
+      "membar inserted cta_raw": {
+        "events": 1839,
+        "inputs": 1400,
+        "mean_site_fraction": 0.189955,
+        "sites": 27
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 518,
+        "inputs": 449,
+        "mean_site_fraction": 0.044221,
+        "sites": 9
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 990,
+        "inputs": 824,
+        "mean_site_fraction": 0.142071,
+        "sites": 17
+      },
+      "membar inserted cta_raw ttng.async_tma_reduce": {
+        "events": 83,
+        "inputs": 83,
+        "mean_site_fraction": 0.016949,
+        "sites": 2
+      },
+      "membar inserted cta_raw ttng.async_tma_scatter": {
+        "events": 29,
+        "inputs": 23,
+        "mean_site_fraction": 0.001241,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.tmem_copy": {
+        "events": 30,
+        "inputs": 24,
+        "mean_site_fraction": 0.002421,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.wait_barrier": {
+        "events": 189,
+        "inputs": 156,
+        "mean_site_fraction": 0.03296,
+        "sites": 5
+      },
+      "membar inserted cta_war": {
+        "events": 5293,
+        "inputs": 2190,
+        "mean_site_fraction": 0.505209,
+        "sites": 69
+      },
+      "membar inserted cta_war tt.gather": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.001059,
+        "sites": 1
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 226,
+        "inputs": 116,
+        "mean_site_fraction": 0.148604,
+        "sites": 26
+      },
+      "membar inserted cta_war tt.scan": {
+        "events": 24,
+        "inputs": 12,
+        "mean_site_fraction": 0.026596,
+        "sites": 6
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 122,
+        "inputs": 114,
+        "mean_site_fraction": 0.074547,
+        "sites": 12
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 2242,
+        "inputs": 1314,
+        "mean_site_fraction": 0.198808,
+        "sites": 36
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 425,
+        "inputs": 390,
+        "mean_site_fraction": 0.071994,
+        "sites": 14
+      },
+      "membar inserted cta_war ttng.async_tma_copy_global_to_local": {
+        "events": 35,
+        "inputs": 34,
+        "mean_site_fraction": 0.011843,
+        "sites": 2
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 368,
+        "inputs": 340,
+        "mean_site_fraction": 0.077208,
+        "sites": 14
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 1847,
+        "inputs": 1199,
+        "mean_site_fraction": 0.191472,
+        "sites": 27
+      },
+      "membar inserted cta_waw": {
+        "events": 1369,
+        "inputs": 814,
+        "mean_site_fraction": 0.16036,
+        "sites": 27
+      },
+      "membar inserted cta_waw tt.reduce": {
+        "events": 12,
+        "inputs": 12,
+        "mean_site_fraction": 0.002694,
+        "sites": 2
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 151,
+        "inputs": 139,
+        "mean_site_fraction": 0.042432,
+        "sites": 15
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 89,
+        "inputs": 84,
+        "mean_site_fraction": 0.015774,
+        "sites": 5
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 1055,
+        "inputs": 715,
+        "mean_site_fraction": 0.124975,
+        "sites": 16
+      },
+      "membar inserted cta_waw ttng.inval_barrier": {
+        "events": 62,
+        "inputs": 60,
+        "mean_site_fraction": 0.03404,
+        "sites": 7
+      },
+      "membar inserted warp_publication": {
+        "events": 1179,
+        "inputs": 320,
+        "mean_site_fraction": 0.091949,
+        "sites": 13
+      },
+      "membar inserted warp_publication ttng.arrive_barrier": {
+        "events": 413,
+        "inputs": 156,
+        "mean_site_fraction": 0.03296,
+        "sites": 5
+      },
+      "membar inserted warp_publication ttng.barrier_expect": {
+        "events": 766,
+        "inputs": 320,
+        "mean_site_fraction": 0.091949,
+        "sites": 13
+      },
+      "partition_memory": {
+        "events": 547,
+        "inputs": 546,
+        "mean_site_fraction": 0.085615,
+        "sites": 11
+      },
+      "partition_memory accepted": {
+        "events": 157,
+        "inputs": 156,
+        "mean_site_fraction": 0.03296,
+        "sites": 5
+      },
+      "partition_memory accepted global_independence": {
+        "events": 157,
+        "inputs": 156,
+        "mean_site_fraction": 0.03296,
+        "sites": 5
+      },
+      "partition_memory rejected": {
+        "events": 390,
+        "inputs": 390,
+        "mean_site_fraction": 0.052655,
+        "sites": 9
+      },
+      "partition_memory rejected hint_only": {
+        "events": 158,
+        "inputs": 158,
+        "mean_site_fraction": 0.036611,
+        "sites": 8
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 232,
+        "inputs": 232,
+        "mean_site_fraction": 0.016044,
+        "sites": 3
+      },
+      "pipeline_expand": {
+        "events": 876,
+        "inputs": 618,
+        "mean_site_fraction": 0.223732,
+        "sites": 31
+      },
+      "pipeline_expand accepted": {
+        "events": 751,
+        "inputs": 571,
+        "mean_site_fraction": 0.209282,
+        "sites": 30
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 610,
+        "inputs": 571,
+        "mean_site_fraction": 0.209282,
+        "sites": 30
+      },
+      "pipeline_expand accepted single_stage": {
+        "events": 141,
+        "inputs": 108,
+        "mean_site_fraction": 0.021247,
+        "sites": 4
+      },
+      "pipeline_expand rejected": {
+        "events": 125,
+        "inputs": 124,
+        "mean_site_fraction": 0.036567,
+        "sites": 6
+      },
+      "pipeline_expand rejected expansion_failed": {
+        "events": 125,
+        "inputs": 124,
+        "mean_site_fraction": 0.036567,
+        "sites": 6
+      },
+      "pipeline_latency": {
+        "events": 1830,
+        "inputs": 1539,
+        "mean_site_fraction": 0.552503,
+        "sites": 67
+      },
+      "pipeline_latency accepted": {
+        "events": 917,
+        "inputs": 911,
+        "mean_site_fraction": 0.270101,
+        "sites": 37
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 917,
+        "inputs": 911,
+        "mean_site_fraction": 0.270101,
+        "sites": 37
+      },
+      "pipeline_latency skipped": {
+        "events": 913,
+        "inputs": 874,
+        "mean_site_fraction": 0.343235,
+        "sites": 50
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 547,
+        "inputs": 522,
+        "mean_site_fraction": 0.210394,
+        "sites": 30
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 243,
+        "inputs": 231,
+        "mean_site_fraction": 0.082276,
+        "sites": 17
+      },
+      "pipeline_latency skipped unsupported_loop": {
+        "events": 123,
+        "inputs": 121,
+        "mean_site_fraction": 0.050565,
+        "sites": 7
+      },
+      "pipeline_load": {
+        "events": 2906,
+        "inputs": 1290,
+        "mean_site_fraction": 0.457769,
+        "sites": 60
+      },
+      "pipeline_load accepted": {
+        "events": 1933,
+        "inputs": 903,
+        "mean_site_fraction": 0.269735,
+        "sites": 37
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 1933,
+        "inputs": 903,
+        "mean_site_fraction": 0.269735,
+        "sites": 37
+      },
+      "pipeline_load rejected": {
+        "events": 350,
+        "inputs": 251,
+        "mean_site_fraction": 0.043894,
+        "sites": 11
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 347,
+        "inputs": 250,
+        "mean_site_fraction": 0.04363,
+        "sites": 11
+      },
+      "pipeline_load rejected copy_vector_under_4_bytes": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.002148,
+        "sites": 2
+      },
+      "pipeline_load skipped": {
+        "events": 623,
+        "inputs": 336,
+        "mean_site_fraction": 0.191186,
+        "sites": 25
+      },
+      "pipeline_load skipped no_dot_or_tmem_root": {
+        "events": 622,
+        "inputs": 335,
+        "mean_site_fraction": 0.182712,
+        "sites": 24
+      },
+      "pipeline_load skipped not_reached_by_search": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.008475,
+        "sites": 1
+      },
+      "pipeline_memory": {
+        "events": 2176,
+        "inputs": 1539,
+        "mean_site_fraction": 0.552503,
+        "sites": 67
+      },
+      "pipeline_memory accepted": {
+        "events": 876,
+        "inputs": 618,
+        "mean_site_fraction": 0.223732,
+        "sites": 31
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 876,
+        "inputs": 618,
+        "mean_site_fraction": 0.223732,
+        "sites": 31
+      },
+      "pipeline_memory rejected": {
+        "events": 61,
+        "inputs": 61,
+        "mean_site_fraction": 0.030325,
+        "sites": 5
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 61,
+        "inputs": 61,
+        "mean_site_fraction": 0.030325,
+        "sites": 5
+      },
+      "pipeline_memory skipped": {
+        "events": 1239,
+        "inputs": 981,
+        "mean_site_fraction": 0.349011,
+        "sites": 50
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 1239,
+        "inputs": 981,
+        "mean_site_fraction": 0.349011,
+        "sites": 50
+      },
+      "pipeline_reschedule": {
+        "events": 2155,
+        "inputs": 1518,
+        "mean_site_fraction": 0.537672,
+        "sites": 65
+      },
+      "pipeline_reschedule accepted": {
+        "events": 206,
+        "inputs": 109,
+        "mean_site_fraction": 0.029722,
+        "sites": 5
+      },
+      "pipeline_reschedule accepted multi_stage": {
+        "events": 65,
+        "inputs": 33,
+        "mean_site_fraction": 0.01608,
+        "sites": 3
+      },
+      "pipeline_reschedule accepted single_stage": {
+        "events": 141,
+        "inputs": 108,
+        "mean_site_fraction": 0.021247,
+        "sites": 4
+      },
+      "pipeline_reschedule rejected": {
+        "events": 372,
+        "inputs": 244,
+        "mean_site_fraction": 0.067445,
+        "sites": 9
+      },
+      "pipeline_reschedule rejected distance_gt_one": {
+        "events": 250,
+        "inputs": 124,
+        "mean_site_fraction": 0.025355,
+        "sites": 3
+      },
+      "pipeline_reschedule rejected outer_loop": {
+        "events": 122,
+        "inputs": 120,
+        "mean_site_fraction": 0.04209,
+        "sites": 6
+      },
+      "pipeline_reschedule skipped": {
+        "events": 1577,
+        "inputs": 1410,
+        "mean_site_fraction": 0.516425,
+        "sites": 64
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 561,
+        "inputs": 556,
+        "mean_site_fraction": 0.214448,
+        "sites": 32
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 1016,
+        "inputs": 854,
+        "mean_site_fraction": 0.301977,
+        "sites": 44
+      },
+      "pipeline_schedule": {
+        "events": 1830,
+        "inputs": 1539,
+        "mean_site_fraction": 0.552503,
+        "sites": 67
+      },
+      "pipeline_schedule accepted": {
+        "events": 917,
+        "inputs": 911,
+        "mean_site_fraction": 0.270101,
+        "sites": 37
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 909,
+        "inputs": 903,
+        "mean_site_fraction": 0.269735,
+        "sites": 37
+      },
+      "pipeline_schedule accepted single_stage": {
+        "events": 8,
+        "inputs": 8,
+        "mean_site_fraction": 0.000366,
+        "sites": 1
+      },
+      "pipeline_schedule rejected": {
+        "events": 123,
+        "inputs": 121,
+        "mean_site_fraction": 0.050565,
+        "sites": 7
+      },
+      "pipeline_schedule rejected outer_loop": {
+        "events": 123,
+        "inputs": 121,
+        "mean_site_fraction": 0.050565,
+        "sites": 7
+      },
+      "pipeline_schedule skipped": {
+        "events": 790,
+        "inputs": 753,
+        "mean_site_fraction": 0.29267,
+        "sites": 45
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 790,
+        "inputs": 753,
+        "mean_site_fraction": 0.29267,
+        "sites": 45
+      }
+    },
+    "inputs": 5761,
+    "sites": 118,
+    "with_events": 2989
+  },
+  "archive": {
+    "counts": {
+      "fuse_nested": {
+        "events": 143,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "fuse_nested accepted": {
+        "events": 29,
+        "inputs": 29,
+        "mean_site_fraction": 0.019481,
+        "sites": 2
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.014378,
+        "sites": 2
+      },
+      "fuse_nested accepted sliced_bounds": {
+        "events": 11,
+        "inputs": 11,
+        "mean_site_fraction": 0.005102,
+        "sites": 1
+      },
+      "fuse_nested rejected": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "fuse_nested rejected inner_bounds_not_invariant": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 113,
+        "inputs": 77,
+        "mean_site_fraction": 0.591303,
+        "sites": 48
+      },
+      "fuse_nested skipped flatten_not_requested": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.006494,
+        "sites": 1
+      },
+      "fuse_nested skipped intervening_region": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.025974,
+        "sites": 2
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 109,
+        "inputs": 76,
+        "mean_site_fraction": 0.584809,
+        "sites": 47
+      },
+      "global_effect": {
+        "events": 97,
+        "inputs": 33,
+        "mean_site_fraction": 0.051948,
+        "sites": 4
+      },
+      "global_effect rejected": {
+        "events": 97,
+        "inputs": 33,
+        "mean_site_fraction": 0.051948,
+        "sites": 4
+      },
+      "global_effect rejected descriptor_write": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.038961,
+        "sites": 3
+      },
+      "global_effect rejected descriptor_write tt.descriptor_store": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.038961,
+        "sites": 3
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 85,
+        "inputs": 29,
+        "mean_site_fraction": 0.025974,
+        "sites": 2
+      },
+      "global_effect rejected unsupported_effect llvm.intr.assume": {
+        "events": 84,
+        "inputs": 28,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect ttng.init_barrier": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "global_independence": {
+        "events": 350,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "global_independence accepted": {
+        "events": 182,
+        "inputs": 72,
+        "mean_site_fraction": 0.466535,
+        "sites": 39
+      },
+      "global_independence accepted independent": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.04329,
+        "sites": 4
+      },
+      "global_independence accepted no_stores": {
+        "events": 174,
+        "inputs": 70,
+        "mean_site_fraction": 0.449219,
+        "sites": 37
+      },
+      "global_independence rejected": {
+        "events": 168,
+        "inputs": 59,
+        "mean_site_fraction": 0.311688,
+        "sites": 25
+      },
+      "global_independence rejected descriptor_write": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.038961,
+        "sites": 3
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 54,
+        "inputs": 21,
+        "mean_site_fraction": 0.194805,
+        "sites": 16
+      },
+      "global_independence rejected read_write_same_argument": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "global_independence rejected read_write_same_pointer": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.051948,
+        "sites": 4
+      },
+      "global_independence rejected read_write_unknown_root": {
+        "events": 3,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 85,
+        "inputs": 29,
+        "mean_site_fraction": 0.025974,
+        "sites": 2
+      },
+      "licm_load": {
+        "events": 225,
+        "inputs": 82,
+        "mean_site_fraction": 0.547085,
+        "sites": 45
+      },
+      "licm_load accepted": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.001181,
+        "sites": 1
+      },
+      "licm_load accepted hoisted": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.001181,
+        "sites": 1
+      },
+      "licm_load rejected": {
+        "events": 224,
+        "inputs": 82,
+        "mean_site_fraction": 0.547085,
+        "sites": 45
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 218,
+        "inputs": 82,
+        "mean_site_fraction": 0.547085,
+        "sites": 45
+      },
+      "licm_load rejected while_entry_or_invariance": {
+        "events": 6,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "load_reuse": {
+        "events": 31,
+        "inputs": 13,
+        "mean_site_fraction": 0.018089,
+        "sites": 2
+      },
+      "load_reuse rejected": {
+        "events": 31,
+        "inputs": 13,
+        "mean_site_fraction": 0.018089,
+        "sites": 2
+      },
+      "load_reuse rejected no_contract": {
+        "events": 25,
+        "inputs": 11,
+        "mean_site_fraction": 0.005102,
+        "sites": 1
+      },
+      "load_reuse rejected no_contract_different_padding": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar": {
+        "events": 1070,
+        "inputs": 143,
+        "mean_site_fraction": 0.554271,
+        "sites": 46
+      },
+      "membar inserted": {
+        "events": 1070,
+        "inputs": 143,
+        "mean_site_fraction": 0.554271,
+        "sites": 46
+      },
+      "membar inserted cta_completion_all": {
+        "events": 127,
+        "inputs": 42,
+        "mean_site_fraction": 0.074675,
+        "sites": 6
+      },
+      "membar inserted cta_completion_all llvm.intr.assume": {
+        "events": 17,
+        "inputs": 17,
+        "mean_site_fraction": 0.007885,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 10,
+        "inputs": 10,
+        "mean_site_fraction": 0.016698,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 41,
+        "inputs": 41,
+        "mean_site_fraction": 0.061688,
+        "sites": 5
+      },
+      "membar inserted cta_completion_all ttg.convert_layout": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.000464,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.global_scratch_alloc": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_alloc": {
+        "events": 14,
+        "inputs": 8,
+        "mean_site_fraction": 0.003711,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.006494,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 24,
+        "inputs": 24,
+        "mean_site_fraction": 0.029221,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttng.inval_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 11,
+        "inputs": 11,
+        "mean_site_fraction": 0.011132,
+        "sites": 2
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 95,
+        "inputs": 28,
+        "mean_site_fraction": 0.167208,
+        "sites": 13
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 11,
+        "inputs": 11,
+        "mean_site_fraction": 0.033279,
+        "sites": 3
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 23,
+        "inputs": 16,
+        "mean_site_fraction": 0.061688,
+        "sites": 5
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 21,
+        "inputs": 17,
+        "mean_site_fraction": 0.133929,
+        "sites": 11
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 28,
+        "inputs": 13,
+        "mean_site_fraction": 0.118506,
+        "sites": 10
+      },
+      "membar inserted cta_completion_shared ttng.tmem_load": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.038961,
+        "sites": 3
+      },
+      "membar inserted cta_loop_entry_completion": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.003247,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion cf.br": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.003247,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 42,
+        "inputs": 22,
+        "mean_site_fraction": 0.166396,
+        "sites": 14
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.066558,
+        "sites": 6
+      },
+      "membar inserted cta_peer_notification ttg.local_alloc": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.013799,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.async_tma_copy_global_to_local": {
+        "events": 3,
+        "inputs": 2,
+        "mean_site_fraction": 0.019481,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 28,
+        "inputs": 11,
+        "mean_site_fraction": 0.066558,
+        "sites": 6
+      },
+      "membar inserted cta_publication": {
+        "events": 122,
+        "inputs": 51,
+        "mean_site_fraction": 0.137175,
+        "sites": 11
+      },
+      "membar inserted cta_publication ttng.tc_gen5_commit": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 104,
+        "inputs": 35,
+        "mean_site_fraction": 0.127667,
+        "sites": 11
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma_scaled": {
+        "events": 16,
+        "inputs": 16,
+        "mean_site_fraction": 0.009508,
+        "sites": 2
+      },
+      "membar inserted cta_raw": {
+        "events": 67,
+        "inputs": 44,
+        "mean_site_fraction": 0.088474,
+        "sites": 8
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 5,
+        "inputs": 4,
+        "mean_site_fraction": 0.026786,
+        "sites": 3
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 59,
+        "inputs": 42,
+        "mean_site_fraction": 0.074675,
+        "sites": 6
+      },
+      "membar inserted cta_raw ttng.async_tma_reduce": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.wait_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_war": {
+        "events": 451,
+        "inputs": 135,
+        "mean_site_fraction": 0.48122,
+        "sites": 41
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 61,
+        "inputs": 24,
+        "mean_site_fraction": 0.212121,
+        "sites": 18
+      },
+      "membar inserted cta_war tt.scan": {
+        "events": 17,
+        "inputs": 8,
+        "mean_site_fraction": 0.038961,
+        "sites": 4
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 21,
+        "inputs": 16,
+        "mean_site_fraction": 0.108766,
+        "sites": 9
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 156,
+        "inputs": 76,
+        "mean_site_fraction": 0.154573,
+        "sites": 16
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 27,
+        "inputs": 25,
+        "mean_site_fraction": 0.055543,
+        "sites": 6
+      },
+      "membar inserted cta_war ttng.async_tma_copy_global_to_local": {
+        "events": 4,
+        "inputs": 3,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 29,
+        "inputs": 26,
+        "mean_site_fraction": 0.026206,
+        "sites": 3
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 136,
+        "inputs": 54,
+        "mean_site_fraction": 0.076299,
+        "sites": 7
+      },
+      "membar inserted cta_waw": {
+        "events": 121,
+        "inputs": 51,
+        "mean_site_fraction": 0.079545,
+        "sites": 7
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.016466,
+        "sites": 3
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.013451,
+        "sites": 2
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 105,
+        "inputs": 48,
+        "mean_site_fraction": 0.064935,
+        "sites": 5
+      },
+      "membar inserted cta_waw ttng.inval_barrier": {
+        "events": 6,
+        "inputs": 4,
+        "mean_site_fraction": 0.019481,
+        "sites": 2
+      },
+      "membar inserted warp_publication": {
+        "events": 38,
+        "inputs": 5,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "membar inserted warp_publication ttng.arrive_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "membar inserted warp_publication ttng.barrier_expect": {
+        "events": 36,
+        "inputs": 5,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "partition_memory": {
+        "events": 31,
+        "inputs": 30,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "partition_memory accepted": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "partition_memory accepted global_independence": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "partition_memory rejected": {
+        "events": 29,
+        "inputs": 29,
+        "mean_site_fraction": 0.019481,
+        "sites": 2
+      },
+      "partition_memory rejected hint_only": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.000464,
+        "sites": 1
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 28,
+        "inputs": 28,
+        "mean_site_fraction": 0.019017,
+        "sites": 2
+      },
+      "pipeline_expand": {
+        "events": 43,
+        "inputs": 33,
+        "mean_site_fraction": 0.199675,
+        "sites": 16
+      },
+      "pipeline_expand accepted": {
+        "events": 41,
+        "inputs": 33,
+        "mean_site_fraction": 0.199675,
+        "sites": 16
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 39,
+        "inputs": 33,
+        "mean_site_fraction": 0.199675,
+        "sites": 16
+      },
+      "pipeline_expand accepted single_stage": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "pipeline_expand rejected": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "pipeline_expand rejected expansion_failed": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "pipeline_latency": {
+        "events": 157,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "pipeline_latency accepted": {
+        "events": 70,
+        "inputs": 64,
+        "mean_site_fraction": 0.244666,
+        "sites": 19
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 70,
+        "inputs": 64,
+        "mean_site_fraction": 0.244666,
+        "sites": 19
+      },
+      "pipeline_latency skipped": {
+        "events": 87,
+        "inputs": 57,
+        "mean_site_fraction": 0.41018,
+        "sites": 35
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 70,
+        "inputs": 45,
+        "mean_site_fraction": 0.31069,
+        "sites": 27
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 14,
+        "inputs": 9,
+        "mean_site_fraction": 0.067022,
+        "sites": 7
+      },
+      "pipeline_latency skipped unsupported_loop": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "pipeline_load": {
+        "events": 275,
+        "inputs": 95,
+        "mean_site_fraction": 0.526445,
+        "sites": 43
+      },
+      "pipeline_load accepted": {
+        "events": 171,
+        "inputs": 64,
+        "mean_site_fraction": 0.244666,
+        "sites": 19
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 171,
+        "inputs": 64,
+        "mean_site_fraction": 0.244666,
+        "sites": 19
+      },
+      "pipeline_load rejected": {
+        "events": 14,
+        "inputs": 12,
+        "mean_site_fraction": 0.040082,
+        "sites": 5
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 14,
+        "inputs": 12,
+        "mean_site_fraction": 0.040082,
+        "sites": 5
+      },
+      "pipeline_load skipped": {
+        "events": 90,
+        "inputs": 37,
+        "mean_site_fraction": 0.276831,
+        "sites": 24
+      },
+      "pipeline_load skipped no_dot_or_tmem_root": {
+        "events": 90,
+        "inputs": 37,
+        "mean_site_fraction": 0.276831,
+        "sites": 24
+      },
+      "pipeline_memory": {
+        "events": 161,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "pipeline_memory accepted": {
+        "events": 43,
+        "inputs": 33,
+        "mean_site_fraction": 0.199675,
+        "sites": 16
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 43,
+        "inputs": 33,
+        "mean_site_fraction": 0.199675,
+        "sites": 16
+      },
+      "pipeline_memory rejected": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.025974,
+        "sites": 2
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.025974,
+        "sites": 2
+      },
+      "pipeline_memory skipped": {
+        "events": 115,
+        "inputs": 73,
+        "mean_site_fraction": 0.417601,
+        "sites": 35
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 115,
+        "inputs": 73,
+        "mean_site_fraction": 0.417601,
+        "sites": 35
+      },
+      "pipeline_reschedule": {
+        "events": 161,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "pipeline_reschedule accepted": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "pipeline_reschedule accepted single_stage": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "pipeline_reschedule rejected": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "pipeline_reschedule rejected distance_gt_one": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.012987,
+        "sites": 1
+      },
+      "pipeline_reschedule rejected outer_loop": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.019481,
+        "sites": 2
+      },
+      "pipeline_reschedule skipped": {
+        "events": 153,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 40,
+        "inputs": 35,
+        "mean_site_fraction": 0.212662,
+        "sites": 17
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 113,
+        "inputs": 71,
+        "mean_site_fraction": 0.398121,
+        "sites": 34
+      },
+      "pipeline_schedule": {
+        "events": 157,
+        "inputs": 106,
+        "mean_site_fraction": 0.610783,
+        "sites": 49
+      },
+      "pipeline_schedule accepted": {
+        "events": 70,
+        "inputs": 64,
+        "mean_site_fraction": 0.244666,
+        "sites": 19
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 70,
+        "inputs": 64,
+        "mean_site_fraction": 0.244666,
+        "sites": 19
+      },
+      "pipeline_schedule rejected": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "pipeline_schedule rejected outer_loop": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.032468,
+        "sites": 3
+      },
+      "pipeline_schedule skipped": {
+        "events": 84,
+        "inputs": 54,
+        "mean_site_fraction": 0.377713,
+        "sites": 33
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 84,
+        "inputs": 54,
+        "mean_site_fraction": 0.377713,
+        "sites": 33
+      }
+    },
+    "inputs": 213,
+    "sites": 77,
+    "with_events": 157
+  },
+  "kernel_tests": {
+    "counts": {
+      "fuse_nested": {
+        "events": 665,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "fuse_nested accepted": {
+        "events": 129,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 105,
+        "inputs": 105,
+        "mean_site_fraction": 0.05814,
+        "sites": 1
+      },
+      "fuse_nested accepted sliced_bounds": {
+        "events": 24,
+        "inputs": 24,
+        "mean_site_fraction": 0.013289,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 536,
+        "inputs": 536,
+        "mean_site_fraction": 0.342229,
+        "sites": 5
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 536,
+        "inputs": 536,
+        "mean_site_fraction": 0.342229,
+        "sites": 5
+      },
+      "global_effect": {
+        "events": 387,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "global_effect rejected": {
+        "events": 387,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 387,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect llvm.intr.assume": {
+        "events": 387,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "global_independence": {
+        "events": 1507,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "global_independence accepted": {
+        "events": 990,
+        "inputs": 495,
+        "mean_site_fraction": 0.225381,
+        "sites": 5
+      },
+      "global_independence accepted independent": {
+        "events": 28,
+        "inputs": 14,
+        "mean_site_fraction": 0.084149,
+        "sites": 2
+      },
+      "global_independence accepted no_stores": {
+        "events": 962,
+        "inputs": 481,
+        "mean_site_fraction": 0.141233,
+        "sites": 3
+      },
+      "global_independence rejected": {
+        "events": 517,
+        "inputs": 194,
+        "mean_site_fraction": 0.201566,
+        "sites": 3
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 130,
+        "inputs": 65,
+        "mean_site_fraction": 0.130137,
+        "sites": 2
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 387,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "licm_load": {
+        "events": 1131,
+        "inputs": 570,
+        "mean_site_fraction": 0.257195,
+        "sites": 5
+      },
+      "licm_load accepted": {
+        "events": 57,
+        "inputs": 57,
+        "mean_site_fraction": 0.011185,
+        "sites": 1
+      },
+      "licm_load accepted hoisted": {
+        "events": 57,
+        "inputs": 57,
+        "mean_site_fraction": 0.011185,
+        "sites": 1
+      },
+      "licm_load rejected": {
+        "events": 1074,
+        "inputs": 570,
+        "mean_site_fraction": 0.257195,
+        "sites": 5
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 1060,
+        "inputs": 556,
+        "mean_site_fraction": 0.243496,
+        "sites": 5
+      },
+      "licm_load rejected unproven_memory_stability": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.013699,
+        "sites": 1
+      },
+      "load_reuse": {
+        "events": 69,
+        "inputs": 21,
+        "mean_site_fraction": 0.011628,
+        "sites": 1
+      },
+      "load_reuse rejected": {
+        "events": 69,
+        "inputs": 21,
+        "mean_site_fraction": 0.011628,
+        "sites": 1
+      },
+      "load_reuse rejected no_contract": {
+        "events": 69,
+        "inputs": 21,
+        "mean_site_fraction": 0.011628,
+        "sites": 1
+      },
+      "membar": {
+        "events": 3509,
+        "inputs": 519,
+        "mean_site_fraction": 0.473853,
+        "sites": 11
+      },
+      "membar inserted": {
+        "events": 3509,
+        "inputs": 519,
+        "mean_site_fraction": 0.473853,
+        "sites": 11
+      },
+      "membar inserted cta_completion_all": {
+        "events": 524,
+        "inputs": 128,
+        "mean_site_fraction": 0.140089,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all llvm.intr.assume": {
+        "events": 113,
+        "inputs": 113,
+        "mean_site_fraction": 0.062569,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 74,
+        "inputs": 59,
+        "mean_site_fraction": 0.032669,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.reduce": {
+        "events": 32,
+        "inputs": 24,
+        "mean_site_fraction": 0.013289,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 105,
+        "inputs": 105,
+        "mean_site_fraction": 0.127353,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all ttg.convert_layout": {
+        "events": 9,
+        "inputs": 5,
+        "mean_site_fraction": 0.002769,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_alloc": {
+        "events": 38,
+        "inputs": 26,
+        "mean_site_fraction": 0.014396,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 111,
+        "inputs": 111,
+        "mean_site_fraction": 0.061462,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 42,
+        "inputs": 42,
+        "mean_site_fraction": 0.023256,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 311,
+        "inputs": 132,
+        "mean_site_fraction": 0.05579,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared tt.reduce": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.000845,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 90,
+        "inputs": 83,
+        "mean_site_fraction": 0.03508,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.local_alloc": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.000423,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 120,
+        "inputs": 99,
+        "mean_site_fraction": 0.041843,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 47,
+        "inputs": 47,
+        "mean_site_fraction": 0.019865,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 46,
+        "inputs": 23,
+        "mean_site_fraction": 0.009721,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.tmem_store": {
+        "events": 4,
+        "inputs": 2,
+        "mean_site_fraction": 0.000845,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion": {
+        "events": 34,
+        "inputs": 34,
+        "mean_site_fraction": 0.018826,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion cf.br": {
+        "events": 34,
+        "inputs": 34,
+        "mean_site_fraction": 0.018826,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 60,
+        "inputs": 52,
+        "mean_site_fraction": 0.021978,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 20,
+        "inputs": 20,
+        "mean_site_fraction": 0.008453,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.local_alloc": {
+        "events": 11,
+        "inputs": 11,
+        "mean_site_fraction": 0.004649,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.002959,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.inval_barrier": {
+        "events": 8,
+        "inputs": 8,
+        "mean_site_fraction": 0.003381,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.005917,
+        "sites": 1
+      },
+      "membar inserted cta_publication": {
+        "events": 198,
+        "inputs": 166,
+        "mean_site_fraction": 0.084577,
+        "sites": 2
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 167,
+        "inputs": 135,
+        "mean_site_fraction": 0.068722,
+        "sites": 2
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma_scaled": {
+        "events": 31,
+        "inputs": 31,
+        "mean_site_fraction": 0.015854,
+        "sites": 2
+      },
+      "membar inserted cta_raw": {
+        "events": 213,
+        "inputs": 155,
+        "mean_site_fraction": 0.151238,
+        "sites": 3
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 33,
+        "inputs": 29,
+        "mean_site_fraction": 0.012257,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 151,
+        "inputs": 103,
+        "mean_site_fraction": 0.126246,
+        "sites": 2
+      },
+      "membar inserted cta_raw ttng.async_tma_scatter": {
+        "events": 29,
+        "inputs": 23,
+        "mean_site_fraction": 0.012735,
+        "sites": 1
+      },
+      "membar inserted cta_war": {
+        "events": 1824,
+        "inputs": 518,
+        "mean_site_fraction": 0.47343,
+        "sites": 11
+      },
+      "membar inserted cta_war tt.gather": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.010204,
+        "sites": 1
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 83,
+        "inputs": 54,
+        "mean_site_fraction": 0.049617,
+        "sites": 4
+      },
+      "membar inserted cta_war tt.scan": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.010204,
+        "sites": 1
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 72,
+        "inputs": 69,
+        "mean_site_fraction": 0.029163,
+        "sites": 1
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 1003,
+        "inputs": 419,
+        "mean_site_fraction": 0.341846,
+        "sites": 10
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 148,
+        "inputs": 123,
+        "mean_site_fraction": 0.134175,
+        "sites": 3
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 82,
+        "inputs": 72,
+        "mean_site_fraction": 0.037377,
+        "sites": 2
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 428,
+        "inputs": 157,
+        "mean_site_fraction": 0.153001,
+        "sites": 3
+      },
+      "membar inserted cta_waw": {
+        "events": 345,
+        "inputs": 138,
+        "mean_site_fraction": 0.14497,
+        "sites": 3
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 30,
+        "inputs": 30,
+        "mean_site_fraction": 0.015956,
+        "sites": 2
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 21,
+        "inputs": 21,
+        "mean_site_fraction": 0.011628,
+        "sites": 1
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 294,
+        "inputs": 133,
+        "mean_site_fraction": 0.142857,
+        "sites": 2
+      },
+      "partition_memory": {
+        "events": 129,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "partition_memory rejected": {
+        "events": 129,
+        "inputs": 129,
+        "mean_site_fraction": 0.071429,
+        "sites": 1
+      },
+      "partition_memory rejected hint_only": {
+        "events": 21,
+        "inputs": 21,
+        "mean_site_fraction": 0.011628,
+        "sites": 1
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 108,
+        "inputs": 108,
+        "mean_site_fraction": 0.059801,
+        "sites": 1
+      },
+      "pipeline_expand": {
+        "events": 140,
+        "inputs": 140,
+        "mean_site_fraction": 0.059172,
+        "sites": 1
+      },
+      "pipeline_expand accepted": {
+        "events": 140,
+        "inputs": 140,
+        "mean_site_fraction": 0.059172,
+        "sites": 1
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 140,
+        "inputs": 140,
+        "mean_site_fraction": 0.059172,
+        "sites": 1
+      },
+      "pipeline_latency": {
+        "events": 689,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "pipeline_latency accepted": {
+        "events": 266,
+        "inputs": 266,
+        "mean_site_fraction": 0.176507,
+        "sites": 4
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 266,
+        "inputs": 266,
+        "mean_site_fraction": 0.176507,
+        "sites": 4
+      },
+      "pipeline_latency skipped": {
+        "events": 423,
+        "inputs": 416,
+        "mean_site_fraction": 0.246564,
+        "sites": 6
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 381,
+        "inputs": 381,
+        "mean_site_fraction": 0.229019,
+        "sites": 6
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 42,
+        "inputs": 35,
+        "mean_site_fraction": 0.017545,
+        "sites": 2
+      },
+      "pipeline_load": {
+        "events": 1260,
+        "inputs": 614,
+        "mean_site_fraction": 0.283393,
+        "sites": 5
+      },
+      "pipeline_load accepted": {
+        "events": 523,
+        "inputs": 258,
+        "mean_site_fraction": 0.173125,
+        "sites": 4
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 523,
+        "inputs": 258,
+        "mean_site_fraction": 0.173125,
+        "sites": 4
+      },
+      "pipeline_load rejected": {
+        "events": 205,
+        "inputs": 160,
+        "mean_site_fraction": 0.097223,
+        "sites": 3
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 205,
+        "inputs": 160,
+        "mean_site_fraction": 0.097223,
+        "sites": 3
+      },
+      "pipeline_load skipped": {
+        "events": 532,
+        "inputs": 298,
+        "mean_site_fraction": 0.062052,
+        "sites": 2
+      },
+      "pipeline_load skipped no_dot_or_tmem_root": {
+        "events": 532,
+        "inputs": 298,
+        "mean_site_fraction": 0.062052,
+        "sites": 2
+      },
+      "pipeline_memory": {
+        "events": 689,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "pipeline_memory accepted": {
+        "events": 140,
+        "inputs": 140,
+        "mean_site_fraction": 0.059172,
+        "sites": 1
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 140,
+        "inputs": 140,
+        "mean_site_fraction": 0.059172,
+        "sites": 1
+      },
+      "pipeline_memory rejected": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.057534,
+        "sites": 2
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.057534,
+        "sites": 2
+      },
+      "pipeline_memory skipped": {
+        "events": 531,
+        "inputs": 507,
+        "mean_site_fraction": 0.296952,
+        "sites": 6
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 531,
+        "inputs": 507,
+        "mean_site_fraction": 0.296952,
+        "sites": 6
+      },
+      "pipeline_reschedule": {
+        "events": 689,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "pipeline_reschedule skipped": {
+        "events": 689,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 158,
+        "inputs": 158,
+        "mean_site_fraction": 0.116706,
+        "sites": 3
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 531,
+        "inputs": 507,
+        "mean_site_fraction": 0.296952,
+        "sites": 6
+      },
+      "pipeline_schedule": {
+        "events": 689,
+        "inputs": 665,
+        "mean_site_fraction": 0.413658,
+        "sites": 6
+      },
+      "pipeline_schedule accepted": {
+        "events": 266,
+        "inputs": 266,
+        "mean_site_fraction": 0.176507,
+        "sites": 4
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 258,
+        "inputs": 258,
+        "mean_site_fraction": 0.173125,
+        "sites": 4
+      },
+      "pipeline_schedule accepted single_stage": {
+        "events": 8,
+        "inputs": 8,
+        "mean_site_fraction": 0.003381,
+        "sites": 1
+      },
+      "pipeline_schedule skipped": {
+        "events": 423,
+        "inputs": 416,
+        "mean_site_fraction": 0.246564,
+        "sites": 6
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 423,
+        "inputs": 416,
+        "mean_site_fraction": 0.246564,
+        "sites": 6
+      }
+    },
+    "inputs": 969,
+    "sites": 14,
+    "with_events": 755
+  },
+  "language_tests": {
+    "counts": {
+      "fuse_nested": {
+        "events": 768,
+        "inputs": 768,
+        "mean_site_fraction": 0.455128,
+        "sites": 18
+      },
+      "fuse_nested accepted": {
+        "events": 108,
+        "inputs": 108,
+        "mean_site_fraction": 0.030769,
+        "sites": 2
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 108,
+        "inputs": 108,
+        "mean_site_fraction": 0.030769,
+        "sites": 2
+      },
+      "fuse_nested rejected": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "fuse_nested rejected unsupported_nest_shape": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 658,
+        "inputs": 658,
+        "mean_site_fraction": 0.398718,
+        "sites": 17
+      },
+      "fuse_nested skipped flatten_not_requested": {
+        "events": 116,
+        "inputs": 116,
+        "mean_site_fraction": 0.063248,
+        "sites": 3
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 542,
+        "inputs": 542,
+        "mean_site_fraction": 0.33547,
+        "sites": 14
+      },
+      "global_effect": {
+        "events": 908,
+        "inputs": 250,
+        "mean_site_fraction": 0.146494,
+        "sites": 8
+      },
+      "global_effect rejected": {
+        "events": 908,
+        "inputs": 250,
+        "mean_site_fraction": 0.146494,
+        "sites": 8
+      },
+      "global_effect rejected descriptor_write": {
+        "events": 872,
+        "inputs": 232,
+        "mean_site_fraction": 0.128205,
+        "sites": 5
+      },
+      "global_effect rejected descriptor_write tt.descriptor_store": {
+        "events": 872,
+        "inputs": 232,
+        "mean_site_fraction": 0.128205,
+        "sites": 5
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 36,
+        "inputs": 18,
+        "mean_site_fraction": 0.018289,
+        "sites": 3
+      },
+      "global_effect rejected unsupported_effect ttng.clc_try_cancel_sync": {
+        "events": 36,
+        "inputs": 18,
+        "mean_site_fraction": 0.018289,
+        "sites": 3
+      },
+      "global_independence": {
+        "events": 2713,
+        "inputs": 768,
+        "mean_site_fraction": 0.455128,
+        "sites": 18
+      },
+      "global_independence accepted": {
+        "events": 1749,
+        "inputs": 626,
+        "mean_site_fraction": 0.390171,
+        "sites": 16
+      },
+      "global_independence accepted no_stores": {
+        "events": 1749,
+        "inputs": 626,
+        "mean_site_fraction": 0.390171,
+        "sites": 16
+      },
+      "global_independence rejected": {
+        "events": 964,
+        "inputs": 278,
+        "mean_site_fraction": 0.172135,
+        "sites": 9
+      },
+      "global_independence rejected descriptor_write": {
+        "events": 872,
+        "inputs": 232,
+        "mean_site_fraction": 0.128205,
+        "sites": 5
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 56,
+        "inputs": 28,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 36,
+        "inputs": 18,
+        "mean_site_fraction": 0.018289,
+        "sites": 3
+      },
+      "licm_load": {
+        "events": 1324,
+        "inputs": 548,
+        "mean_site_fraction": 0.292461,
+        "sites": 12
+      },
+      "licm_load rejected": {
+        "events": 1324,
+        "inputs": 548,
+        "mean_site_fraction": 0.292461,
+        "sites": 12
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 1324,
+        "inputs": 548,
+        "mean_site_fraction": 0.292461,
+        "sites": 12
+      },
+      "membar": {
+        "events": 12087,
+        "inputs": 2077,
+        "mean_site_fraction": 0.735178,
+        "sites": 31
+      },
+      "membar inserted": {
+        "events": 12087,
+        "inputs": 2077,
+        "mean_site_fraction": 0.735178,
+        "sites": 31
+      },
+      "membar inserted cluster_exit": {
+        "events": 319,
+        "inputs": 319,
+        "mean_site_fraction": 0.094017,
+        "sites": 6
+      },
+      "membar inserted cluster_exit tt.return": {
+        "events": 319,
+        "inputs": 319,
+        "mean_site_fraction": 0.094017,
+        "sites": 6
+      },
+      "membar inserted cluster_war": {
+        "events": 35,
+        "inputs": 22,
+        "mean_site_fraction": 0.051282,
+        "sites": 2
+      },
+      "membar inserted cluster_war ttg.local_alloc": {
+        "events": 22,
+        "inputs": 22,
+        "mean_site_fraction": 0.051282,
+        "sites": 2
+      },
+      "membar inserted cluster_war ttng.init_barrier": {
+        "events": 13,
+        "inputs": 13,
+        "mean_site_fraction": 0.023504,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all": {
+        "events": 1987,
+        "inputs": 1001,
+        "mean_site_fraction": 0.35147,
+        "sites": 14
+      },
+      "membar inserted cta_completion_all tt.assert": {
+        "events": 41,
+        "inputs": 41,
+        "mean_site_fraction": 0.012821,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 290,
+        "inputs": 290,
+        "mean_site_fraction": 0.058262,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 336,
+        "inputs": 336,
+        "mean_site_fraction": 0.101036,
+        "sites": 5
+      },
+      "membar inserted cta_completion_all tt.store": {
+        "events": 36,
+        "inputs": 36,
+        "mean_site_fraction": 0.0405,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttg.convert_layout": {
+        "events": 74,
+        "inputs": 74,
+        "mean_site_fraction": 0.036423,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all ttg.global_scratch_alloc": {
+        "events": 347,
+        "inputs": 258,
+        "mean_site_fraction": 0.070228,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttg.local_alloc": {
+        "events": 5,
+        "inputs": 5,
+        "mean_site_fraction": 0.051282,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all ttg.local_store": {
+        "events": 96,
+        "inputs": 96,
+        "mean_site_fraction": 0.013675,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.clc_load_result": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.000208,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.fence_mbarrier_init_release_cluster": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 410,
+        "inputs": 410,
+        "mean_site_fraction": 0.057977,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttng.inval_barrier": {
+        "events": 125,
+        "inputs": 125,
+        "mean_site_fraction": 0.063894,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 208,
+        "inputs": 208,
+        "mean_site_fraction": 0.102564,
+        "sites": 4
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 741,
+        "inputs": 280,
+        "mean_site_fraction": 0.108442,
+        "sites": 8
+      },
+      "membar inserted cta_completion_shared tt.store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.000279,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 52,
+        "inputs": 48,
+        "mean_site_fraction": 0.027582,
+        "sites": 5
+      },
+      "membar inserted cta_completion_shared ttg.local_alloc": {
+        "events": 37,
+        "inputs": 29,
+        "mean_site_fraction": 0.014436,
+        "sites": 3
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 84,
+        "inputs": 76,
+        "mean_site_fraction": 0.050818,
+        "sites": 6
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 181,
+        "inputs": 181,
+        "mean_site_fraction": 0.048148,
+        "sites": 5
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 314,
+        "inputs": 157,
+        "mean_site_fraction": 0.031665,
+        "sites": 3
+      },
+      "membar inserted cta_completion_shared ttng.tmem_alloc": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.001221,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.tmem_load": {
+        "events": 64,
+        "inputs": 64,
+        "mean_site_fraction": 0.042735,
+        "sites": 3
+      },
+      "membar inserted cta_loop_entry_completion": {
+        "events": 182,
+        "inputs": 182,
+        "mean_site_fraction": 0.051282,
+        "sites": 2
+      },
+      "membar inserted cta_loop_entry_completion cf.br": {
+        "events": 182,
+        "inputs": 182,
+        "mean_site_fraction": 0.051282,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 733,
+        "inputs": 302,
+        "mean_site_fraction": 0.126386,
+        "sites": 8
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 90,
+        "inputs": 90,
+        "mean_site_fraction": 0.019603,
+        "sites": 3
+      },
+      "membar inserted cta_peer_notification ttg.local_alloc": {
+        "events": 123,
+        "inputs": 123,
+        "mean_site_fraction": 0.051074,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 64,
+        "inputs": 32,
+        "mean_site_fraction": 0.023011,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.async_tma_copy_global_to_local": {
+        "events": 278,
+        "inputs": 180,
+        "mean_site_fraction": 0.090182,
+        "sites": 6
+      },
+      "membar inserted cta_peer_notification ttng.fence_mbarrier_init_release_cluster": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.00641,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.init_barrier": {
+        "events": 32,
+        "inputs": 32,
+        "mean_site_fraction": 0.023011,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.inval_barrier": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.012821,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 143,
+        "inputs": 63,
+        "mean_site_fraction": 0.033202,
+        "sites": 2
+      },
+      "membar inserted cta_publication": {
+        "events": 1469,
+        "inputs": 858,
+        "mean_site_fraction": 0.50472,
+        "sites": 22
+      },
+      "membar inserted cta_publication ttng.arrive_barrier": {
+        "events": 32,
+        "inputs": 32,
+        "mean_site_fraction": 0.023011,
+        "sites": 2
+      },
+      "membar inserted cta_publication ttng.barrier_expect": {
+        "events": 18,
+        "inputs": 18,
+        "mean_site_fraction": 0.018289,
+        "sites": 3
+      },
+      "membar inserted cta_publication ttng.tc_gen5_commit": {
+        "events": 250,
+        "inputs": 155,
+        "mean_site_fraction": 0.074085,
+        "sites": 4
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 973,
+        "inputs": 640,
+        "mean_site_fraction": 0.321637,
+        "sites": 16
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma_scaled": {
+        "events": 196,
+        "inputs": 170,
+        "mean_site_fraction": 0.173077,
+        "sites": 7
+      },
+      "membar inserted cta_raw": {
+        "events": 1559,
+        "inputs": 1201,
+        "mean_site_fraction": 0.393376,
+        "sites": 19
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 480,
+        "inputs": 416,
+        "mean_site_fraction": 0.078358,
+        "sites": 6
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 780,
+        "inputs": 679,
+        "mean_site_fraction": 0.282051,
+        "sites": 11
+      },
+      "membar inserted cta_raw ttng.async_tma_reduce": {
+        "events": 82,
+        "inputs": 82,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.tmem_copy": {
+        "events": 30,
+        "inputs": 24,
+        "mean_site_fraction": 0.007326,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.wait_barrier": {
+        "events": 187,
+        "inputs": 155,
+        "mean_site_fraction": 0.074085,
+        "sites": 4
+      },
+      "membar inserted cta_war": {
+        "events": 3018,
+        "inputs": 1537,
+        "mean_site_fraction": 0.568102,
+        "sites": 26
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 82,
+        "inputs": 38,
+        "mean_site_fraction": 0.014974,
+        "sites": 4
+      },
+      "membar inserted cta_war tt.scan": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.00034,
+        "sites": 1
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 29,
+        "inputs": 29,
+        "mean_site_fraction": 0.010029,
+        "sites": 3
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 1083,
+        "inputs": 819,
+        "mean_site_fraction": 0.289949,
+        "sites": 18
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 250,
+        "inputs": 242,
+        "mean_site_fraction": 0.095303,
+        "sites": 8
+      },
+      "membar inserted cta_war ttng.async_tma_copy_global_to_local": {
+        "events": 31,
+        "inputs": 31,
+        "mean_site_fraction": 0.010191,
+        "sites": 1
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 257,
+        "inputs": 242,
+        "mean_site_fraction": 0.192903,
+        "sites": 11
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 1283,
+        "inputs": 988,
+        "mean_site_fraction": 0.43414,
+        "sites": 20
+      },
+      "membar inserted cta_waw": {
+        "events": 903,
+        "inputs": 625,
+        "mean_site_fraction": 0.330376,
+        "sites": 20
+      },
+      "membar inserted cta_waw tt.reduce": {
+        "events": 12,
+        "inputs": 12,
+        "mean_site_fraction": 0.008153,
+        "sites": 2
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 114,
+        "inputs": 102,
+        "mean_site_fraction": 0.097037,
+        "sites": 12
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 65,
+        "inputs": 60,
+        "mean_site_fraction": 0.018491,
+        "sites": 3
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 656,
+        "inputs": 534,
+        "mean_site_fraction": 0.249924,
+        "sites": 11
+      },
+      "membar inserted cta_waw ttng.inval_barrier": {
+        "events": 56,
+        "inputs": 56,
+        "mean_site_fraction": 0.06453,
+        "sites": 5
+      },
+      "membar inserted warp_publication": {
+        "events": 1141,
+        "inputs": 315,
+        "mean_site_fraction": 0.214103,
+        "sites": 10
+      },
+      "membar inserted warp_publication ttng.arrive_barrier": {
+        "events": 411,
+        "inputs": 155,
+        "mean_site_fraction": 0.074085,
+        "sites": 4
+      },
+      "membar inserted warp_publication ttng.barrier_expect": {
+        "events": 730,
+        "inputs": 315,
+        "mean_site_fraction": 0.214103,
+        "sites": 10
+      },
+      "partition_memory": {
+        "events": 387,
+        "inputs": 387,
+        "mean_site_fraction": 0.194938,
+        "sites": 8
+      },
+      "partition_memory accepted": {
+        "events": 155,
+        "inputs": 155,
+        "mean_site_fraction": 0.074085,
+        "sites": 4
+      },
+      "partition_memory accepted global_independence": {
+        "events": 155,
+        "inputs": 155,
+        "mean_site_fraction": 0.074085,
+        "sites": 4
+      },
+      "partition_memory rejected": {
+        "events": 232,
+        "inputs": 232,
+        "mean_site_fraction": 0.120853,
+        "sites": 7
+      },
+      "partition_memory rejected hint_only": {
+        "events": 136,
+        "inputs": 136,
+        "mean_site_fraction": 0.107178,
+        "sites": 7
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 96,
+        "inputs": 96,
+        "mean_site_fraction": 0.013675,
+        "sites": 1
+      },
+      "pipeline_expand": {
+        "events": 693,
+        "inputs": 445,
+        "mean_site_fraction": 0.283795,
+        "sites": 15
+      },
+      "pipeline_expand accepted": {
+        "events": 570,
+        "inputs": 398,
+        "mean_site_fraction": 0.240073,
+        "sites": 14
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 431,
+        "inputs": 398,
+        "mean_site_fraction": 0.240073,
+        "sites": 14
+      },
+      "pipeline_expand accepted single_stage": {
+        "events": 139,
+        "inputs": 107,
+        "mean_site_fraction": 0.038646,
+        "sites": 3
+      },
+      "pipeline_expand rejected": {
+        "events": 123,
+        "inputs": 123,
+        "mean_site_fraction": 0.084997,
+        "sites": 5
+      },
+      "pipeline_expand rejected expansion_failed": {
+        "events": 123,
+        "inputs": 123,
+        "mean_site_fraction": 0.084997,
+        "sites": 5
+      },
+      "pipeline_latency": {
+        "events": 984,
+        "inputs": 768,
+        "mean_site_fraction": 0.455128,
+        "sites": 18
+      },
+      "pipeline_latency accepted": {
+        "events": 581,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 581,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_latency skipped": {
+        "events": 403,
+        "inputs": 401,
+        "mean_site_fraction": 0.217487,
+        "sites": 14
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 96,
+        "inputs": 96,
+        "mean_site_fraction": 0.013675,
+        "sites": 1
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 187,
+        "inputs": 187,
+        "mean_site_fraction": 0.114923,
+        "sites": 10
+      },
+      "pipeline_latency skipped unsupported_loop": {
+        "events": 120,
+        "inputs": 118,
+        "mean_site_fraction": 0.088889,
+        "sites": 4
+      },
+      "pipeline_load": {
+        "events": 1371,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_load accepted": {
+        "events": 1239,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 1239,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_load rejected": {
+        "events": 131,
+        "inputs": 79,
+        "mean_site_fraction": 0.047683,
+        "sites": 6
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 128,
+        "inputs": 78,
+        "mean_site_fraction": 0.046881,
+        "sites": 6
+      },
+      "pipeline_load rejected copy_vector_under_4_bytes": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.006499,
+        "sites": 2
+      },
+      "pipeline_load skipped": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "pipeline_load skipped not_reached_by_search": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.025641,
+        "sites": 1
+      },
+      "pipeline_memory": {
+        "events": 1326,
+        "inputs": 768,
+        "mean_site_fraction": 0.455128,
+        "sites": 18
+      },
+      "pipeline_memory accepted": {
+        "events": 693,
+        "inputs": 445,
+        "mean_site_fraction": 0.283795,
+        "sites": 15
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 693,
+        "inputs": 445,
+        "mean_site_fraction": 0.283795,
+        "sites": 15
+      },
+      "pipeline_memory rejected": {
+        "events": 40,
+        "inputs": 40,
+        "mean_site_fraction": 0.042735,
+        "sites": 2
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 40,
+        "inputs": 40,
+        "mean_site_fraction": 0.042735,
+        "sites": 2
+      },
+      "pipeline_memory skipped": {
+        "events": 593,
+        "inputs": 401,
+        "mean_site_fraction": 0.217487,
+        "sites": 14
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 593,
+        "inputs": 401,
+        "mean_site_fraction": 0.217487,
+        "sites": 14
+      },
+      "pipeline_reschedule": {
+        "events": 1305,
+        "inputs": 747,
+        "mean_site_fraction": 0.410256,
+        "sites": 16
+      },
+      "pipeline_reschedule accepted": {
+        "events": 204,
+        "inputs": 108,
+        "mean_site_fraction": 0.064287,
+        "sites": 4
+      },
+      "pipeline_reschedule accepted multi_stage": {
+        "events": 65,
+        "inputs": 33,
+        "mean_site_fraction": 0.048652,
+        "sites": 3
+      },
+      "pipeline_reschedule accepted single_stage": {
+        "events": 139,
+        "inputs": 107,
+        "mean_site_fraction": 0.038646,
+        "sites": 3
+      },
+      "pipeline_reschedule rejected": {
+        "events": 366,
+        "inputs": 241,
+        "mean_site_fraction": 0.139962,
+        "sites": 6
+      },
+      "pipeline_reschedule rejected distance_gt_one": {
+        "events": 246,
+        "inputs": 123,
+        "mean_site_fraction": 0.051074,
+        "sites": 2
+      },
+      "pipeline_reschedule rejected outer_loop": {
+        "events": 120,
+        "inputs": 118,
+        "mean_site_fraction": 0.088889,
+        "sites": 4
+      },
+      "pipeline_reschedule skipped": {
+        "events": 735,
+        "inputs": 639,
+        "mean_site_fraction": 0.345969,
+        "sites": 15
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 363,
+        "inputs": 363,
+        "mean_site_fraction": 0.232328,
+        "sites": 14
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 372,
+        "inputs": 276,
+        "mean_site_fraction": 0.113641,
+        "sites": 9
+      },
+      "pipeline_schedule": {
+        "events": 984,
+        "inputs": 768,
+        "mean_site_fraction": 0.455128,
+        "sites": 18
+      },
+      "pipeline_schedule accepted": {
+        "events": 581,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 581,
+        "inputs": 581,
+        "mean_site_fraction": 0.340205,
+        "sites": 17
+      },
+      "pipeline_schedule rejected": {
+        "events": 120,
+        "inputs": 118,
+        "mean_site_fraction": 0.088889,
+        "sites": 4
+      },
+      "pipeline_schedule rejected outer_loop": {
+        "events": 120,
+        "inputs": 118,
+        "mean_site_fraction": 0.088889,
+        "sites": 4
+      },
+      "pipeline_schedule skipped": {
+        "events": 283,
+        "inputs": 283,
+        "mean_site_fraction": 0.128599,
+        "sites": 11
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 283,
+        "inputs": 283,
+        "mean_site_fraction": 0.128599,
+        "sites": 11
+      }
+    },
+    "inputs": 4579,
+    "sites": 39,
+    "with_events": 2077
+  },
+  "non_language": {
+    "counts": {
+      "fuse_nested": {
+        "events": 808,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "fuse_nested accepted": {
+        "events": 158,
+        "inputs": 158,
+        "mean_site_fraction": 0.018987,
+        "sites": 2
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 123,
+        "inputs": 123,
+        "mean_site_fraction": 0.016165,
+        "sites": 2
+      },
+      "fuse_nested accepted sliced_bounds": {
+        "events": 35,
+        "inputs": 35,
+        "mean_site_fraction": 0.002822,
+        "sites": 1
+      },
+      "fuse_nested rejected": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "fuse_nested rejected inner_bounds_not_invariant": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 649,
+        "inputs": 613,
+        "mean_site_fraction": 0.581586,
+        "sites": 48
+      },
+      "fuse_nested skipped flatten_not_requested": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.006329,
+        "sites": 1
+      },
+      "fuse_nested skipped intervening_region": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.025316,
+        "sites": 2
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 645,
+        "inputs": 612,
+        "mean_site_fraction": 0.575257,
+        "sites": 47
+      },
+      "global_effect": {
+        "events": 484,
+        "inputs": 162,
+        "mean_site_fraction": 0.050633,
+        "sites": 4
+      },
+      "global_effect rejected": {
+        "events": 484,
+        "inputs": 162,
+        "mean_site_fraction": 0.050633,
+        "sites": 4
+      },
+      "global_effect rejected descriptor_write": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.037975,
+        "sites": 3
+      },
+      "global_effect rejected descriptor_write tt.descriptor_store": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.037975,
+        "sites": 3
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 472,
+        "inputs": 158,
+        "mean_site_fraction": 0.025316,
+        "sites": 2
+      },
+      "global_effect rejected unsupported_effect llvm.intr.assume": {
+        "events": 471,
+        "inputs": 157,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect ttng.init_barrier": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "global_independence": {
+        "events": 1857,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "global_independence accepted": {
+        "events": 1172,
+        "inputs": 567,
+        "mean_site_fraction": 0.455938,
+        "sites": 39
+      },
+      "global_independence accepted independent": {
+        "events": 36,
+        "inputs": 18,
+        "mean_site_fraction": 0.040306,
+        "sites": 4
+      },
+      "global_independence accepted no_stores": {
+        "events": 1136,
+        "inputs": 551,
+        "mean_site_fraction": 0.440948,
+        "sites": 37
+      },
+      "global_independence rejected": {
+        "events": 685,
+        "inputs": 253,
+        "mean_site_fraction": 0.305685,
+        "sites": 25
+      },
+      "global_independence rejected descriptor_write": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.037975,
+        "sites": 3
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 184,
+        "inputs": 86,
+        "mean_site_fraction": 0.191761,
+        "sites": 16
+      },
+      "global_independence rejected read_write_same_argument": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "global_independence rejected read_write_same_pointer": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.050633,
+        "sites": 4
+      },
+      "global_independence rejected read_write_unknown_root": {
+        "events": 3,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 472,
+        "inputs": 158,
+        "mean_site_fraction": 0.025316,
+        "sites": 2
+      },
+      "licm_load": {
+        "events": 1356,
+        "inputs": 652,
+        "mean_site_fraction": 0.536333,
+        "sites": 45
+      },
+      "licm_load accepted": {
+        "events": 58,
+        "inputs": 58,
+        "mean_site_fraction": 0.001958,
+        "sites": 1
+      },
+      "licm_load accepted hoisted": {
+        "events": 58,
+        "inputs": 58,
+        "mean_site_fraction": 0.001958,
+        "sites": 1
+      },
+      "licm_load rejected": {
+        "events": 1298,
+        "inputs": 652,
+        "mean_site_fraction": 0.536333,
+        "sites": 45
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 1278,
+        "inputs": 638,
+        "mean_site_fraction": 0.534001,
+        "sites": 45
+      },
+      "licm_load rejected unproven_memory_stability": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.002332,
+        "sites": 1
+      },
+      "licm_load rejected while_entry_or_invariance": {
+        "events": 6,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "load_reuse": {
+        "events": 100,
+        "inputs": 34,
+        "mean_site_fraction": 0.015238,
+        "sites": 2
+      },
+      "load_reuse rejected": {
+        "events": 100,
+        "inputs": 34,
+        "mean_site_fraction": 0.015238,
+        "sites": 2
+      },
+      "load_reuse rejected no_contract": {
+        "events": 94,
+        "inputs": 32,
+        "mean_site_fraction": 0.00258,
+        "sites": 1
+      },
+      "load_reuse rejected no_contract_different_padding": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar": {
+        "events": 4579,
+        "inputs": 662,
+        "mean_site_fraction": 0.543986,
+        "sites": 48
+      },
+      "membar inserted": {
+        "events": 4579,
+        "inputs": 662,
+        "mean_site_fraction": 0.543986,
+        "sites": 48
+      },
+      "membar inserted cta_completion_all": {
+        "events": 651,
+        "inputs": 170,
+        "mean_site_fraction": 0.074982,
+        "sites": 6
+      },
+      "membar inserted cta_completion_all llvm.intr.assume": {
+        "events": 130,
+        "inputs": 130,
+        "mean_site_fraction": 0.010481,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 84,
+        "inputs": 69,
+        "mean_site_fraction": 0.01806,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all tt.reduce": {
+        "events": 32,
+        "inputs": 24,
+        "mean_site_fraction": 0.001935,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 146,
+        "inputs": 146,
+        "mean_site_fraction": 0.060469,
+        "sites": 5
+      },
+      "membar inserted cta_completion_all ttg.convert_layout": {
+        "events": 10,
+        "inputs": 6,
+        "mean_site_fraction": 0.000484,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.global_scratch_alloc": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_alloc": {
+        "events": 52,
+        "inputs": 34,
+        "mean_site_fraction": 0.002741,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.006329,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 135,
+        "inputs": 135,
+        "mean_site_fraction": 0.02963,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttng.inval_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 53,
+        "inputs": 53,
+        "mean_site_fraction": 0.010522,
+        "sites": 2
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 406,
+        "inputs": 160,
+        "mean_site_fraction": 0.161888,
+        "sites": 13
+      },
+      "membar inserted cta_completion_shared tt.reduce": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.000137,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 101,
+        "inputs": 94,
+        "mean_site_fraction": 0.031611,
+        "sites": 3
+      },
+      "membar inserted cta_completion_shared ttg.local_alloc": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 6.8e-05,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 143,
+        "inputs": 115,
+        "mean_site_fraction": 0.058228,
+        "sites": 5
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 68,
+        "inputs": 64,
+        "mean_site_fraction": 0.13014,
+        "sites": 11
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 74,
+        "inputs": 36,
+        "mean_site_fraction": 0.115635,
+        "sites": 10
+      },
+      "membar inserted cta_completion_shared ttng.tmem_load": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.037975,
+        "sites": 3
+      },
+      "membar inserted cta_completion_shared ttng.tmem_store": {
+        "events": 4,
+        "inputs": 2,
+        "mean_site_fraction": 0.000137,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion": {
+        "events": 41,
+        "inputs": 41,
+        "mean_site_fraction": 0.003306,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion cf.br": {
+        "events": 41,
+        "inputs": 41,
+        "mean_site_fraction": 0.003306,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 102,
+        "inputs": 74,
+        "mean_site_fraction": 0.162128,
+        "sites": 14
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 27,
+        "inputs": 27,
+        "mean_site_fraction": 0.064796,
+        "sites": 6
+      },
+      "membar inserted cta_peer_notification ttg.local_alloc": {
+        "events": 13,
+        "inputs": 12,
+        "mean_site_fraction": 0.013411,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 9,
+        "inputs": 9,
+        "mean_site_fraction": 0.013206,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.async_tma_copy_global_to_local": {
+        "events": 3,
+        "inputs": 2,
+        "mean_site_fraction": 0.018987,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.inval_barrier": {
+        "events": 8,
+        "inputs": 8,
+        "mean_site_fraction": 0.000547,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 42,
+        "inputs": 25,
+        "mean_site_fraction": 0.064386,
+        "sites": 6
+      },
+      "membar inserted cta_publication": {
+        "events": 320,
+        "inputs": 217,
+        "mean_site_fraction": 0.129498,
+        "sites": 11
+      },
+      "membar inserted cta_publication ttng.tc_gen5_commit": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 271,
+        "inputs": 170,
+        "mean_site_fraction": 0.125904,
+        "sites": 11
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma_scaled": {
+        "events": 47,
+        "inputs": 47,
+        "mean_site_fraction": 0.003594,
+        "sites": 2
+      },
+      "membar inserted cta_raw": {
+        "events": 280,
+        "inputs": 199,
+        "mean_site_fraction": 0.089532,
+        "sites": 8
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 38,
+        "inputs": 33,
+        "mean_site_fraction": 0.027369,
+        "sites": 3
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 210,
+        "inputs": 145,
+        "mean_site_fraction": 0.072966,
+        "sites": 6
+      },
+      "membar inserted cta_raw ttng.async_tma_reduce": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.async_tma_scatter": {
+        "events": 29,
+        "inputs": 23,
+        "mean_site_fraction": 0.001854,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.wait_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted cta_war": {
+        "events": 2275,
+        "inputs": 653,
+        "mean_site_fraction": 0.47416,
+        "sites": 43
+      },
+      "membar inserted cta_war tt.gather": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.001582,
+        "sites": 1
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 144,
+        "inputs": 78,
+        "mean_site_fraction": 0.214573,
+        "sites": 22
+      },
+      "membar inserted cta_war tt.scan": {
+        "events": 21,
+        "inputs": 9,
+        "mean_site_fraction": 0.039557,
+        "sites": 5
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 93,
+        "inputs": 85,
+        "mean_site_fraction": 0.106398,
+        "sites": 9
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 1159,
+        "inputs": 495,
+        "mean_site_fraction": 0.153815,
+        "sites": 18
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 175,
+        "inputs": 148,
+        "mean_site_fraction": 0.060487,
+        "sites": 6
+      },
+      "membar inserted cta_war ttng.async_tma_copy_global_to_local": {
+        "events": 4,
+        "inputs": 3,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 111,
+        "inputs": 98,
+        "mean_site_fraction": 0.020093,
+        "sites": 3
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 564,
+        "inputs": 211,
+        "mean_site_fraction": 0.071673,
+        "sites": 7
+      },
+      "membar inserted cta_waw": {
+        "events": 466,
+        "inputs": 189,
+        "mean_site_fraction": 0.076428,
+        "sites": 7
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 37,
+        "inputs": 37,
+        "mean_site_fraction": 0.015475,
+        "sites": 3
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 24,
+        "inputs": 24,
+        "mean_site_fraction": 0.014432,
+        "sites": 2
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 399,
+        "inputs": 181,
+        "mean_site_fraction": 0.063291,
+        "sites": 5
+      },
+      "membar inserted cta_waw ttng.inval_barrier": {
+        "events": 6,
+        "inputs": 4,
+        "mean_site_fraction": 0.018987,
+        "sites": 2
+      },
+      "membar inserted warp_publication": {
+        "events": 38,
+        "inputs": 5,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "membar inserted warp_publication ttng.arrive_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "membar inserted warp_publication ttng.barrier_expect": {
+        "events": 36,
+        "inputs": 5,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "partition_memory": {
+        "events": 160,
+        "inputs": 159,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "partition_memory accepted": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "partition_memory accepted global_independence": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "partition_memory rejected": {
+        "events": 158,
+        "inputs": 158,
+        "mean_site_fraction": 0.018987,
+        "sites": 2
+      },
+      "partition_memory rejected hint_only": {
+        "events": 22,
+        "inputs": 22,
+        "mean_site_fraction": 0.001774,
+        "sites": 1
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 136,
+        "inputs": 136,
+        "mean_site_fraction": 0.017214,
+        "sites": 2
+      },
+      "pipeline_expand": {
+        "events": 183,
+        "inputs": 173,
+        "mean_site_fraction": 0.194081,
+        "sites": 16
+      },
+      "pipeline_expand accepted": {
+        "events": 181,
+        "inputs": 173,
+        "mean_site_fraction": 0.194081,
+        "sites": 16
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 179,
+        "inputs": 173,
+        "mean_site_fraction": 0.194081,
+        "sites": 16
+      },
+      "pipeline_expand accepted single_stage": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "pipeline_expand rejected": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "pipeline_expand rejected expansion_failed": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "pipeline_latency": {
+        "events": 846,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "pipeline_latency accepted": {
+        "events": 336,
+        "inputs": 330,
+        "mean_site_fraction": 0.235493,
+        "sites": 20
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 336,
+        "inputs": 330,
+        "mean_site_fraction": 0.235493,
+        "sites": 20
+      },
+      "pipeline_latency skipped": {
+        "events": 510,
+        "inputs": 473,
+        "mean_site_fraction": 0.405313,
+        "sites": 36
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 451,
+        "inputs": 426,
+        "mean_site_fraction": 0.307508,
+        "sites": 29
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 56,
+        "inputs": 44,
+        "mean_site_fraction": 0.06616,
+        "sites": 7
+      },
+      "pipeline_latency skipped unsupported_loop": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "pipeline_load": {
+        "events": 1535,
+        "inputs": 709,
+        "mean_site_fraction": 0.515808,
+        "sites": 43
+      },
+      "pipeline_load accepted": {
+        "events": 694,
+        "inputs": 322,
+        "mean_site_fraction": 0.234946,
+        "sites": 20
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 694,
+        "inputs": 322,
+        "mean_site_fraction": 0.234946,
+        "sites": 20
+      },
+      "pipeline_load rejected": {
+        "events": 219,
+        "inputs": 172,
+        "mean_site_fraction": 0.042024,
+        "sites": 5
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 219,
+        "inputs": 172,
+        "mean_site_fraction": 0.042024,
+        "sites": 5
+      },
+      "pipeline_load skipped": {
+        "events": 622,
+        "inputs": 335,
+        "mean_site_fraction": 0.272911,
+        "sites": 24
+      },
+      "pipeline_load skipped no_dot_or_tmem_root": {
+        "events": 622,
+        "inputs": 335,
+        "mean_site_fraction": 0.272911,
+        "sites": 24
+      },
+      "pipeline_memory": {
+        "events": 850,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "pipeline_memory accepted": {
+        "events": 183,
+        "inputs": 173,
+        "mean_site_fraction": 0.194081,
+        "sites": 16
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 183,
+        "inputs": 173,
+        "mean_site_fraction": 0.194081,
+        "sites": 16
+      },
+      "pipeline_memory rejected": {
+        "events": 21,
+        "inputs": 21,
+        "mean_site_fraction": 0.024198,
+        "sites": 3
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 21,
+        "inputs": 21,
+        "mean_site_fraction": 0.024198,
+        "sites": 3
+      },
+      "pipeline_memory skipped": {
+        "events": 646,
+        "inputs": 580,
+        "mean_site_fraction": 0.41394,
+        "sites": 36
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 646,
+        "inputs": 580,
+        "mean_site_fraction": 0.41394,
+        "sites": 36
+      },
+      "pipeline_reschedule": {
+        "events": 850,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "pipeline_reschedule accepted": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "pipeline_reschedule accepted single_stage": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "pipeline_reschedule rejected": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "pipeline_reschedule rejected distance_gt_one": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.012658,
+        "sites": 1
+      },
+      "pipeline_reschedule rejected outer_loop": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.018987,
+        "sites": 2
+      },
+      "pipeline_reschedule skipped": {
+        "events": 842,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 198,
+        "inputs": 193,
+        "mean_site_fraction": 0.205621,
+        "sites": 18
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 644,
+        "inputs": 578,
+        "mean_site_fraction": 0.394952,
+        "sites": 35
+      },
+      "pipeline_schedule": {
+        "events": 846,
+        "inputs": 771,
+        "mean_site_fraction": 0.600574,
+        "sites": 49
+      },
+      "pipeline_schedule accepted": {
+        "events": 336,
+        "inputs": 330,
+        "mean_site_fraction": 0.235493,
+        "sites": 20
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 328,
+        "inputs": 322,
+        "mean_site_fraction": 0.234946,
+        "sites": 20
+      },
+      "pipeline_schedule accepted single_stage": {
+        "events": 8,
+        "inputs": 8,
+        "mean_site_fraction": 0.000547,
+        "sites": 1
+      },
+      "pipeline_schedule rejected": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "pipeline_schedule rejected outer_loop": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.031646,
+        "sites": 3
+      },
+      "pipeline_schedule skipped": {
+        "events": 507,
+        "inputs": 470,
+        "mean_site_fraction": 0.373667,
+        "sites": 34
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 507,
+        "inputs": 470,
+        "mean_site_fraction": 0.373667,
+        "sites": 34
+      }
+    },
+    "inputs": 1182,
+    "sites": 79,
+    "with_events": 912
+  },
+  "operators": {
+    "counts": {
+      "fuse_nested": {
+        "events": 74,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "fuse_nested accepted": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "fuse_nested rejected": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "fuse_nested rejected inner_bounds_not_invariant": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 72,
+        "inputs": 45,
+        "mean_site_fraction": 0.746795,
+        "sites": 40
+      },
+      "fuse_nested skipped flatten_not_requested": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "fuse_nested skipped intervening_region": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.038462,
+        "sites": 2
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 68,
+        "inputs": 44,
+        "mean_site_fraction": 0.737179,
+        "sites": 39
+      },
+      "global_effect": {
+        "events": 13,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "global_effect rejected": {
+        "events": 13,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "global_effect rejected descriptor_write": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "global_effect rejected descriptor_write tt.descriptor_store": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect ttng.init_barrier": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "global_independence": {
+        "events": 162,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "global_independence accepted": {
+        "events": 116,
+        "inputs": 39,
+        "mean_site_fraction": 0.63141,
+        "sites": 34
+      },
+      "global_independence accepted independent": {
+        "events": 4,
+        "inputs": 2,
+        "mean_site_fraction": 0.038462,
+        "sites": 2
+      },
+      "global_independence accepted no_stores": {
+        "events": 112,
+        "inputs": 39,
+        "mean_site_fraction": 0.63141,
+        "sites": 34
+      },
+      "global_independence rejected": {
+        "events": 46,
+        "inputs": 21,
+        "mean_site_fraction": 0.365385,
+        "sites": 19
+      },
+      "global_independence rejected descriptor_write": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 22,
+        "inputs": 11,
+        "mean_site_fraction": 0.211538,
+        "sites": 11
+      },
+      "global_independence rejected read_write_same_pointer": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.076923,
+        "sites": 4
+      },
+      "global_independence rejected read_write_unknown_root": {
+        "events": 3,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "licm_load": {
+        "events": 124,
+        "inputs": 40,
+        "mean_site_fraction": 0.698718,
+        "sites": 37
+      },
+      "licm_load rejected": {
+        "events": 124,
+        "inputs": 40,
+        "mean_site_fraction": 0.698718,
+        "sites": 37
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 118,
+        "inputs": 40,
+        "mean_site_fraction": 0.698718,
+        "sites": 37
+      },
+      "licm_load rejected while_entry_or_invariance": {
+        "events": 6,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar": {
+        "events": 368,
+        "inputs": 39,
+        "mean_site_fraction": 0.596154,
+        "sites": 31
+      },
+      "membar inserted": {
+        "events": 368,
+        "inputs": 39,
+        "mean_site_fraction": 0.596154,
+        "sites": 31
+      },
+      "membar inserted cta_completion_all": {
+        "events": 22,
+        "inputs": 8,
+        "mean_site_fraction": 0.076923,
+        "sites": 4
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "membar inserted cta_completion_all ttg.global_scratch_alloc": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.028846,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all ttng.inval_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 62,
+        "inputs": 14,
+        "mean_site_fraction": 0.230769,
+        "sites": 12
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.038462,
+        "sites": 2
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 8,
+        "inputs": 4,
+        "mean_site_fraction": 0.076923,
+        "sites": 4
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 16,
+        "inputs": 12,
+        "mean_site_fraction": 0.192308,
+        "sites": 10
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 24,
+        "inputs": 11,
+        "mean_site_fraction": 0.173077,
+        "sites": 9
+      },
+      "membar inserted cta_completion_shared ttng.tmem_load": {
+        "events": 12,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 37,
+        "inputs": 17,
+        "mean_site_fraction": 0.240385,
+        "sites": 13
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 5,
+        "inputs": 5,
+        "mean_site_fraction": 0.096154,
+        "sites": 5
+      },
+      "membar inserted cta_peer_notification ttg.local_alloc": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.async_tma_copy_global_to_local": {
+        "events": 3,
+        "inputs": 2,
+        "mean_site_fraction": 0.028846,
+        "sites": 2
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 26,
+        "inputs": 9,
+        "mean_site_fraction": 0.096154,
+        "sites": 5
+      },
+      "membar inserted cta_publication": {
+        "events": 82,
+        "inputs": 14,
+        "mean_site_fraction": 0.173077,
+        "sites": 9
+      },
+      "membar inserted cta_publication ttng.tc_gen5_commit": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 80,
+        "inputs": 14,
+        "mean_site_fraction": 0.173077,
+        "sites": 9
+      },
+      "membar inserted cta_raw": {
+        "events": 17,
+        "inputs": 9,
+        "mean_site_fraction": 0.096154,
+        "sites": 5
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 4,
+        "inputs": 3,
+        "mean_site_fraction": 0.038462,
+        "sites": 2
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 10,
+        "inputs": 8,
+        "mean_site_fraction": 0.076923,
+        "sites": 4
+      },
+      "membar inserted cta_raw ttng.async_tma_reduce": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.wait_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_war": {
+        "events": 85,
+        "inputs": 33,
+        "mean_site_fraction": 0.490385,
+        "sites": 26
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 35,
+        "inputs": 13,
+        "mean_site_fraction": 0.237179,
+        "sites": 13
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 15,
+        "inputs": 10,
+        "mean_site_fraction": 0.153846,
+        "sites": 8
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 10,
+        "inputs": 8,
+        "mean_site_fraction": 0.076923,
+        "sites": 4
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 6,
+        "inputs": 5,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "membar inserted cta_war ttng.async_tma_copy_global_to_local": {
+        "events": 4,
+        "inputs": 3,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 13,
+        "inputs": 7,
+        "mean_site_fraction": 0.067308,
+        "sites": 4
+      },
+      "membar inserted cta_waw": {
+        "events": 25,
+        "inputs": 8,
+        "mean_site_fraction": 0.076923,
+        "sites": 4
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 16,
+        "inputs": 7,
+        "mean_site_fraction": 0.057692,
+        "sites": 3
+      },
+      "membar inserted cta_waw ttng.inval_barrier": {
+        "events": 6,
+        "inputs": 4,
+        "mean_site_fraction": 0.028846,
+        "sites": 2
+      },
+      "membar inserted warp_publication": {
+        "events": 38,
+        "inputs": 5,
+        "mean_site_fraction": 0.048077,
+        "sites": 3
+      },
+      "membar inserted warp_publication ttng.arrive_barrier": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "membar inserted warp_publication ttng.barrier_expect": {
+        "events": 36,
+        "inputs": 5,
+        "mean_site_fraction": 0.048077,
+        "sites": 3
+      },
+      "partition_memory": {
+        "events": 3,
+        "inputs": 2,
+        "mean_site_fraction": 0.028846,
+        "sites": 2
+      },
+      "partition_memory accepted": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "partition_memory accepted global_independence": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "partition_memory rejected": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.009615,
+        "sites": 1
+      },
+      "pipeline_expand": {
+        "events": 29,
+        "inputs": 19,
+        "mean_site_fraction": 0.278846,
+        "sites": 15
+      },
+      "pipeline_expand accepted": {
+        "events": 27,
+        "inputs": 19,
+        "mean_site_fraction": 0.278846,
+        "sites": 15
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 25,
+        "inputs": 19,
+        "mean_site_fraction": 0.278846,
+        "sites": 15
+      },
+      "pipeline_expand accepted single_stage": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_expand rejected": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_expand rejected expansion_failed": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_latency": {
+        "events": 77,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "pipeline_latency accepted": {
+        "events": 27,
+        "inputs": 21,
+        "mean_site_fraction": 0.307692,
+        "sites": 16
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 27,
+        "inputs": 21,
+        "mean_site_fraction": 0.307692,
+        "sites": 16
+      },
+      "pipeline_latency skipped": {
+        "events": 50,
+        "inputs": 29,
+        "mean_site_fraction": 0.50641,
+        "sites": 27
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 36,
+        "inputs": 20,
+        "mean_site_fraction": 0.362179,
+        "sites": 20
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 11,
+        "inputs": 6,
+        "mean_site_fraction": 0.096154,
+        "sites": 5
+      },
+      "pipeline_latency skipped unsupported_loop": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.048077,
+        "sites": 3
+      },
+      "pipeline_load": {
+        "events": 109,
+        "inputs": 40,
+        "mean_site_fraction": 0.660256,
+        "sites": 35
+      },
+      "pipeline_load accepted": {
+        "events": 56,
+        "inputs": 21,
+        "mean_site_fraction": 0.307692,
+        "sites": 16
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 56,
+        "inputs": 21,
+        "mean_site_fraction": 0.307692,
+        "sites": 16
+      },
+      "pipeline_load rejected": {
+        "events": 3,
+        "inputs": 2,
+        "mean_site_fraction": 0.038462,
+        "sites": 2
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 3,
+        "inputs": 2,
+        "mean_site_fraction": 0.038462,
+        "sites": 2
+      },
+      "pipeline_load skipped": {
+        "events": 50,
+        "inputs": 19,
+        "mean_site_fraction": 0.352564,
+        "sites": 19
+      },
+      "pipeline_load skipped no_dot_or_tmem_root": {
+        "events": 50,
+        "inputs": 19,
+        "mean_site_fraction": 0.352564,
+        "sites": 19
+      },
+      "pipeline_memory": {
+        "events": 81,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "pipeline_memory accepted": {
+        "events": 29,
+        "inputs": 19,
+        "mean_site_fraction": 0.278846,
+        "sites": 15
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 29,
+        "inputs": 19,
+        "mean_site_fraction": 0.278846,
+        "sites": 15
+      },
+      "pipeline_memory rejected": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_memory skipped": {
+        "events": 51,
+        "inputs": 29,
+        "mean_site_fraction": 0.50641,
+        "sites": 27
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 51,
+        "inputs": 29,
+        "mean_site_fraction": 0.50641,
+        "sites": 27
+      },
+      "pipeline_reschedule": {
+        "events": 81,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "pipeline_reschedule accepted": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_reschedule accepted single_stage": {
+        "events": 2,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_reschedule rejected": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.048077,
+        "sites": 3
+      },
+      "pipeline_reschedule rejected distance_gt_one": {
+        "events": 4,
+        "inputs": 1,
+        "mean_site_fraction": 0.019231,
+        "sites": 1
+      },
+      "pipeline_reschedule rejected outer_loop": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.028846,
+        "sites": 2
+      },
+      "pipeline_reschedule skipped": {
+        "events": 73,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 24,
+        "inputs": 19,
+        "mean_site_fraction": 0.278846,
+        "sites": 15
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 49,
+        "inputs": 27,
+        "mean_site_fraction": 0.477564,
+        "sites": 26
+      },
+      "pipeline_schedule": {
+        "events": 77,
+        "inputs": 46,
+        "mean_site_fraction": 0.75641,
+        "sites": 40
+      },
+      "pipeline_schedule accepted": {
+        "events": 27,
+        "inputs": 21,
+        "mean_site_fraction": 0.307692,
+        "sites": 16
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 27,
+        "inputs": 21,
+        "mean_site_fraction": 0.307692,
+        "sites": 16
+      },
+      "pipeline_schedule rejected": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.048077,
+        "sites": 3
+      },
+      "pipeline_schedule rejected outer_loop": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.048077,
+        "sites": 3
+      },
+      "pipeline_schedule skipped": {
+        "events": 47,
+        "inputs": 26,
+        "mean_site_fraction": 0.458333,
+        "sites": 25
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 47,
+        "inputs": 26,
+        "mean_site_fraction": 0.458333,
+        "sites": 25
+      }
+    },
+    "inputs": 60,
+    "sites": 52,
+    "with_events": 49
+  },
+  "tests": {
+    "counts": {
+      "fuse_nested": {
+        "events": 69,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "fuse_nested accepted": {
+        "events": 28,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "fuse_nested accepted invariant_bounds": {
+        "events": 17,
+        "inputs": 17,
+        "mean_site_fraction": 0.024286,
+        "sites": 1
+      },
+      "fuse_nested accepted sliced_bounds": {
+        "events": 11,
+        "inputs": 11,
+        "mean_site_fraction": 0.015714,
+        "sites": 1
+      },
+      "fuse_nested skipped": {
+        "events": 41,
+        "inputs": 32,
+        "mean_site_fraction": 0.267879,
+        "sites": 8
+      },
+      "fuse_nested skipped no_inner_loop": {
+        "events": 41,
+        "inputs": 32,
+        "mean_site_fraction": 0.267879,
+        "sites": 8
+      },
+      "global_effect": {
+        "events": 84,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "global_effect rejected": {
+        "events": 84,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect": {
+        "events": 84,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "global_effect rejected unsupported_effect llvm.intr.assume": {
+        "events": 84,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "global_independence": {
+        "events": 188,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "global_independence accepted": {
+        "events": 66,
+        "inputs": 33,
+        "mean_site_fraction": 0.123593,
+        "sites": 5
+      },
+      "global_independence accepted independent": {
+        "events": 4,
+        "inputs": 2,
+        "mean_site_fraction": 0.053333,
+        "sites": 2
+      },
+      "global_independence accepted no_stores": {
+        "events": 62,
+        "inputs": 31,
+        "mean_site_fraction": 0.07026,
+        "sites": 3
+      },
+      "global_independence rejected": {
+        "events": 122,
+        "inputs": 38,
+        "mean_site_fraction": 0.2,
+        "sites": 6
+      },
+      "global_independence rejected read_write_distinct_arguments": {
+        "events": 32,
+        "inputs": 10,
+        "mean_site_fraction": 0.16,
+        "sites": 5
+      },
+      "global_independence rejected read_write_same_argument": {
+        "events": 6,
+        "inputs": 3,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "global_independence rejected unsupported_effect": {
+        "events": 84,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "licm_load": {
+        "events": 101,
+        "inputs": 42,
+        "mean_site_fraction": 0.231688,
+        "sites": 8
+      },
+      "licm_load accepted": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.003636,
+        "sites": 1
+      },
+      "licm_load accepted hoisted": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.003636,
+        "sites": 1
+      },
+      "licm_load rejected": {
+        "events": 100,
+        "inputs": 42,
+        "mean_site_fraction": 0.231688,
+        "sites": 8
+      },
+      "licm_load rejected loop_local_pointer": {
+        "events": 100,
+        "inputs": 42,
+        "mean_site_fraction": 0.231688,
+        "sites": 8
+      },
+      "load_reuse": {
+        "events": 31,
+        "inputs": 13,
+        "mean_site_fraction": 0.055714,
+        "sites": 2
+      },
+      "load_reuse rejected": {
+        "events": 31,
+        "inputs": 13,
+        "mean_site_fraction": 0.055714,
+        "sites": 2
+      },
+      "load_reuse rejected no_contract": {
+        "events": 25,
+        "inputs": 11,
+        "mean_site_fraction": 0.015714,
+        "sites": 1
+      },
+      "load_reuse rejected no_contract_different_padding": {
+        "events": 6,
+        "inputs": 2,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "membar": {
+        "events": 702,
+        "inputs": 104,
+        "mean_site_fraction": 0.467156,
+        "sites": 15
+      },
+      "membar inserted": {
+        "events": 702,
+        "inputs": 104,
+        "mean_site_fraction": 0.467156,
+        "sites": 15
+      },
+      "membar inserted cta_completion_all": {
+        "events": 105,
+        "inputs": 34,
+        "mean_site_fraction": 0.07,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all llvm.intr.assume": {
+        "events": 17,
+        "inputs": 17,
+        "mean_site_fraction": 0.024286,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.load": {
+        "events": 8,
+        "inputs": 8,
+        "mean_site_fraction": 0.011429,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all tt.return": {
+        "events": 34,
+        "inputs": 34,
+        "mean_site_fraction": 0.07,
+        "sites": 2
+      },
+      "membar inserted cta_completion_all ttg.convert_layout": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.001429,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttg.local_alloc": {
+        "events": 14,
+        "inputs": 8,
+        "mean_site_fraction": 0.011429,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.init_barrier": {
+        "events": 21,
+        "inputs": 21,
+        "mean_site_fraction": 0.03,
+        "sites": 1
+      },
+      "membar inserted cta_completion_all ttng.tmem_alloc": {
+        "events": 10,
+        "inputs": 10,
+        "mean_site_fraction": 0.014286,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared": {
+        "events": 33,
+        "inputs": 14,
+        "mean_site_fraction": 0.035,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.convert_layout": {
+        "events": 9,
+        "inputs": 9,
+        "mean_site_fraction": 0.0225,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttg.local_load": {
+        "events": 15,
+        "inputs": 12,
+        "mean_site_fraction": 0.03,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.inval_barrier": {
+        "events": 5,
+        "inputs": 5,
+        "mean_site_fraction": 0.0125,
+        "sites": 1
+      },
+      "membar inserted cta_completion_shared ttng.tc_gen5_mma": {
+        "events": 4,
+        "inputs": 2,
+        "mean_site_fraction": 0.005,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.01,
+        "sites": 1
+      },
+      "membar inserted cta_loop_entry_completion cf.br": {
+        "events": 7,
+        "inputs": 7,
+        "mean_site_fraction": 0.01,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification": {
+        "events": 5,
+        "inputs": 5,
+        "mean_site_fraction": 0.0125,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.async_copy_global_to_local": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.005,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttg.local_store": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.0025,
+        "sites": 1
+      },
+      "membar inserted cta_peer_notification ttng.tmem_store": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.005,
+        "sites": 1
+      },
+      "membar inserted cta_publication": {
+        "events": 40,
+        "inputs": 37,
+        "mean_site_fraction": 0.0625,
+        "sites": 2
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma": {
+        "events": 24,
+        "inputs": 21,
+        "mean_site_fraction": 0.033214,
+        "sites": 2
+      },
+      "membar inserted cta_publication ttng.tc_gen5_mma_scaled": {
+        "events": 16,
+        "inputs": 16,
+        "mean_site_fraction": 0.029286,
+        "sites": 2
+      },
+      "membar inserted cta_raw": {
+        "events": 50,
+        "inputs": 35,
+        "mean_site_fraction": 0.0725,
+        "sites": 3
+      },
+      "membar inserted cta_raw ttg.local_load": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.0025,
+        "sites": 1
+      },
+      "membar inserted cta_raw ttng.async_tma_copy_local_to_global": {
+        "events": 49,
+        "inputs": 34,
+        "mean_site_fraction": 0.07,
+        "sites": 2
+      },
+      "membar inserted cta_war": {
+        "events": 366,
+        "inputs": 102,
+        "mean_site_fraction": 0.462156,
+        "sites": 15
+      },
+      "membar inserted cta_war tt.reduce": {
+        "events": 26,
+        "inputs": 11,
+        "mean_site_fraction": 0.16,
+        "sites": 5
+      },
+      "membar inserted cta_war tt.scan": {
+        "events": 17,
+        "inputs": 8,
+        "mean_site_fraction": 0.12,
+        "sites": 4
+      },
+      "membar inserted cta_war ttg.async_copy_global_to_local": {
+        "events": 6,
+        "inputs": 6,
+        "mean_site_fraction": 0.015,
+        "sites": 1
+      },
+      "membar inserted cta_war ttg.convert_layout": {
+        "events": 146,
+        "inputs": 68,
+        "mean_site_fraction": 0.316085,
+        "sites": 12
+      },
+      "membar inserted cta_war ttg.local_alloc": {
+        "events": 21,
+        "inputs": 20,
+        "mean_site_fraction": 0.051071,
+        "sites": 3
+      },
+      "membar inserted cta_war ttng.init_barrier": {
+        "events": 27,
+        "inputs": 24,
+        "mean_site_fraction": 0.040714,
+        "sites": 2
+      },
+      "membar inserted cta_war ttng.inval_barrier": {
+        "events": 123,
+        "inputs": 47,
+        "mean_site_fraction": 0.095,
+        "sites": 3
+      },
+      "membar inserted cta_waw": {
+        "events": 96,
+        "inputs": 43,
+        "mean_site_fraction": 0.085,
+        "sites": 3
+      },
+      "membar inserted cta_waw ttg.convert_layout": {
+        "events": 6,
+        "inputs": 6,
+        "mean_site_fraction": 0.010714,
+        "sites": 2
+      },
+      "membar inserted cta_waw ttg.local_alloc": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.001429,
+        "sites": 1
+      },
+      "membar inserted cta_waw ttng.barrier_expect": {
+        "events": 89,
+        "inputs": 41,
+        "mean_site_fraction": 0.08,
+        "sites": 2
+      },
+      "partition_memory": {
+        "events": 28,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "partition_memory rejected": {
+        "events": 28,
+        "inputs": 28,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "partition_memory rejected hint_only": {
+        "events": 1,
+        "inputs": 1,
+        "mean_site_fraction": 0.001429,
+        "sites": 1
+      },
+      "partition_memory rejected schedule_cleared": {
+        "events": 27,
+        "inputs": 27,
+        "mean_site_fraction": 0.038571,
+        "sites": 1
+      },
+      "pipeline_expand": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.035,
+        "sites": 1
+      },
+      "pipeline_expand accepted": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.035,
+        "sites": 1
+      },
+      "pipeline_expand accepted multi_stage": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.035,
+        "sites": 1
+      },
+      "pipeline_latency": {
+        "events": 80,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "pipeline_latency accepted": {
+        "events": 43,
+        "inputs": 43,
+        "mean_site_fraction": 0.113571,
+        "sites": 3
+      },
+      "pipeline_latency accepted inferred_latency": {
+        "events": 43,
+        "inputs": 43,
+        "mean_site_fraction": 0.113571,
+        "sites": 3
+      },
+      "pipeline_latency skipped": {
+        "events": 37,
+        "inputs": 28,
+        "mean_site_fraction": 0.210022,
+        "sites": 8
+      },
+      "pipeline_latency skipped no_inferred_latency": {
+        "events": 34,
+        "inputs": 25,
+        "mean_site_fraction": 0.203593,
+        "sites": 7
+      },
+      "pipeline_latency skipped single_stage": {
+        "events": 3,
+        "inputs": 3,
+        "mean_site_fraction": 0.006429,
+        "sites": 2
+      },
+      "pipeline_load": {
+        "events": 166,
+        "inputs": 55,
+        "mean_site_fraction": 0.248117,
+        "sites": 8
+      },
+      "pipeline_load accepted": {
+        "events": 115,
+        "inputs": 43,
+        "mean_site_fraction": 0.113571,
+        "sites": 3
+      },
+      "pipeline_load accepted selected_for_latency": {
+        "events": 115,
+        "inputs": 43,
+        "mean_site_fraction": 0.113571,
+        "sites": 3
+      },
+      "pipeline_load rejected": {
+        "events": 11,
+        "inputs": 10,
+        "mean_site_fraction": 0.043452,
+        "sites": 3
+      },
+      "pipeline_load rejected async_width_under_32_bits": {
+        "events": 11,
+        "inputs": 10,
+        "mean_site_fraction": 0.043452,
+        "sites": 3
+      },
+      "pipeline_load skipped": {
+        "events": 40,
+        "inputs": 18,
+        "mean_site_fraction": 0.119307,
+        "sites": 5
+      },
+      "pipeline_load skipped no_dot_or_tmem_root": {
+        "events": 40,
+        "inputs": 18,
+        "mean_site_fraction": 0.119307,
+        "sites": 5
+      },
+      "pipeline_memory": {
+        "events": 80,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "pipeline_memory accepted": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.035,
+        "sites": 1
+      },
+      "pipeline_memory accepted global_independence": {
+        "events": 14,
+        "inputs": 14,
+        "mean_site_fraction": 0.035,
+        "sites": 1
+      },
+      "pipeline_memory rejected": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "pipeline_memory rejected unproven_global_independence": {
+        "events": 2,
+        "inputs": 2,
+        "mean_site_fraction": 0.04,
+        "sites": 1
+      },
+      "pipeline_memory skipped": {
+        "events": 64,
+        "inputs": 44,
+        "mean_site_fraction": 0.232879,
+        "sites": 8
+      },
+      "pipeline_memory skipped no_schedule": {
+        "events": 64,
+        "inputs": 44,
+        "mean_site_fraction": 0.232879,
+        "sites": 8
+      },
+      "pipeline_reschedule": {
+        "events": 80,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "pipeline_reschedule skipped": {
+        "events": 80,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "pipeline_reschedule skipped existing_schedule_retained": {
+        "events": 16,
+        "inputs": 16,
+        "mean_site_fraction": 0.075,
+        "sites": 2
+      },
+      "pipeline_reschedule skipped no_initial_schedule": {
+        "events": 64,
+        "inputs": 44,
+        "mean_site_fraction": 0.232879,
+        "sites": 8
+      },
+      "pipeline_schedule": {
+        "events": 80,
+        "inputs": 60,
+        "mean_site_fraction": 0.307879,
+        "sites": 9
+      },
+      "pipeline_schedule accepted": {
+        "events": 43,
+        "inputs": 43,
+        "mean_site_fraction": 0.113571,
+        "sites": 3
+      },
+      "pipeline_schedule accepted multi_stage": {
+        "events": 43,
+        "inputs": 43,
+        "mean_site_fraction": 0.113571,
+        "sites": 3
+      },
+      "pipeline_schedule skipped": {
+        "events": 37,
+        "inputs": 28,
+        "mean_site_fraction": 0.210022,
+        "sites": 8
+      },
+      "pipeline_schedule skipped no_initial_schedule": {
+        "events": 37,
+        "inputs": 28,
+        "mean_site_fraction": 0.210022,
+        "sites": 8
+      }
+    },
+    "inputs": 153,
+    "sites": 25,
+    "with_events": 108
+  }
+}

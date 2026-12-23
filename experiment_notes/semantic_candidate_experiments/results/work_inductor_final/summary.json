@@ -1,0 +1,252 @@
+{
+  "cache": "/tmp/work-inductor-main",
+  "capture_driver": "f73465f1f776f74e0c26a15ab621ab046c3efb48427f34b4318d0e237903817d",
+  "compiled": 67,
+  "compiler": "99879cd5122a969cc91e3b2202adf30ed04014b63fc43c4496ca2afe249bea34",
+  "cuda": "13.0",
+  "definitions": 49,
+  "driver": "9b4e6d2bb0f0884ccf609bbcd1c3ec8465b9ccf7a13d56337189b80acd3d4027",
+  "families": 8,
+  "gpu": "NVIDIA B200",
+  "graphs": [
+    {
+      "compiled": 4,
+      "family": "normalization",
+      "gradients": 4,
+      "operation": "residual_layer_norm",
+      "shapes": [
+        [
+          512,
+          768
+        ],
+        [
+          512,
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 5,
+      "family": "classification",
+      "gradients": 1,
+      "operation": "vocabulary_cross_entropy",
+      "shapes": [
+        [
+          256,
+          32000
+        ],
+        [
+          256
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 12,
+      "family": "vision",
+      "gradients": 3,
+      "operation": "group_norm_pool",
+      "shapes": [
+        [
+          8,
+          64,
+          32,
+          32
+        ],
+        [
+          64
+        ],
+        [
+          64
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 3,
+      "family": "attention",
+      "gradients": 3,
+      "operation": "causal_attention",
+      "shapes": [
+        [
+          4,
+          8,
+          256,
+          64
+        ],
+        [
+          4,
+          8,
+          256,
+          64
+        ],
+        [
+          4,
+          8,
+          256,
+          64
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 6,
+      "family": "indexing",
+      "gradients": 1,
+      "operation": "embedding_bag_mean",
+      "shapes": [
+        [
+          4096,
+          128
+        ],
+        [
+          128,
+          32
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 4,
+      "family": "mlp",
+      "gradients": 3,
+      "operation": "swiglu",
+      "shapes": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 7,
+      "family": "normalization",
+      "gradients": 2,
+      "operation": "rms_norm",
+      "shapes": [
+        [
+          512,
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 10,
+      "family": "vision",
+      "gradients": 1,
+      "operation": "bilinear_upsample",
+      "shapes": [
+        [
+          4,
+          32,
+          32,
+          32
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 5,
+      "family": "ranking",
+      "gradients": 2,
+      "operation": "cosine_embedding",
+      "shapes": [
+        [
+          128,
+          64,
+          384
+        ],
+        [
+          128,
+          1,
+          384
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 3,
+      "family": "scan",
+      "gradients": 1,
+      "operation": "discounted_rewards",
+      "shapes": [
+        [
+          32,
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 5,
+      "family": "indexing",
+      "gradients": 2,
+      "operation": "weighted_scatter",
+      "shapes": [
+        [
+          4096,
+          64
+        ],
+        [
+          4096,
+          1
+        ],
+        [
+          4096,
+          64
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "compiled": 3,
+      "family": "classification",
+      "gradients": 1,
+      "operation": "binary_logits_loss",
+      "shapes": [
+        [
+          2048,
+          512
+        ],
+        [
+          2048,
+          512
+        ]
+      ],
+      "status": "passed"
+    }
+  ],
+  "provenance": "The saved kernel map was renamed from kernels.json to index.json after capture. This filename change is the only difference between the capture and current driver.",
+  "revision": "36cdac264c69f021b002e19903f738137ebe84d3",
+  "scope": "FP32 static fullgraph Inductor forward and autograd vs eager. First compile attribution. Compiled candidates, not launch counts. No performance measurements.",
+  "seed": 1729,
+  "tolerance": {
+    "atol": 5e-05,
+    "rtol": 0.0005
+  },
+  "torch": "2.14.1+cu130",
+  "torch_revision": "5c4886908584029761b579af026dcfb627c84070",
+  "triton": "3.9.0"
+}

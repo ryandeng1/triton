@@ -1,0 +1,4272 @@
+{
+  "summary": {
+    "original": {
+      "adjacent_variants": 48,
+      "adjacent_sites": 5,
+      "adjacent_equal": [
+        "67a4ce7c5cc327f0c55bafa36f1af5ea33fc4cdde20eb9b45c8f50f1a950a9bc"
+      ],
+      "variants": 1182,
+      "sites": 79,
+      "repeated_variants": 84,
+      "repeated_sites": 5,
+      "sass_fewer": 52,
+      "sass_more": 20,
+      "equal_variants": 12,
+      "equal_sites": {
+        "kernel.py:79/matmul_kernel": 1,
+        "_p_matmul.py:151/_p_matmul": 10,
+        "_matmul.py:102/_matmul": 1
+      }
+    },
+    "inductor": {
+      "adjacent_variants": 7,
+      "adjacent_sites": 6,
+      "adjacent_equal": [
+        "3bba5d804371ff2f10d8acbdddedef8fa9304a3bc1af555eee7e1cad44106a06",
+        "65643cbcc517e33b3cf42caeee769896c00a195e49bd27b5d468fbdf3f6a8cb1",
+        "cb7ef6022c848169545d65b03c7f571b78cf47f34142085aa292e50e1f64781e"
+      ],
+      "variants": 67,
+      "sites": 49,
+      "repeated_variants": 12,
+      "repeated_sites": 9,
+      "sass_fewer": 9,
+      "sass_more": 0,
+      "equal_variants": 3,
+      "equal_sites": {
+        "group_norm_pool/c7eerouvfdkzqrdny3rkldfhqvnauxr6tj2ey5shizvxgiiznm7e/triton_red_fused_native_group_norm_silu_0": 2,
+        "group_norm_pool/ci6gxutqh53osvmb7u6zspr6ek6tyqu43qrllyidnf4idbb3bagy/triton_per_fused_avg_pool2d_backward_native_group_norm_native_group_norm_backward_silu_backward_0": 1
+      }
+    },
+    "external": {
+      "adjacent_variants": 0,
+      "adjacent_sites": 0,
+      "adjacent_equal": [],
+      "variants": 58,
+      "sites": 58,
+      "repeated_variants": 1,
+      "repeated_sites": 1,
+      "sass_fewer": 0,
+      "sass_more": 0,
+      "equal_variants": 1,
+      "equal_sites": {
+        "token_gather.py:23/token_gather_sum_kernel": 1
+      }
+    }
+  },
+  "candidates": [
+    {
+      "group": "original",
+      "key": "67a4ce7c5cc327f0c55bafa36f1af5ea33fc4cdde20eb9b45c8f50f1a950a9bc",
+      "site": "kernel.py:79/matmul_kernel",
+      "llir": "764a163a99351df89ce5cad7ae5da2f26269cb49403356760993c2d22086fffb",
+      "ptx": "45f2632abf2095c0b919726329987c1542abc92c819bc9186a79037610a9e18a",
+      "llvm_line_groups": [
+        [
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        [
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 32,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "105659dff823e08f7dc590f7e20e05f37baaed8d008c789f2d4c6f6b0155d464",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "6c6c65b8a8cb0a5e24b7b47d530b62910952d199522602d3dbc1609f78523bf8",
+      "ptx": "e83d3651b02c5b9427a2b153e7dfd2e2ce2728a5abdb23cc9f91aa64cd52e408",
+      "llvm_line_groups": [
+        [
+          203,
+          227
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 5,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "1da7eacdd6793c5462cfc6c5114b598ea0c57fc6ca8b02c8967869b9c51681b1",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "98be00cf4ae03e614ccafdf05e9f2cf58ae6ac31f0b12f3a3a9e561459d732b0",
+      "ptx": "f53e860a3dd486dfe6821c36880f3f0e8ab20c2c520bcdf4e90f4a48e9254cf4",
+      "llvm_line_groups": [
+        [
+          203,
+          227
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 5,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "3ad4870e3f4b274c63fc54e67cdf01cf9675ce05ccc52149b8caf059c31ad605",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "3d257b774c1b3f4835948e7d22020fd7ce3f92573e27bfb84226c1b6cd26f472",
+      "ptx": "5a91c509a396db3de20c2b9bfd4c2d0b57f01005b7e3ab07a2df867866b13d86",
+      "llvm_line_groups": [
+        [
+          169,
+          193
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 37,
+      "sass_loads": 42
+    },
+    {
+      "group": "original",
+      "key": "4f337ed8ea6cdf92edbb128e798d8d16bc8c2edcf945ecd3fb64375a331554e9",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "c95389f3c74d6b66bd6b6f336af16617c8f32b2597324e48f593aaf76c58022c",
+      "ptx": "f7ef499b4fb3f714c7d11f819245a565823c5d6cf3966683973208e8fc5d5a19",
+      "llvm_line_groups": [
+        [
+          217,
+          225
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 5,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "6c39967903a3661e104388e1d1761f8f0219d8bbdf8f3652e624251a5b76f213",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "405aad54200a182f87a32e57806e9c65aa37bec9643b44a51ffb7a009c4a96e2",
+      "ptx": "452b5d140414aec12da777e8ac24f6cb940ef282d634ea9642669f7408b3fa64",
+      "llvm_line_groups": [
+        [
+          253,
+          268
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 9,
+      "sass_loads": 14
+    },
+    {
+      "group": "original",
+      "key": "9f8fc05bdbf345a13d3e649981a59530885641d4e430441e326dbedcbb40ed1c",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "19a913899428dba31c23da5e7da96f7706230b82c74a49d29e3e6c88bbdf2f9a",
+      "ptx": "0a8e1a323f8bb7e2edf7b8bc948eb31a4d779ef046bb7ddf03af9ae74ba62d71",
+      "llvm_line_groups": [
+        [
+          166,
+          190
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 21,
+      "sass_loads": 26
+    },
+    {
+      "group": "original",
+      "key": "b56fc13d75953ed0fc4826d40e45bb4b10d62eab7cc43430649d07b6c70c6d9f",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "6ffaecc95b4b515803896bba671fd4fe91290d11d12ceff260637770946c39c9",
+      "ptx": "9ad49d362454b0bc824ba8f26717ec5e8832d826f1bb7e3732057531b43c43a0",
+      "llvm_line_groups": [
+        [
+          528,
+          737
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 10,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "ba22f2bfd76b14cb9ab68a898e350b738fe1a01bf2d850a8147405f6c6dbeba3",
+      "site": "_matmul.py:102/_matmul",
+      "llir": "69741c932fd6a7f046be44532dbf16f2ee73f5ff02a7be5a7323c4e109d2968c",
+      "ptx": "6873684acb7a9ebbe5d82c809585f5a1997efc2b422164f0e324c203f8b2b4bc",
+      "llvm_line_groups": [
+        [
+          661,
+          662
+        ],
+        [
+          663,
+          664
+        ],
+        [
+          665,
+          666
+        ],
+        [
+          667,
+          668
+        ],
+        [
+          669,
+          670
+        ],
+        [
+          671,
+          672
+        ],
+        [
+          673,
+          674
+        ],
+        [
+          675,
+          676
+        ]
+      ],
+      "extra_calls": 8,
+      "ptx_loads": 16,
+      "sass_loads": 8
+    },
+    {
+      "group": "original",
+      "key": "c3026779bb2a089711c134578b397387dc92a4f9f6ca0c03d07176a539722752",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "aff9406a3068d5d69960446dc37a3b5dc87ce1989ba0acd62f152b1fa702ebb8",
+      "ptx": "d684fee2e42e08ae16f72bb4e13c929782014b6a83fa427586d29c7218bafbd2",
+      "llvm_line_groups": [
+        [
+          166,
+          190
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 21,
+      "sass_loads": 26
+    },
+    {
+      "group": "original",
+      "key": "e1e29c94cc472e8623c5460bb1760981811efd68065581c9d2a25538bb078b1c",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "5a62d39c2468296525d269d9119fd64ddc6474fafd0a8ba2df504ce1f6e359ac",
+      "ptx": "821e524f995da220d01d47ef86a38b62a3f8b3891b2b6dee7e43f12ec604cb4c",
+      "llvm_line_groups": [
+        [
+          345,
+          613
+        ],
+        [
+          346,
+          614
+        ],
+        [
+          347,
+          615
+        ],
+        [
+          348,
+          616
+        ],
+        [
+          349,
+          617
+        ],
+        [
+          350,
+          618
+        ],
+        [
+          351,
+          619
+        ],
+        [
+          352,
+          620
+        ]
+      ],
+      "extra_calls": 8,
+      "ptx_loads": 16,
+      "sass_loads": 16
+    },
+    {
+      "group": "original",
+      "key": "e29ceb5e6c6acdd0949ad82cce4ef52f64a795550c899a2ddf6c384bef8e663f",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "b2547c91092b45ae9698449e568abee120ec30392769c71ad2fc72c875eb38d6",
+      "ptx": "789c9cd1dc29302fb3c098e33e36d1ac182a9685c7b02bb0472aeae6d3847653",
+      "llvm_line_groups": [
+        [
+          528,
+          737
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 10,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "e9759d1b36da70123b7e0a9446b5e75babb202bae34da5b58e17441cd9d4edd3",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "e73efefa8410ddf59f9d084f9f5c4a6ca32070ec2c65e4540c75cdaaf4c6a5fe",
+      "ptx": "de32b10d1a31d360c812583073a51d1fd2dcab36ec120700827b6c82195cd5c5",
+      "llvm_line_groups": [
+        [
+          169,
+          193
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 37,
+      "sass_loads": 42
+    },
+    {
+      "group": "original",
+      "key": "0640af38fbdc45187905ea6a5616bcce76c969277a427f212f303462b90c4ee7",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "82a5808bf28a6a5fd8ed99d10a4316dc5c4a7ad7e2cfec3254369b9c6b65c1bd",
+      "ptx": "1a106f49ddd7ec9f7bb885f72bb83c3ba2877c24ca51addef3ebb86ff40fba7a",
+      "llvm_line_groups": [
+        [
+          248,
+          276
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 14,
+      "sass_loads": 19
+    },
+    {
+      "group": "original",
+      "key": "069005214d9ca274a11adad9337a6d4964c15d281f4936696c6cc2153bc335b8",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "5825b1f1e421fe9681a07944b8a7654ae20587cbc0c2b6b914779f36e6c8d8f5",
+      "ptx": "0b1d0ce14c24448fa251b788b48933f45c957a4e6197bc5634ca0363565c396d",
+      "llvm_line_groups": [
+        [
+          691,
+          806,
+          916,
+          1026
+        ]
+      ],
+      "extra_calls": 3,
+      "ptx_loads": 36,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "0f44a754cca075fbadd18cd61a5b1f5db2f200c93ae55353a8f3ed5e240493b2",
+      "site": "_matmul.py:102/_matmul",
+      "llir": "7b74f2c427d00ff1fdc174d0caea8368e257a5a940ab47736812e3cc22b52f6b",
+      "ptx": "e5e6a2c2fef67b3e7f3395a6787e5fa284283a80b2b811d6227df82743cafbce",
+      "llvm_line_groups": [
+        [
+          1910,
+          1913
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 11,
+      "sass_loads": 11
+    },
+    {
+      "group": "original",
+      "key": "1431194f150f70e054f5db9420891e193b56612b7745ab76f7317b09fb5da85d",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "ca5c18e18b9ff17a46d9e718aed05c359f562cfabf457617a456ec20eb0bc558",
+      "ptx": "65c5b8879c2bebdf620a616471757e032bc7d3808c74ffa382183d11dc031540",
+      "llvm_line_groups": [
+        [
+          530,
+          531,
+          532,
+          533
+        ],
+        [
+          534,
+          535,
+          536,
+          537
+        ],
+        [
+          538,
+          539,
+          540,
+          541
+        ],
+        [
+          542,
+          543,
+          544,
+          545
+        ],
+        [
+          546,
+          547,
+          548,
+          549
+        ],
+        [
+          550,
+          551,
+          552,
+          553
+        ],
+        [
+          554,
+          555,
+          556,
+          557
+        ],
+        [
+          558,
+          559,
+          560,
+          561
+        ],
+        [
+          562,
+          563,
+          564,
+          565
+        ],
+        [
+          566,
+          567,
+          568,
+          569
+        ],
+        [
+          570,
+          571,
+          572,
+          573
+        ],
+        [
+          574,
+          575,
+          576,
+          577
+        ],
+        [
+          578,
+          579,
+          580,
+          581
+        ],
+        [
+          582,
+          583,
+          584,
+          585
+        ],
+        [
+          586,
+          587,
+          588,
+          589
+        ],
+        [
+          590,
+          591,
+          592,
+          593
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "1874f30cfce19713583fde149b4be39a710f37d829d7478e26a22a85524ce8aa",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "202a9fe7ac8fe7cfccf16d95e549e2058f4a2920274b09e4bb676796a8056906",
+      "ptx": "526b92029b86e378feeae5031b181bdc85df1408ce63e4e45e10897872019bdf",
+      "llvm_line_groups": [
+        [
+          120,
+          121,
+          122,
+          123
+        ],
+        [
+          124,
+          125,
+          126,
+          127
+        ],
+        [
+          128,
+          129,
+          130,
+          131
+        ],
+        [
+          132,
+          133,
+          134,
+          135
+        ],
+        [
+          136,
+          137,
+          138,
+          139
+        ],
+        [
+          140,
+          141,
+          142,
+          143
+        ],
+        [
+          144,
+          145,
+          146,
+          147
+        ],
+        [
+          148,
+          149,
+          150,
+          151
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 40,
+      "sass_loads": 16
+    },
+    {
+      "group": "original",
+      "key": "1a80c66c1f6da44cde5ffe7e5d1558813507872e48924788e3a734a54762b183",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "07ba5f262940c2c99decd8a9bff12e478f519d7d412943a2d49d289c6b93ddda",
+      "ptx": "5fb936422aa948a48728acba4d8dcfe17c5762d19aa8ab26a53d2d146e8f5322",
+      "llvm_line_groups": [
+        [
+          554,
+          555,
+          556,
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569
+        ],
+        [
+          570,
+          571,
+          572,
+          573,
+          574,
+          575,
+          576,
+          577,
+          578,
+          579,
+          580,
+          581,
+          582,
+          583,
+          584,
+          585
+        ],
+        [
+          586,
+          587,
+          588,
+          589,
+          590,
+          591,
+          592,
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601
+        ],
+        [
+          602,
+          603,
+          604,
+          605,
+          606,
+          607,
+          608,
+          609,
+          610,
+          611,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617
+        ]
+      ],
+      "extra_calls": 60,
+      "ptx_loads": 128,
+      "sass_loads": 68
+    },
+    {
+      "group": "original",
+      "key": "1c7fcc900f3dcfadd6e35844db223fa46132dea4ec7670e854739dd0a7cddcab",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "43526c630a4c52bd7a87b22b058298bad32bd346b54ef3c17bc902f762617ebb",
+      "ptx": "6cae3e36cd9f6f1b2a88587601ac0573ed789149644ed6881a257f5fa31793ac",
+      "llvm_line_groups": [
+        [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ],
+        [
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "246bc2caad590938c2392db7bcc5206db0797b2366a0e633bd7d96838d583950",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "9812111152ca22044a5081732aa0edee9e6b4b77f55624426655e57f3c266f7f",
+      "ptx": "5c4abcb6bf4a2bd2e2ebe12443797450ef2b6c7dda615aa0d3fed49117de2951",
+      "llvm_line_groups": [
+        [
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ],
+        [
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 35,
+      "sass_loads": 5
+    },
+    {
+      "group": "original",
+      "key": "261a31a776860a266ff4163161c6edf4206e05dbd418eafc501bce3a8e233110",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "6ba024593eb45f04a2a3b9b67c478ac88548e4bf414fcc570a7d0bee2836e493",
+      "ptx": "6125c7cc80b3473ac810255b839dd00d312f1c3fcb6c69826d23c3c7f0dff676",
+      "llvm_line_groups": [
+        [
+          120,
+          121,
+          122,
+          123
+        ],
+        [
+          124,
+          125,
+          126,
+          127
+        ],
+        [
+          128,
+          129,
+          130,
+          131
+        ],
+        [
+          132,
+          133,
+          134,
+          135
+        ],
+        [
+          136,
+          137,
+          138,
+          139
+        ],
+        [
+          140,
+          141,
+          142,
+          143
+        ],
+        [
+          144,
+          145,
+          146,
+          147
+        ],
+        [
+          148,
+          149,
+          150,
+          151
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 40,
+      "sass_loads": 16
+    },
+    {
+      "group": "original",
+      "key": "267b44366b47fa8751fa5fa2a40a9236943ed46369e341ec0197e3ed03b83fd1",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "ee815544961b24f8073776936d0ba22686ead325d3db4bfa2be85bedf411708e",
+      "ptx": "e43ad39e6cea6eab7b09fc3a9cf8941f26ce3a2d2ad17e1d0921b6228037b32b",
+      "llvm_line_groups": [
+        [
+          611,
+          5454
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 28,
+      "sass_loads": 28
+    },
+    {
+      "group": "original",
+      "key": "2df76514072bbf8e1ea7927e080582802682aab870bf7eb9963bff3bd0bb7be5",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "1f28f5beab7107ba1b4e3d9aac41f0c9b94a92f2f7a9c72513acf1caba64bc9c",
+      "ptx": "459635b3b91b621a27f957524cb66b3b30ee9984e162d904b9d485dc5b08411f",
+      "llvm_line_groups": [
+        [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 36,
+      "sass_loads": 6
+    },
+    {
+      "group": "original",
+      "key": "2fdc70d5af0b2533a1c79c021c8997bb1a1106db57852192e02c71a7125322aa",
+      "site": "_matmul.py:102/_matmul",
+      "llir": "c05b354d0158aa76196c6fc8a00894b7c986707ce2fcca82dbd3a4c15d8ed4b4",
+      "ptx": "50c5ebdb177f7b8d4271256582d52067ed2a1c28208a45b353cf12bf6f8b804d",
+      "llvm_line_groups": [
+        [
+          87,
+          88
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 26,
+      "sass_loads": 25
+    },
+    {
+      "group": "original",
+      "key": "31f09b0faa03542d08b856678b2f88a0ffb67ee25a810c131ec9152f22f43325",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "6d5354376004f6eafe410bc3e611160dbfad50bd53e99c50b4d02b0866156f1e",
+      "ptx": "80061ad5e117ea612dc00fa9aa19e6b575d72ebee41c411f2f246d8a0e9db62a",
+      "llvm_line_groups": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ],
+        [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 65,
+      "sass_loads": 35
+    },
+    {
+      "group": "original",
+      "key": "32dcc21e7f09599a1f75fbfef00b737fa6bbcdbc4203e87bfcec7f4ae5c81788",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "69db7756168b89d84be12a3cc4dc1bb4c5b6f9db51a822d338c7de8231920395",
+      "ptx": "69f34282b422379618f9804889f14abe9c313d2dde261f381ada3b9d38ffa89a",
+      "llvm_line_groups": [
+        [
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "3489a7cd66c6fb3abeeb59e502e524c685af20a5a43cc3951e481f62319a1caa",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "b11b7917e89b531224512346a6b128187535f59a2e6378b5509a33c5e9148735",
+      "ptx": "9377c636e0d23a5cdf0e6170d354bb44f2f6caa56760757b99b069a4f23d1031",
+      "llvm_line_groups": [
+        [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 36,
+      "sass_loads": 6
+    },
+    {
+      "group": "original",
+      "key": "3e7fb2685070b14c93a6dfce8ca9fc83f413170f8f9ecbbcc3ef5547d8201297",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "99d370f02a822948f69e160f48a9cb2bf23b311e30e7200301e4ef2f13c96acc",
+      "ptx": "54ff7e62ad40df79619f0f27968c7a3d7b982c2d9c7fc253703408ece0165f75",
+      "llvm_line_groups": [
+        [
+          604,
+          5381
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 27,
+      "sass_loads": 27
+    },
+    {
+      "group": "original",
+      "key": "40e27eb39152cde70d8c13c5ea9f5cd088fdd4ac1b2370aa1e09041adac08c5c",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "2420d23e6fd6ecd9399947faf9f65c4bc12e91e272491bca22f6da474a031274",
+      "ptx": "7255efcf5bd7d327114bda20874aec350bbe7756f43097920cfc500ef8a81f66",
+      "llvm_line_groups": [
+        [
+          368,
+          369
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 11,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "4726c99bebb711cccce83682e1d6eed35113918859b3100006fda1a9c777463b",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "1e966b0cdd953bb1eecce4addfbd6da3e90b6f7d9faf57f6e6ba48e2c2b451bc",
+      "ptx": "269ade35474da733c2a95e8cdbed92aba98cc555ff3be3fad82a794128372278",
+      "llvm_line_groups": [
+        [
+          118,
+          122,
+          126,
+          130
+        ],
+        [
+          119,
+          123,
+          127,
+          131
+        ],
+        [
+          120,
+          124,
+          128,
+          132
+        ],
+        [
+          121,
+          125,
+          129,
+          133
+        ],
+        [
+          134,
+          138,
+          142,
+          146
+        ],
+        [
+          135,
+          139,
+          143,
+          147
+        ],
+        [
+          136,
+          140,
+          144,
+          148
+        ],
+        [
+          137,
+          141,
+          145,
+          149
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 64,
+      "sass_loads": 40
+    },
+    {
+      "group": "original",
+      "key": "4c3215c22b35d0fa9220b6f83345579b5185f1f5a1d5cb7c14c073d1035ed1f8",
+      "site": "_matmul.py:102/_matmul",
+      "llir": "6736f1008b3e4d9999ea24dc1c8d58fd0b91a0220859998d5f8bdf8d7a181b77",
+      "ptx": "6da5a5777890f70bd185a2a44fcf476ca5d8fdfa99ec14dc706da9afd94ec2e0",
+      "llvm_line_groups": [
+        [
+          66,
+          68
+        ],
+        [
+          67,
+          69
+        ]
+      ],
+      "extra_calls": 2,
+      "ptx_loads": 50,
+      "sass_loads": 48
+    },
+    {
+      "group": "original",
+      "key": "4e76b81b5bd79eace7e129332198f305472c069bfbc44e3e00b32074b5fdded0",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "a6a69b230f814897aea3443342c2e6a404a9be73aa15eb41f98306303608555d",
+      "ptx": "927e9ce2a33d8224aed5c9bd7a330a5839113ea734003b6a3405d231c796a1ba",
+      "llvm_line_groups": [
+        [
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "519858b0386950bfd79ea6cad40f2c0a33269fa8602b08b251b56797e483a416",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "1d095dcc11ae7fd47f3cae570b0b6681e41ce9315c7e39a337eb98cfec19f286",
+      "ptx": "12b057d3affd03f6e80727fcceef4e9d2f3e2305fc550fced0599c6508591972",
+      "llvm_line_groups": [
+        [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ],
+        [
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 35,
+      "sass_loads": 5
+    },
+    {
+      "group": "original",
+      "key": "59e737752f7bec4c7d1bc98999f4e7ed0f7bb75a97852b90a26add56f5a5967f",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "690c97c2147d9c6d5517cfd9ce51767b502931197a509efe469e73b9f88bd72d",
+      "ptx": "93a97ecc347318a1b4f9d60d41ad40fd7d7639dc52628d1ec5bba24a6ff21b6b",
+      "llvm_line_groups": [
+        [
+          133,
+          134,
+          135,
+          136
+        ],
+        [
+          137,
+          138,
+          139,
+          140
+        ],
+        [
+          141,
+          142,
+          143,
+          144
+        ],
+        [
+          145,
+          146,
+          147,
+          148
+        ],
+        [
+          149,
+          150,
+          151,
+          152
+        ],
+        [
+          153,
+          154,
+          155,
+          156
+        ],
+        [
+          157,
+          158,
+          159,
+          160
+        ],
+        [
+          161,
+          162,
+          163,
+          164
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 64,
+      "sass_loads": 40
+    },
+    {
+      "group": "original",
+      "key": "5dc08138599134326c73d498c6ee3fef2d952a7afde2814ca5d54e12f9428bfa",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "4137c661a3a51447574efad2f857d62b3785ac029da698d0f0e8381bfa26e68d",
+      "ptx": "dd32a68c0c987096f622ab9645f95f54d6151900d975f1707199fe50f07f9bf8",
+      "llvm_line_groups": [
+        [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        [
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 64,
+      "sass_loads": 34
+    },
+    {
+      "group": "original",
+      "key": "5f82673ab69f4416a5e71c20fd271c00e7a775fbc1e862425437eaa6b5309b4e",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "eed9bd553e3f2946dc90f42950f5c56b35a56d3b626f6d89db0174c2274f144c",
+      "ptx": "4dea6c77b178dab977708e6ca52d7f873925dae697318b3c29ee91b0530b73cf",
+      "llvm_line_groups": [
+        [
+          217,
+          225
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 5,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "5fefd07573ea9c038042f83b3790589f0d48dfa2a7855db38fcc421ec03f547d",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "37297ef45f7a7abea441147c15b0e9fd87381bd9f9064fdbad15ff41bdf8e308",
+      "ptx": "d821a35779742d34d6d29a0048bcbe9324a135d9c87ed326a95ad686b14cb95d",
+      "llvm_line_groups": [
+        [
+          367,
+          368,
+          369,
+          370
+        ],
+        [
+          371,
+          372,
+          373,
+          374
+        ],
+        [
+          375,
+          376,
+          377,
+          378
+        ],
+        [
+          379,
+          380,
+          381,
+          382
+        ],
+        [
+          383,
+          384,
+          385,
+          386
+        ],
+        [
+          387,
+          388,
+          389,
+          390
+        ],
+        [
+          391,
+          392,
+          393,
+          394
+        ],
+        [
+          395,
+          396,
+          397,
+          398
+        ],
+        [
+          399,
+          400,
+          401,
+          402
+        ],
+        [
+          403,
+          404,
+          405,
+          406
+        ],
+        [
+          407,
+          408,
+          409,
+          410
+        ],
+        [
+          411,
+          412,
+          413,
+          414
+        ],
+        [
+          415,
+          416,
+          417,
+          418
+        ],
+        [
+          419,
+          420,
+          421,
+          422
+        ],
+        [
+          423,
+          424,
+          425,
+          426
+        ],
+        [
+          427,
+          428,
+          429,
+          430
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "62aa3bdac0acedc2894fb31798ceecadbff9c3bf3db08518967e1eb699dfee13",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "7f3f9eea315e3c078c795ea900a1aa0045b1184742188a78924af55ce28f2db2",
+      "ptx": "31fce7cc0aec4da0cd5cbd5b806d0d9810b4edb63667042440a16a7046c08efc",
+      "llvm_line_groups": [
+        [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ],
+        [
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 35,
+      "sass_loads": 5
+    },
+    {
+      "group": "original",
+      "key": "70447619003e2bf716b13d485951a0a8563a4e6d32587340f38865a9d6e27bdc",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "ea369f92242b2a08d175a38b4a3567239c5cfac27cc36857ff9261a2917f94dd",
+      "ptx": "099cfcd735bf17a7ab38d6d1c5518c8182e2085a4cf750eae8b8a3e73347f955",
+      "llvm_line_groups": [
+        [
+          686,
+          687,
+          688,
+          689
+        ],
+        [
+          690,
+          691,
+          692,
+          693
+        ],
+        [
+          694,
+          695,
+          696,
+          697
+        ],
+        [
+          698,
+          699,
+          700,
+          701
+        ],
+        [
+          702,
+          703,
+          704,
+          705
+        ],
+        [
+          706,
+          707,
+          708,
+          709
+        ],
+        [
+          710,
+          711,
+          712,
+          713
+        ],
+        [
+          714,
+          715,
+          716,
+          717
+        ],
+        [
+          718,
+          719,
+          720,
+          721
+        ],
+        [
+          722,
+          723,
+          724,
+          725
+        ],
+        [
+          726,
+          727,
+          728,
+          729
+        ],
+        [
+          730,
+          731,
+          732,
+          733
+        ],
+        [
+          734,
+          735,
+          736,
+          737
+        ],
+        [
+          738,
+          739,
+          740,
+          741
+        ],
+        [
+          742,
+          743,
+          744,
+          745
+        ],
+        [
+          746,
+          747,
+          748,
+          749
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "71819436802391a1df49fd9ded43c4dca6d5de5e3db85846f734eab9d8657d46",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "14814c74c4419235d34a5757c85590a13d10f8a2deda761749633cf929eebdfd",
+      "ptx": "a8ece9d0a05fc74981db0063e86192a9677711eef366ece5d10f96fad8a8c699",
+      "llvm_line_groups": [
+        [
+          219,
+          243
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 5,
+      "sass_loads": 10
+    },
+    {
+      "group": "original",
+      "key": "720e316558faf05a81dd2108e47c18e4c8a6d5eeb51b2ed8dc1f04b617a36104",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "8fa18a51bfea210ec72e5c29afdd030cd132a88c4fb579214aa3144512df257c",
+      "ptx": "16f480672a41ad76cc33b7b3fbb9c7aee8e94cdf4fa3db271d18d0e94bfd8689",
+      "llvm_line_groups": [
+        [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        [
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 64,
+      "sass_loads": 34
+    },
+    {
+      "group": "original",
+      "key": "73c4c632c0e2e0ac0dfcd22f181b865b331761c43cc90eefcfc86a7e242e8470",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "9fa7ee676246e6ba7d9609f54c27a7e0005aa2241625b640828409c533ccad96",
+      "ptx": "a17c1d00f9398b017a264d086462d8a2b03bea70719f80ccee2f5815e1cda2ee",
+      "llvm_line_groups": [
+        [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 36,
+      "sass_loads": 6
+    },
+    {
+      "group": "original",
+      "key": "751a47fdf87b347bdef86a02fa9b90f61a261518d0d93b262a284e46379923a1",
+      "site": "_matmul.py:102/_matmul",
+      "llir": "6a95b0f82ea9993e92621ae3ef95fa1d2db1043b87c962532381d51e33c7baff",
+      "ptx": "30b3c7739e745ee0018c3af946ce8e65a7f6100f181ae96c1202be9d6cbf8e7f",
+      "llvm_line_groups": [
+        [
+          83,
+          84
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 28,
+      "sass_loads": 27
+    },
+    {
+      "group": "original",
+      "key": "757abb768672cba6d0c032763bc4b7ba6f69d19991c000c9b78874146373ad57",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "ff8f32ebeee171d899ae6ca3f2979e0cb7fc449d5d0939b271740ad73f73d825",
+      "ptx": "df096126b4a6546e9d4d81d9896a01925629ea8dadc2d79cceb92b032e92a7db",
+      "llvm_line_groups": [
+        [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ],
+        [
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "79c71129565990db3cedb9e5cf330f2acac67a13772b307c15ce79ddd9e2b735",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "31cd7011d5d59e93349d31e2104074f33e2d4af3038f8a2b22e33de018323401",
+      "ptx": "6580a0777fd6378b4d2531cec5b39369b292b095c0a715c5ce42f4cd5833d409",
+      "llvm_line_groups": [
+        [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ],
+        [
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "7abb9c48bfdb48c5fa9ead5bfafc29e5c3132b470f007b5783641ecb6f95ea46",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "0e71144986df7c5754618230b647b447a2aa79c704fea0a274d8375651d29a16",
+      "ptx": "bababc4ed58a2addf493954e66abc7bb0257ff7c292fab8ce2600bde1446002a",
+      "llvm_line_groups": [
+        [
+          481,
+          762
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 69,
+      "sass_loads": 74
+    },
+    {
+      "group": "original",
+      "key": "7b18cc1744e9503c426e059c59f2a716d33386d8be0b398af2b75a2fdf2481f4",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "6ed289513eb71a49b2e5722e712461d1555fb3953ddbbcdf25e2c6fab6af6701",
+      "ptx": "7fef5f1283b15ee1bd964d895a9c7a21214d651c45443aeadcdf2abfb6ff8587",
+      "llvm_line_groups": [
+        [
+          313,
+          337
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 8,
+      "sass_loads": 13
+    },
+    {
+      "group": "original",
+      "key": "8133009df204257b6e9c7366c937d5449a7e865f9ed8cea77b027ecbccb9981c",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "07ba5f262940c2c99decd8a9bff12e478f519d7d412943a2d49d289c6b93ddda",
+      "ptx": "5fb936422aa948a48728acba4d8dcfe17c5762d19aa8ab26a53d2d146e8f5322",
+      "llvm_line_groups": [
+        [
+          554,
+          555,
+          556,
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569
+        ],
+        [
+          570,
+          571,
+          572,
+          573,
+          574,
+          575,
+          576,
+          577,
+          578,
+          579,
+          580,
+          581,
+          582,
+          583,
+          584,
+          585
+        ],
+        [
+          586,
+          587,
+          588,
+          589,
+          590,
+          591,
+          592,
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601
+        ],
+        [
+          602,
+          603,
+          604,
+          605,
+          606,
+          607,
+          608,
+          609,
+          610,
+          611,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617
+        ]
+      ],
+      "extra_calls": 60,
+      "ptx_loads": 128,
+      "sass_loads": 68
+    },
+    {
+      "group": "original",
+      "key": "84faa237e20cb752f4ea700ae1375481f7ebd2e846991392a1bcdfab1d1d1425",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "742d9fa27ba1bba14545600cbee9cdfada35af6e2733cb3e8e74a89e3ea057b3",
+      "ptx": "180762f3a0286ed78922a537040c3c386c22ecf8085634c80b32eb85efe31fdf",
+      "llvm_line_groups": [
+        [
+          132,
+          133,
+          134,
+          135
+        ],
+        [
+          136,
+          137,
+          138,
+          139
+        ],
+        [
+          140,
+          141,
+          142,
+          143
+        ],
+        [
+          144,
+          145,
+          146,
+          147
+        ],
+        [
+          148,
+          149,
+          150,
+          151
+        ],
+        [
+          152,
+          153,
+          154,
+          155
+        ],
+        [
+          156,
+          157,
+          158,
+          159
+        ],
+        [
+          160,
+          161,
+          162,
+          163
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 40,
+      "sass_loads": 16
+    },
+    {
+      "group": "original",
+      "key": "856fb7615b888dc68a360bebb74066cced595c9f491f71a01eb3b98b2c1a414f",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "8f15b9de8e9837fc8f46f00dcc06752b8308cfc52e2b6b1633668db8744aa791",
+      "ptx": "a9d3216058a18c8e3ced2f16f3e5fce03f684d8e57433b6a175cd460747c4c6e",
+      "llvm_line_groups": [
+        [
+          500,
+          648
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 32,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "88d4009bcbc12d71433cf63094173708369e521b788b4dce3f0c136f2f05b30a",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "b9a21ded3451d5c81b78aa6d0bd4aaa60dd01d1d95887e943aac31beca79bcd1",
+      "ptx": "eb1a09172298427b7ee33ecaca37723fa306d7f8bdbec2eeae308ba172bf20a7",
+      "llvm_line_groups": [
+        [
+          118,
+          122,
+          126,
+          130
+        ],
+        [
+          119,
+          123,
+          127,
+          131
+        ],
+        [
+          120,
+          124,
+          128,
+          132
+        ],
+        [
+          121,
+          125,
+          129,
+          133
+        ],
+        [
+          134,
+          138,
+          142,
+          146
+        ],
+        [
+          135,
+          139,
+          143,
+          147
+        ],
+        [
+          136,
+          140,
+          144,
+          148
+        ],
+        [
+          137,
+          141,
+          145,
+          149
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 64,
+      "sass_loads": 40
+    },
+    {
+      "group": "original",
+      "key": "8a5d70f2f5c8154a4f3cb63b74ba978589a7e80b5bc1a8dbfedef1f8cc53f127",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "4b4a67f7a8547518cf2f127d271e7c4eb70b74abf5f15dd6cdfa6c01703fc2aa",
+      "ptx": "faab0d7189abfae81c1fe6e122915f2016d3c301facdcbc73596c61d4a93031b",
+      "llvm_line_groups": [
+        [
+          121,
+          122,
+          123,
+          124
+        ],
+        [
+          125,
+          126,
+          127,
+          128
+        ],
+        [
+          129,
+          130,
+          131,
+          132
+        ],
+        [
+          133,
+          134,
+          135,
+          136
+        ],
+        [
+          137,
+          138,
+          139,
+          140
+        ],
+        [
+          141,
+          142,
+          143,
+          144
+        ],
+        [
+          145,
+          146,
+          147,
+          148
+        ],
+        [
+          149,
+          150,
+          151,
+          152
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 40,
+      "sass_loads": 16
+    },
+    {
+      "group": "original",
+      "key": "9049ccdd0169f91da3d48545acec08ad80b9e8c9a7ebaa6ab9e5ca2166a04ba1",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "9809081fe3d023e86ec0f5992a5b9ff9f4787ca9c6ab95301efc257e8abe2123",
+      "ptx": "62e0db908f6ca9e6d88f5dd59a6e738f3cc46e2d80c8718ec058771a0a890d5d",
+      "llvm_line_groups": [
+        [
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184
+        ],
+        [
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 64,
+      "sass_loads": 34
+    },
+    {
+      "group": "original",
+      "key": "94396295ddf809bc11074a7c40cd3bb01825f9a3ede01df9a6568c8310e80149",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "737c4a2f34fd3e105f8d1fc8ad896529f3dd5e39e592d4bb0d68205997255b88",
+      "ptx": "be7a83f3c039d437b6d869f6ae356c1ed8c1c781cdbd24f38492174a5d9a5faf",
+      "llvm_line_groups": [
+        [
+          201,
+          257
+        ],
+        [
+          516,
+          674
+        ]
+      ],
+      "extra_calls": 2,
+      "ptx_loads": 21,
+      "sass_loads": 26
+    },
+    {
+      "group": "original",
+      "key": "97e5be9b642cd7287a483d3988cd5e5650ed0e2d9ed304742df3d319ffbd3808",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "95a296341438bc09db2c2a575093a355aac03ca48f7864b8bf48dd3dc4313a2d",
+      "ptx": "fa203d0ac71eae8fa17bd9c74abf783365339ac39d0ef49908a3d7085bfcff36",
+      "llvm_line_groups": [
+        [
+          611,
+          726,
+          837,
+          948
+        ]
+      ],
+      "extra_calls": 3,
+      "ptx_loads": 23,
+      "sass_loads": 23
+    },
+    {
+      "group": "original",
+      "key": "991982ab4054de730272c2ed8626d5a1c807d44a2f97a3c3db9d7508e241b26b",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "75849fb00916ff68f054db3c772acaa968cfb2f01d998fa811be30a0363264f1",
+      "ptx": "bf1081fba7638368934be02b6de8e9823290bcfaaeef32a866a9fe3aca1eb60f",
+      "llvm_line_groups": [
+        [
+          190,
+          232
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 11,
+      "sass_loads": 17
+    },
+    {
+      "group": "original",
+      "key": "9bcd24e9e091d59e8188f326847ccfb48c99f90a2e388272b10fee3c815a96e0",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "deb9fe1161ddba7aec949db22a397af01e480e258419b0ebd067189c97a98bd4",
+      "ptx": "2b727c0b72fb5c2b9c2a470679d18de099fca751687c1dc53db845c8f9c96430",
+      "llvm_line_groups": [
+        [
+          209,
+          210,
+          211,
+          212
+        ],
+        [
+          213,
+          214,
+          215,
+          216
+        ],
+        [
+          217,
+          218,
+          219,
+          220
+        ],
+        [
+          221,
+          222,
+          223,
+          224
+        ],
+        [
+          225,
+          226,
+          227,
+          228
+        ],
+        [
+          229,
+          230,
+          231,
+          232
+        ],
+        [
+          233,
+          234,
+          235,
+          236
+        ],
+        [
+          237,
+          238,
+          239,
+          240
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 40,
+      "sass_loads": 16
+    },
+    {
+      "group": "original",
+      "key": "a98de87ea650cac2760b434299449d5135b20bd50728116da41e350224b7fc42",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "2908375467802f6fbc711c9fc5a82211f66858d89141fa76e740a093987e81dc",
+      "ptx": "a22d05e2988a6430d7d7970b7146afe6b8cc27d0a90a65803e52ed51aa920349",
+      "llvm_line_groups": [
+        [
+          484,
+          5352
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 4,
+      "sass_loads": 4
+    },
+    {
+      "group": "original",
+      "key": "b209b4ad33570acef058c3740e02e9eae49d3cf878630a8bf500f0ab251e4b0b",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "a56c6780cea0db825ade5d7a0818b0353f2405c929f57369141680a0302e0f8a",
+      "ptx": "96da7b21a9ebbb2956e857cfaefa520a4d48687ca70eb0be6fe736e7afd9fb68",
+      "llvm_line_groups": [
+        [
+          493,
+          494,
+          495,
+          496,
+          497,
+          498,
+          499,
+          500
+        ],
+        [
+          501,
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508
+        ],
+        [
+          509,
+          510,
+          511,
+          512,
+          513,
+          514,
+          515,
+          516
+        ],
+        [
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524
+        ],
+        [
+          525,
+          526,
+          527,
+          528,
+          529,
+          530,
+          531,
+          532
+        ],
+        [
+          533,
+          534,
+          535,
+          536,
+          537,
+          538,
+          539,
+          540
+        ],
+        [
+          541,
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          548
+        ],
+        [
+          549,
+          550,
+          551,
+          552,
+          553,
+          554,
+          555,
+          556
+        ]
+      ],
+      "extra_calls": 56,
+      "ptx_loads": 80,
+      "sass_loads": 24
+    },
+    {
+      "group": "original",
+      "key": "b567b26527bf5fcb7608ccb5205f1ab51d8027c401681963b6858eaf363d1e05",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "444b3896683d21d71d0c786ae309604f67d9fdf65e58251dddf3084bc7d7cb7c",
+      "ptx": "3a89db33cf42ca72b7104856982f6adb1fb4c67977f9c3751970db8a1ffbca62",
+      "llvm_line_groups": [
+        [
+          483,
+          764
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 77,
+      "sass_loads": 82
+    },
+    {
+      "group": "original",
+      "key": "b5867a1ef8f8ce31acf861bfe4457d7169b14de1fc62426717b08d87864c5977",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "ceda875170f8bfebeb42be29e4f9299c7f11d6b6b868a0a8a1a0f3bb0a229284",
+      "ptx": "6f560a2d3894da8b5b3d94a156409cedab457a6aca02456a7c3e40cc630274a1",
+      "llvm_line_groups": [
+        [
+          145,
+          146,
+          147,
+          148
+        ],
+        [
+          149,
+          150,
+          151,
+          152
+        ],
+        [
+          153,
+          154,
+          155,
+          156
+        ],
+        [
+          157,
+          158,
+          159,
+          160
+        ],
+        [
+          161,
+          162,
+          163,
+          164
+        ],
+        [
+          165,
+          166,
+          167,
+          168
+        ],
+        [
+          169,
+          170,
+          171,
+          172
+        ],
+        [
+          173,
+          174,
+          175,
+          176
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 64,
+      "sass_loads": 40
+    },
+    {
+      "group": "original",
+      "key": "b683ad8b20583be4467038c7343e63214f6710a14c67711a17693ddfae972d73",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "30d7acc395d0d8cbd8c0bc8d2e90a7b653868428fb4b494b5cb0c80a4ef6b3f5",
+      "ptx": "0e1d78cb8c39f6095dfc3a3c134b4944782c7c493277711d0665f46c388c79e1",
+      "llvm_line_groups": [
+        [
+          115,
+          116,
+          117,
+          118
+        ],
+        [
+          119,
+          120,
+          121,
+          122
+        ],
+        [
+          123,
+          124,
+          125,
+          126
+        ],
+        [
+          127,
+          128,
+          129,
+          130
+        ],
+        [
+          131,
+          132,
+          133,
+          134
+        ],
+        [
+          135,
+          136,
+          137,
+          138
+        ],
+        [
+          139,
+          140,
+          141,
+          142
+        ],
+        [
+          143,
+          144,
+          145,
+          146
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 36,
+      "sass_loads": 12
+    },
+    {
+      "group": "original",
+      "key": "b68e564ca412a3b8f6c2b77fcba83274d0454cdd88efb0320d6adfb844c2d1a1",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "dc1ef114f45e4b09a1a391e4da0f613d15b23e526de0417dbf15ebbdb0784636",
+      "ptx": "b7a9a5c7de01b2806fc3473ce770ba4a4007fdb6f0ca6e75db8e4bc4579fd3aa",
+      "llvm_line_groups": [
+        [
+          140,
+          141,
+          142,
+          143
+        ],
+        [
+          144,
+          145,
+          146,
+          147
+        ],
+        [
+          148,
+          149,
+          150,
+          151
+        ],
+        [
+          152,
+          153,
+          154,
+          155
+        ],
+        [
+          156,
+          157,
+          158,
+          159
+        ],
+        [
+          160,
+          161,
+          162,
+          163
+        ],
+        [
+          164,
+          165,
+          166,
+          167
+        ],
+        [
+          168,
+          169,
+          170,
+          171
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 35,
+      "sass_loads": 11
+    },
+    {
+      "group": "original",
+      "key": "bb7734cbe8f1317352ff81b3d0c098815294f789c55b15acfc676aedf9604178",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "40d681fcb25dc946433983920f784ae28976f61573fef8bbcde22107e8cbbef8",
+      "ptx": "48df331f6779a94667d9a68c58878590e777d108cde09a89d1902b6b4b77a9ec",
+      "llvm_line_groups": [
+        [
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "bcdf9dbf7f5b8c57fe5efd1e070827b433925ed87ea8e345d87151934280052e",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "7c3ad5511ba7848bc9b4365438e87535e596f73e38bbcfe0e0be9e9221b45c1b",
+      "ptx": "6fabd41b8518e4380485de06f7e45ff1027da2e0b359d3200986c8f39a13939d",
+      "llvm_line_groups": [
+        [
+          331,
+          332,
+          333,
+          334
+        ],
+        [
+          335,
+          336,
+          337,
+          338
+        ],
+        [
+          339,
+          340,
+          341,
+          342
+        ],
+        [
+          343,
+          344,
+          345,
+          346
+        ],
+        [
+          347,
+          348,
+          349,
+          350
+        ],
+        [
+          351,
+          352,
+          353,
+          354
+        ],
+        [
+          355,
+          356,
+          357,
+          358
+        ],
+        [
+          359,
+          360,
+          361,
+          362
+        ],
+        [
+          363,
+          364,
+          365,
+          366
+        ],
+        [
+          367,
+          368,
+          369,
+          370
+        ],
+        [
+          371,
+          372,
+          373,
+          374
+        ],
+        [
+          375,
+          376,
+          377,
+          378
+        ],
+        [
+          379,
+          380,
+          381,
+          382
+        ],
+        [
+          383,
+          384,
+          385,
+          386
+        ],
+        [
+          387,
+          388,
+          389,
+          390
+        ],
+        [
+          391,
+          392,
+          393,
+          394
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "be9c6ae1f4c584d5b31ded9d29dcd90fa48a0c942099543774478f8d20b3e182",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "a0aa1c6d7171d44874aa44200dd42adcce81ddf0584a9b8320398c17f0c22c86",
+      "ptx": "987ad074c5362d3ff41fc4eb804a58420856a5ac70e6f4d9b91f6fbf85da9cfe",
+      "llvm_line_groups": [
+        [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 36,
+      "sass_loads": 6
+    },
+    {
+      "group": "original",
+      "key": "c1e704828d91b1cdf0278d541527f32f68d0dab0572d4f3a02bc7e1b32e3e1b1",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "8a4cbac69a301019aa05ed01d6b2a888cbaa6d36fca08b7e2c96f89dd1b76067",
+      "ptx": "6c2086245d5e7a8948591debd44c90bf1dea9c75cc8e28ab08c3afd0ab8e6123",
+      "llvm_line_groups": [
+        [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ],
+        [
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 35,
+      "sass_loads": 5
+    },
+    {
+      "group": "original",
+      "key": "c378b8d32929e147e38db4fc181743adbb7556f77b9657bfcdb34592f241bb97",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "bdefcf580779b39ac0570c4fc0be28a63603528fb78f59344d8e7afb466eba17",
+      "ptx": "3800989df60c8d9a882c6acb49b5b5660c8244ba49227bd7c3c44b2464c7e319",
+      "llvm_line_groups": [
+        [
+          133,
+          134,
+          135,
+          136
+        ],
+        [
+          137,
+          138,
+          139,
+          140
+        ],
+        [
+          141,
+          142,
+          143,
+          144
+        ],
+        [
+          145,
+          146,
+          147,
+          148
+        ],
+        [
+          149,
+          150,
+          151,
+          152
+        ],
+        [
+          153,
+          154,
+          155,
+          156
+        ],
+        [
+          157,
+          158,
+          159,
+          160
+        ],
+        [
+          161,
+          162,
+          163,
+          164
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 64,
+      "sass_loads": 40
+    },
+    {
+      "group": "original",
+      "key": "c3fff8a9fee10212e93187f23226bdd4cd81d6b77c037b0cb3fa5227f37be840",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "7c3ad5511ba7848bc9b4365438e87535e596f73e38bbcfe0e0be9e9221b45c1b",
+      "ptx": "6fabd41b8518e4380485de06f7e45ff1027da2e0b359d3200986c8f39a13939d",
+      "llvm_line_groups": [
+        [
+          331,
+          332,
+          333,
+          334
+        ],
+        [
+          335,
+          336,
+          337,
+          338
+        ],
+        [
+          339,
+          340,
+          341,
+          342
+        ],
+        [
+          343,
+          344,
+          345,
+          346
+        ],
+        [
+          347,
+          348,
+          349,
+          350
+        ],
+        [
+          351,
+          352,
+          353,
+          354
+        ],
+        [
+          355,
+          356,
+          357,
+          358
+        ],
+        [
+          359,
+          360,
+          361,
+          362
+        ],
+        [
+          363,
+          364,
+          365,
+          366
+        ],
+        [
+          367,
+          368,
+          369,
+          370
+        ],
+        [
+          371,
+          372,
+          373,
+          374
+        ],
+        [
+          375,
+          376,
+          377,
+          378
+        ],
+        [
+          379,
+          380,
+          381,
+          382
+        ],
+        [
+          383,
+          384,
+          385,
+          386
+        ],
+        [
+          387,
+          388,
+          389,
+          390
+        ],
+        [
+          391,
+          392,
+          393,
+          394
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "c82b7c88802821058be201cb9bbe33b468fa2ef67299d8135fd2a480b160c0d7",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "10bf34f3cbfc3eb8a3e6a6c773391c7301a9f4c61706bece1714c2063870e155",
+      "ptx": "17fbd08657538534fae10c1f3cc42ca8f25e67173cf95ac4ba283fc71d9fdd02",
+      "llvm_line_groups": [
+        [
+          267,
+          419
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 37,
+      "sass_loads": 42
+    },
+    {
+      "group": "original",
+      "key": "cf77c2166338008eb3314b818df092a9632d9efb2e2f65ad214e03b74c298b43",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "cdd71a709d599d42883d55eefd7c17ad9184503654e5efe49fd0bc807d919f39",
+      "ptx": "59b8ff57976c51231f5431fac8e5dab605a7ffe6da3d024bdbb948089e6587d4",
+      "llvm_line_groups": [
+        [
+          497,
+          501,
+          505,
+          509
+        ],
+        [
+          498,
+          502,
+          506,
+          510
+        ],
+        [
+          499,
+          503,
+          507,
+          511
+        ],
+        [
+          500,
+          504,
+          508,
+          512
+        ],
+        [
+          513,
+          517,
+          521,
+          525
+        ],
+        [
+          514,
+          518,
+          522,
+          526
+        ],
+        [
+          515,
+          519,
+          523,
+          527
+        ],
+        [
+          516,
+          520,
+          524,
+          528
+        ],
+        [
+          529,
+          533,
+          537,
+          541
+        ],
+        [
+          530,
+          534,
+          538,
+          542
+        ],
+        [
+          531,
+          535,
+          539,
+          543
+        ],
+        [
+          532,
+          536,
+          540,
+          544
+        ],
+        [
+          545,
+          549,
+          553,
+          557
+        ],
+        [
+          546,
+          550,
+          554,
+          558
+        ],
+        [
+          547,
+          551,
+          555,
+          559
+        ],
+        [
+          548,
+          552,
+          556,
+          560
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "cfc40cf19c7c299f8619ec082e7a4c39e0e331165214d52c914620f4d5510b2d",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "005e14ea197f5725133e2f5d649d7006b1c99f6b1eac71e4cc3b89e019ee5304",
+      "ptx": "4aa98c2feae131f0cd01bf6faf0d0234a0bd290d525ac951207912beb20d5c9e",
+      "llvm_line_groups": [
+        [
+          565,
+          566
+        ],
+        [
+          617,
+          5577
+        ]
+      ],
+      "extra_calls": 2,
+      "ptx_loads": 30,
+      "sass_loads": 29
+    },
+    {
+      "group": "original",
+      "key": "d20fd8bb35870fe7cca7153a15c436c1c882240956f5f156a7acc762ad20e92c",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "5a491cc3f9c722bfa08226a9b6aaa0908788c1159ca8a30dd3e7871551ab18c7",
+      "ptx": "ca11adb6b153bd31e16c27248eb2e1c6aa940b98eb60f26b57e9671bee15d72d",
+      "llvm_line_groups": [
+        [
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 66,
+      "sass_loads": 36
+    },
+    {
+      "group": "original",
+      "key": "d5f5d3c07e4b83602690a379cf09eb4613baae5b49d0c3dd05bdff5b2080f5e9",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "404668916cfd3fc07ac0f436300e8e362d6e10eb3754cd9f9a1dde1910977794",
+      "ptx": "5a059b280589347a6c15c6d698d2457953b79cc6c8b18c914df3f8b792764a46",
+      "llvm_line_groups": [
+        [
+          475,
+          476
+        ],
+        [
+          527,
+          5487
+        ]
+      ],
+      "extra_calls": 2,
+      "ptx_loads": 14,
+      "sass_loads": 13
+    },
+    {
+      "group": "original",
+      "key": "d6a53224788470fd1fdd4b2cee9ad9c8cb37f84be4f55ad55a0f23d3968348f9",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "f4237647842144f1438d599864e6ed80b926a088b558fcfc098466dc4d486bec",
+      "ptx": "8aa38d1c0b64912d9748a831fd4d5ddc5b300178a327018f6cc771aad6fd94ad",
+      "llvm_line_groups": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ],
+        [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 65,
+      "sass_loads": 35
+    },
+    {
+      "group": "original",
+      "key": "d8d9a5294a8a36a15516f3b833cf69498e3f764eb2d319f53c52a4c75650353c",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "ca5c18e18b9ff17a46d9e718aed05c359f562cfabf457617a456ec20eb0bc558",
+      "ptx": "65c5b8879c2bebdf620a616471757e032bc7d3808c74ffa382183d11dc031540",
+      "llvm_line_groups": [
+        [
+          530,
+          531,
+          532,
+          533
+        ],
+        [
+          534,
+          535,
+          536,
+          537
+        ],
+        [
+          538,
+          539,
+          540,
+          541
+        ],
+        [
+          542,
+          543,
+          544,
+          545
+        ],
+        [
+          546,
+          547,
+          548,
+          549
+        ],
+        [
+          550,
+          551,
+          552,
+          553
+        ],
+        [
+          554,
+          555,
+          556,
+          557
+        ],
+        [
+          558,
+          559,
+          560,
+          561
+        ],
+        [
+          562,
+          563,
+          564,
+          565
+        ],
+        [
+          566,
+          567,
+          568,
+          569
+        ],
+        [
+          570,
+          571,
+          572,
+          573
+        ],
+        [
+          574,
+          575,
+          576,
+          577
+        ],
+        [
+          578,
+          579,
+          580,
+          581
+        ],
+        [
+          582,
+          583,
+          584,
+          585
+        ],
+        [
+          586,
+          587,
+          588,
+          589
+        ],
+        [
+          590,
+          591,
+          592,
+          593
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "dd679345d2cb205c0041228cb9ad9fb10784705485d6cabc1f9cf2f50732246c",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "edbd7f73ba6628c76e0cfc7bbb88aaddb890738457752b87f5abd804a0539c99",
+      "ptx": "4ffc25ec1285165ecd26f8b9a9878c36009e96959670bde569375f89100a2083",
+      "llvm_line_groups": [
+        [
+          201,
+          257
+        ],
+        [
+          475,
+          617
+        ]
+      ],
+      "extra_calls": 2,
+      "ptx_loads": 17,
+      "sass_loads": 22
+    },
+    {
+      "group": "original",
+      "key": "e02174f55edfad945fa6b909581d6085a1c8aa8f12963b81bb14f3f83dd9e6bd",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "4ba075ade79bce9be08743488de2ba5642bae82cfc02241f7b7ddb663cd6027c",
+      "ptx": "03a7988f83cecb6030c6de7762902edc53039b582ad58fc3ab014295e68f8028",
+      "llvm_line_groups": [
+        [
+          555,
+          556,
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570
+        ],
+        [
+          571,
+          572,
+          573,
+          574,
+          575,
+          576,
+          577,
+          578,
+          579,
+          580,
+          581,
+          582,
+          583,
+          584,
+          585,
+          586
+        ],
+        [
+          587,
+          588,
+          589,
+          590,
+          591,
+          592,
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601,
+          602
+        ],
+        [
+          603,
+          604,
+          605,
+          606,
+          607,
+          608,
+          609,
+          610,
+          611,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617,
+          618
+        ]
+      ],
+      "extra_calls": 60,
+      "ptx_loads": 128,
+      "sass_loads": 68
+    },
+    {
+      "group": "original",
+      "key": "e1004e127c3231208937fd179e69e1846ae43699c1f08550c53d3e3616911cea",
+      "site": "reduce.py:867/_reduce_backward",
+      "llir": "cdd71a709d599d42883d55eefd7c17ad9184503654e5efe49fd0bc807d919f39",
+      "ptx": "59b8ff57976c51231f5431fac8e5dab605a7ffe6da3d024bdbb948089e6587d4",
+      "llvm_line_groups": [
+        [
+          497,
+          501,
+          505,
+          509
+        ],
+        [
+          498,
+          502,
+          506,
+          510
+        ],
+        [
+          499,
+          503,
+          507,
+          511
+        ],
+        [
+          500,
+          504,
+          508,
+          512
+        ],
+        [
+          513,
+          517,
+          521,
+          525
+        ],
+        [
+          514,
+          518,
+          522,
+          526
+        ],
+        [
+          515,
+          519,
+          523,
+          527
+        ],
+        [
+          516,
+          520,
+          524,
+          528
+        ],
+        [
+          529,
+          533,
+          537,
+          541
+        ],
+        [
+          530,
+          534,
+          538,
+          542
+        ],
+        [
+          531,
+          535,
+          539,
+          543
+        ],
+        [
+          532,
+          536,
+          540,
+          544
+        ],
+        [
+          545,
+          549,
+          553,
+          557
+        ],
+        [
+          546,
+          550,
+          554,
+          558
+        ],
+        [
+          547,
+          551,
+          555,
+          559
+        ],
+        [
+          548,
+          552,
+          556,
+          560
+        ]
+      ],
+      "extra_calls": 48,
+      "ptx_loads": 80,
+      "sass_loads": 32
+    },
+    {
+      "group": "original",
+      "key": "e85c0fa8ee8788fc266d6391b3ce4e7955acae770c9d886b24070cc7093d8635",
+      "site": "reduce.py:539/_reduce_forward",
+      "llir": "0b0c2fdea11b37b2aa0f7e74122d1b916b98ac71186e1287aa0d6ef4b20194ad",
+      "ptx": "fef66fd13913c2170c65701035941233931a7368956d5cad4d19a325889938f1",
+      "llvm_line_groups": [
+        [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        [
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198
+        ]
+      ],
+      "extra_calls": 30,
+      "ptx_loads": 64,
+      "sass_loads": 34
+    },
+    {
+      "group": "original",
+      "key": "f38a802f7aa33e182385dc632566c6941f35606f0342dda39b4f81c5786df9ca",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "93cebe9b8ce8be898733a8aed82ec2480910dcee0fc9e01fcf066117f75a1215",
+      "ptx": "530a7d0378d512165e5c7b8c93a6bbbd5a7d8866c3c84966b08150db8b83fe5c",
+      "llvm_line_groups": [
+        [
+          219,
+          275
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 32,
+      "sass_loads": 37
+    },
+    {
+      "group": "original",
+      "key": "f41d0f486baff9b304cf8e21a3f287dbe804f3e436cbea9b12417925dee27619",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "a1df5db6ae56114a1bee8403b1173ff0f8070ddd78fd6fd77669c50d1a1f0f60",
+      "ptx": "676405e9aabd68b28e4a7b8f7eb003cee501d7de6330e720412e9d7c833c2a48",
+      "llvm_line_groups": [
+        [
+          517,
+          5454
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 12,
+      "sass_loads": 12
+    },
+    {
+      "group": "original",
+      "key": "f4c40e17f2e0a4418429734822cacdc578542d3702ac83179ea3a481008aca5d",
+      "site": "_p_matmul.py:151/_p_matmul",
+      "llir": "b6e308cbbfd641821175d97620ee3a90cfb7f8cdee28db08afde83968b8a259c",
+      "ptx": "a8867c6f3f9e861ee2c2bf7e732dd612947e090527da3b502e5af042de532a62",
+      "llvm_line_groups": [
+        [
+          288,
+          312
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 5,
+      "sass_loads": 10
+    },
+    {
+      "group": "inductor",
+      "key": "041b1a41de6abc11e144b51e08103accd07f6a5cfca26a651a364b8e1971e117",
+      "site": "embedding_bag_mean/chg4y74okdethjkwbfnr2xo22fbmd5eogjlwa7kjvtbs3gkhgwkl/triton_per_fused_embedding_mean_0",
+      "llir": "d7b9f8d85d37ebc551b6af7bab43e77c14e6c8cb7fa3498b74927da8ad0f673d",
+      "ptx": "3a2df06fa01ac113b2df58356ad2701388f9884280d26a37a7bb60a99b068415",
+      "llvm_line_groups": [
+        [
+          28,
+          31
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 3,
+      "sass_loads": 2
+    },
+    {
+      "group": "inductor",
+      "key": "1c1e631ac0318288b42790ac82c17113e60488decdad4aa384c08c31c5b9cb1c",
+      "site": "group_norm_pool/c37mxgh4adwooewtd3ljksb72rhwpwfgm363ovqybskrtajp2zqe/triton_poi_fused_native_group_norm_native_group_norm_backward_3",
+      "llir": "419bb09ef3b3042ee2e152e6f4393948aa12c7f4dd674b448fc9c50c4fd5e639",
+      "ptx": "093f1c8ceee7bf55e405a1600a24ab134e02310cdde0d5c373003f405fbf23f2",
+      "llvm_line_groups": [
+        [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        [
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      ],
+      "extra_calls": 35,
+      "ptx_loads": 44,
+      "sass_loads": 9
+    },
+    {
+      "group": "inductor",
+      "key": "3bba5d804371ff2f10d8acbdddedef8fa9304a3bc1af555eee7e1cad44106a06",
+      "site": "group_norm_pool/c7eerouvfdkzqrdny3rkldfhqvnauxr6tj2ey5shizvxgiiznm7e/triton_red_fused_native_group_norm_silu_0",
+      "llir": "02a14ff6b5588d8164f69c4d5d2a920a469b782679d290aa7916be6b88793a3f",
+      "ptx": "5a1e55acc9579a3bfbfb9a40344a7bdf77f127b9af2577d674f23e9062ed316d",
+      "llvm_line_groups": [
+        [
+          543,
+          544,
+          545,
+          546
+        ],
+        [
+          547,
+          548,
+          549,
+          550
+        ],
+        [
+          551,
+          552,
+          553,
+          554
+        ],
+        [
+          555,
+          556,
+          557,
+          558
+        ],
+        [
+          563,
+          564,
+          565,
+          566
+        ],
+        [
+          567,
+          568,
+          569,
+          570
+        ],
+        [
+          571,
+          572,
+          573,
+          574
+        ],
+        [
+          575,
+          576,
+          577,
+          578
+        ]
+      ],
+      "extra_calls": 24,
+      "ptx_loads": 40,
+      "sass_loads": 40
+    },
+    {
+      "group": "inductor",
+      "key": "65643cbcc517e33b3cf42caeee769896c00a195e49bd27b5d468fbdf3f6a8cb1",
+      "site": "group_norm_pool/ci6gxutqh53osvmb7u6zspr6ek6tyqu43qrllyidnf4idbb3bagy/triton_per_fused_avg_pool2d_backward_native_group_norm_native_group_norm_backward_silu_backward_0",
+      "llir": "f330fc94123e904090c95fc48f5e635788f219974c8950eaf35faa45c5bb3938",
+      "ptx": "a4b097eae3edadfee920c74bbd11af4cc85f7c0011f0da455b3c6ce830a937d8",
+      "llvm_line_groups": [
+        [
+          46,
+          47
+        ],
+        [
+          48,
+          49
+        ]
+      ],
+      "extra_calls": 2,
+      "ptx_loads": 9,
+      "sass_loads": 9
+    },
+    {
+      "group": "inductor",
+      "key": "834b00293df9dcdcb154cc4a9b7e58e37612f0a8d2763ae3d386d11c6474be1f",
+      "site": "cosine_embedding/cn3i274gendfsvu3xbxz5kqqz2lk7smv665etup5j2drx7rnpepo/triton_per_fused_clamp_min_div_expand_linalg_vector_norm_mul_scalar_tensor_sum_0",
+      "llir": "876584a96bdac78754d4698d1b6b3a14d54234bd3ccb1c13c66262966a244d4c",
+      "ptx": "a7bbb93967ec0c3911cb04d166b746db8c8ffd073119d2f43d7030fd60b70f9f",
+      "llvm_line_groups": [
+        [
+          91,
+          107
+        ],
+        [
+          96,
+          112
+        ],
+        [
+          101,
+          117
+        ],
+        [
+          106,
+          122
+        ]
+      ],
+      "extra_calls": 4,
+      "ptx_loads": 16,
+      "sass_loads": 9
+    },
+    {
+      "group": "inductor",
+      "key": "9d78396a0c0a9297ea3fa62f458f3e7b4dc34f2f0e4551456361fd39a29fe95c",
+      "site": "weighted_scatter/cazhh2izjclm6j2eab2y6lkqebgktdpcjowsrflkftz2cyowrart/triton_poi_fused_mul_scatter_add_zeros_like_1",
+      "llir": "bca4e7b439d62b6d08697d7f63760776138125d769499dc9224a1662d3d7eef4",
+      "ptx": "7529e79cdf4ba0c2575680ca4df7715602f4f452a976689a740961eea02f7d74",
+      "llvm_line_groups": [
+        [
+          27,
+          28,
+          29,
+          30
+        ],
+        [
+          31,
+          32,
+          33,
+          34
+        ],
+        [
+          37,
+          38,
+          39,
+          40
+        ],
+        [
+          41,
+          42,
+          43,
+          44
+        ]
+      ],
+      "extra_calls": 12,
+      "ptx_loads": 18,
+      "sass_loads": 6
+    },
+    {
+      "group": "inductor",
+      "key": "b20877b5c275ffdbdd1b43f5e418b7e19e61bcb3e39351bb2ea777ece7616856",
+      "site": "embedding_bag_mean/cdvtelbrycw5gpxu5eex75jxfod7wlu73qlurm6forwbi7r4f5gv/triton_poi_fused_div_embedding_dense_backward_expand_unsqueeze_1",
+      "llir": "f3b137a27b39b226c8346dd15a26c493a38bfa3804bdefe35045674771778e78",
+      "ptx": "70b68f6b3be490a83253f1a98b52305a028d5155c80b9ee4942951709c933fb3",
+      "llvm_line_groups": [
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          28,
+          29,
+          30,
+          31
+        ],
+        [
+          36,
+          41
+        ]
+      ],
+      "extra_calls": 7,
+      "ptx_loads": 10,
+      "sass_loads": 3
+    },
+    {
+      "group": "inductor",
+      "key": "b922de3f4aa94a8a3fdd2f3918f5064bfac54a871f3a3914e1d0a806bda79240",
+      "site": "cosine_embedding/ctkq4pssn652a6rdvzgoklohzux4zrzjinjxtomzojaikjp3up2e/triton_per_fused_add_clamp_min_div_eq_expand_masked_fill_mul_neg_scalar_tensor_sum_unsqueeze_0",
+      "llir": "38d8535f8031db286349da8345fb58202587b008e4a1a89df0e628bd69ceb4da",
+      "ptx": "263758f7f6f17c7f15b9efa45f40517deb2d88209d5753306e340167e02fc2d9",
+      "llvm_line_groups": [
+        [
+          37,
+          57
+        ],
+        [
+          42,
+          62
+        ],
+        [
+          47,
+          67
+        ],
+        [
+          52,
+          72
+        ]
+      ],
+      "extra_calls": 4,
+      "ptx_loads": 19,
+      "sass_loads": 12
+    },
+    {
+      "group": "inductor",
+      "key": "c020913fba3c5f1a64ac62fea65b396c58473000570b703724720473e2a47506",
+      "site": "embedding_bag_mean/chg4y74okdethjkwbfnr2xo22fbmd5eogjlwa7kjvtbs3gkhgwkl/triton_per_fused_embedding_mean_0",
+      "llir": "fd66b5be135ab5d29dd0ca4543e5a6e57ff22eaaf2d4ec42b0be538416426360",
+      "ptx": "a5f39309839eb210ed57284f1c63275536d617388c60da1ece2c3e760b10fef0",
+      "llvm_line_groups": [
+        [
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      ],
+      "extra_calls": 7,
+      "ptx_loads": 12,
+      "sass_loads": 5
+    },
+    {
+      "group": "inductor",
+      "key": "cb7ef6022c848169545d65b03c7f571b78cf47f34142085aa292e50e1f64781e",
+      "site": "group_norm_pool/c7eerouvfdkzqrdny3rkldfhqvnauxr6tj2ey5shizvxgiiznm7e/triton_red_fused_native_group_norm_silu_0",
+      "llir": "ecb6e999140a51bd57cbc0d0b479f78f9dd6958b20ac674d82c9c34360152519",
+      "ptx": "e5f9c74338c8085a0c14d3240e8c8ac898b4f15a9bad8ec5071b1566fcc0d7f3",
+      "llvm_line_groups": [
+        [
+          419,
+          420,
+          421,
+          422
+        ],
+        [
+          424,
+          425,
+          426,
+          427
+        ]
+      ],
+      "extra_calls": 6,
+      "ptx_loads": 11,
+      "sass_loads": 11
+    },
+    {
+      "group": "inductor",
+      "key": "ed74fb56fb7752c04bdb8162496ac0fdc05cc54435c97105bfa5ab4dd6a17567",
+      "site": "embedding_bag_mean/chg4y74okdethjkwbfnr2xo22fbmd5eogjlwa7kjvtbs3gkhgwkl/triton_per_fused_embedding_mean_0",
+      "llir": "bf799bcca0d5134ab213aba7519040dc082ee0f07cfe672f083cc788d35ef9ad",
+      "ptx": "5dc57385eae5b6aff0701a47075df6c9cb2e25c3d7da2e16ec3dc8ac48e6acfc",
+      "llvm_line_groups": [
+        [
+          28,
+          31
+        ]
+      ],
+      "extra_calls": 1,
+      "ptx_loads": 3,
+      "sass_loads": 2
+    },
+    {
+      "group": "inductor",
+      "key": "f92a1a512c0292cbc453dc5250b08bb133e4127ca1de9ad62c34c9290359d9fd",
+      "site": "cosine_embedding/cjgeelmdckff3ntd5ogtj32ganbspgixs5sr5z7mlvose2yrrxrw/triton_per_fused_add_clamp_min_div_eq_expand_masked_fill_mul_scalar_tensor_sum_unsqueeze_1",
+      "llir": "2977e37df3d895f06b061a7d09a97f52c5598b9cb4781327c274dfaa425f2c0c",
+      "ptx": "af66f824dc2b2609d3a4bfb69ec7c468139720519d5d6d3255c12a266f05720d",
+      "llvm_line_groups": [
+        [
+          33,
+          38
+        ],
+        [
+          127,
+          132
+        ],
+        [
+          138,
+          143
+        ],
+        [
+          149,
+          154
+        ]
+      ],
+      "extra_calls": 4,
+      "ptx_loads": 12,
+      "sass_loads": 8
+    },
+    {
+      "group": "external",
+      "key": "258b52ebec01b713abfa9803097d8383de3fe96963ddddf96586e4690469a7a3",
+      "site": "token_gather.py:23/token_gather_sum_kernel",
+      "llir": "0a248d0a3e8ea8e43013624bc524c6e702efbad1667150c071c0e189d7c888b2",
+      "ptx": "3e0fc83204c1d878494897ecd73613aa1f755f8c2031d1bc2db4ea04da7f975c",
+      "llvm_line_groups": [
+        [
+          14,
+          110,
+          203,
+          296,
+          389,
+          482,
+          575,
+          668
+        ],
+        [
+          15,
+          111,
+          204,
+          297,
+          390,
+          483,
+          576,
+          669
+        ],
+        [
+          16,
+          112,
+          205,
+          298,
+          391,
+          484,
+          577,
+          670
+        ],
+        [
+          17,
+          113,
+          206,
+          299,
+          392,
+          485,
+          578,
+          671
+        ],
+        [
+          18,
+          114,
+          207,
+          300,
+          393,
+          486,
+          579,
+          672
+        ],
+        [
+          19,
+          115,
+          208,
+          301,
+          394,
+          487,
+          580,
+          673
+        ],
+        [
+          20,
+          116,
+          209,
+          302,
+          395,
+          488,
+          581,
+          674
+        ],
+        [
+          21,
+          117,
+          210,
+          303,
+          396,
+          489,
+          582,
+          675
+        ],
+        [
+          71,
+          166,
+          259,
+          352,
+          445,
+          538,
+          631,
+          724
+        ],
+        [
+          72,
+          167,
+          260,
+          353,
+          446,
+          539,
+          632,
+          725
+        ],
+        [
+          73,
+          168,
+          261,
+          354,
+          447,
+          540,
+          633,
+          726
+        ],
+        [
+          74,
+          169,
+          262,
+          355,
+          448,
+          541,
+          634,
+          727
+        ],
+        [
+          75,
+          170,
+          263,
+          356,
+          449,
+          542,
+          635,
+          728
+        ],
+        [
+          76,
+          171,
+          264,
+          357,
+          450,
+          543,
+          636,
+          729
+        ],
+        [
+          77,
+          172,
+          265,
+          358,
+          451,
+          544,
+          637,
+          730
+        ],
+        [
+          78,
+          173,
+          266,
+          359,
+          452,
+          545,
+          638,
+          731
+        ]
+      ],
+      "extra_calls": 112,
+      "ptx_loads": 192,
+      "sass_loads": 192
+    }
+  ]
+}

@@ -1,7 +1,16 @@
 // RUN: triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory -test-print-membar | FileCheck %s
-// RUN: triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory --triton-nvidia-gpu-membar='compute-capability=90 ptx-version=80' | FileCheck %s --check-prefix=PREP
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory -test-print-membar 2>&1 | FileCheck %s --check-prefix=DECISION
+// RUN: triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory --triton-nvidia-gpu-membar='compute-capability=90 ptx-version=80' | FileCheck %s --check-prefixes=PREP,SCRATCH
+// RUN: env TRITON_RENAME_SCRATCH=1 triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory --triton-nvidia-gpu-membar='compute-capability=90 ptx-version=80' | FileCheck %s --check-prefixes=RENAME,SCRATCH
+// RUN: env TRITON_RENAME_SCRATCH=1 triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory --triton-nvidia-gpu-membar='compute-capability=90 ptx-version=80' --triton-nvidia-gpu-membar='compute-capability=90 ptx-version=80' | FileCheck %s --check-prefixes=RENAME,SCRATCH
 // RUN: triton-opt %s -split-input-file --triton-nvidia-tma-lowering --convert-scf-to-cf --allocate-shared-memory --triton-nvidia-gpu-membar='compute-capability=90 ptx-version=80' --triton-nvidia-gpu-tmem-barrier-insertion --triton-nvidia-gpu-optimize-mbarrier-arrivals | FileCheck %s --check-prefixes=FOLD,CLEANUP
 // RUN: triton-opt %s -split-input-file -triton-nvidia-gpu-optimize-mbarrier-arrivals | FileCheck %s --check-prefix=WARP
+
+// Distinguish potential slice hazards from publication and completion waits.
+// DECISION-DAG: membar inserted cta_waw
+// DECISION-DAG: membar inserted cta_raw
+// DECISION-DAG: membar inserted cta_publication
+// DECISION-DAG: membar inserted cta_completion_shared
 
 #shared0 = #ttg.swizzled_shared<{vec = 1, perPhase = 1, maxPhase = 1, order = [0]}>
 #blocked0 = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>
@@ -1128,5 +1137,105 @@ module attributes {"ttg.num-ctas" = 2 : i32, "ttg.num-warps" = 4 : i32, ttg.targ
     ttng.wait_barrier %bar, %c1 : !ttg.memdesc<1xi64, #broadcast, #smem, mutable>
     ttng.inval_barrier %bar : !ttg.memdesc<1xi64, #broadcast, #smem, mutable>
     tt.return
+  }
+}
+
+// -----
+
+#blocked = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>
+#shared = #ttg.swizzled_shared<{vec = 1, perPhase = 1, maxPhase = 1, order = [0]}>
+#smem = #ttg.shared_memory
+
+// The earlier allocation leaves room for a second 128-byte-aligned slot.
+// Reuse after the local load still needs a barrier before the first reduction.
+// SCRATCH-LABEL: module @room
+// SCRATCH-SAME: ttg.shared = 512 : i32
+// SCRATCH: ttg.local_dealloc
+// SCRATCH-NEXT: ttg.barrier local
+// SCRATCH-NEXT: "tt.reduce"
+// SCRATCH: allocation.offset = 0 : i32, allocation.size = 16 : i32
+// PREP-NEXT: ttg.barrier local
+// SCRATCH-NEXT: "tt.reduce"
+// PREP: allocation.offset = 0 : i32, allocation.size = 16 : i32
+// RENAME: allocation.offset = 128 : i32, allocation.size = 16 : i32
+module @room attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, "ttg.threads-per-warp" = 32 : i32, ttg.target = "cuda:90"} {
+  tt.func @reduce_scratch_room(%lhs: tensor<128xi32, #blocked>, %rhs: tensor<128xi32, #blocked>) -> (i32, i32) {
+    %mem = ttg.local_alloc %lhs : (tensor<128xi32, #blocked>) -> !ttg.memdesc<128xi32, #shared, #smem>
+    %data = ttg.local_load %mem : !ttg.memdesc<128xi32, #shared, #smem> -> tensor<128xi32, #blocked>
+    ttg.local_dealloc %mem : !ttg.memdesc<128xi32, #shared, #smem>
+    %a = "tt.reduce"(%data) ({
+    ^bb0(%x: i32, %y: i32):
+      %sum = arith.addi %x, %y : i32
+      tt.reduce.return %sum : i32
+    }) {axis = 0 : i32} : (tensor<128xi32, #blocked>) -> i32
+    %b = "tt.reduce"(%rhs) ({
+    ^bb0(%x: i32, %y: i32):
+      %sum = arith.addi %x, %y : i32
+      tt.reduce.return %sum : i32
+    }) {axis = 0 : i32} : (tensor<128xi32, #blocked>) -> i32
+    tt.return %a, %b : i32, i32
+  }
+}
+
+// -----
+
+#blocked = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>
+
+// A second slot would increase the peak. Keep the barrier for shared reuse.
+// SCRATCH-LABEL: module @tight
+// SCRATCH-SAME: ttg.shared = 16 : i32
+// SCRATCH: "tt.reduce"
+// SCRATCH: allocation.offset = 0 : i32, allocation.size = 16 : i32
+// SCRATCH-NEXT: ttg.barrier local
+// SCRATCH-NEXT: "tt.reduce"
+// SCRATCH: allocation.offset = 0 : i32, allocation.size = 16 : i32
+module @tight attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, "ttg.threads-per-warp" = 32 : i32, ttg.target = "cuda:90"} {
+  tt.func @reduce_scratch_tight(%lhs: tensor<128xi32, #blocked>, %rhs: tensor<128xi32, #blocked>) -> (i32, i32) {
+    %a = "tt.reduce"(%lhs) ({
+    ^bb0(%x: i32, %y: i32):
+      %sum = arith.addi %x, %y : i32
+      tt.reduce.return %sum : i32
+    }) {axis = 0 : i32} : (tensor<128xi32, #blocked>) -> i32
+    %b = "tt.reduce"(%rhs) ({
+    ^bb0(%x: i32, %y: i32):
+      %sum = arith.addi %x, %y : i32
+      tt.reduce.return %sum : i32
+    }) {axis = 0 : i32} : (tensor<128xi32, #blocked>) -> i32
+    tt.return %a, %b : i32, i32
+  }
+}
+
+// -----
+
+#blocked = #ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>
+#shared = #ttg.swizzled_shared<{vec = 1, perPhase = 1, maxPhase = 1, order = [0]}>
+#smem = #ttg.shared_memory
+
+// The large allocation stays live across both reductions. An apparently
+// free slot below the scratch at 512 would clobber its contents.
+// SCRATCH-LABEL: module @live
+// SCRATCH-SAME: ttg.shared = 528 : i32
+// SCRATCH: ttg.local_alloc
+// SCRATCH: "tt.reduce"
+// SCRATCH: allocation.offset = 512 : i32, allocation.size = 16 : i32
+// SCRATCH-NEXT: ttg.barrier local
+// SCRATCH-NEXT: "tt.reduce"
+// SCRATCH: allocation.offset = 512 : i32, allocation.size = 16 : i32
+// SCRATCH: ttg.local_load
+module @live attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, "ttg.threads-per-warp" = 32 : i32, ttg.target = "cuda:90"} {
+  tt.func @reduce_scratch_live(%lhs: tensor<128xi32, #blocked>, %rhs: tensor<128xi32, #blocked>) -> (i32, i32, tensor<128xi32, #blocked>) {
+    %mem = ttg.local_alloc %lhs : (tensor<128xi32, #blocked>) -> !ttg.memdesc<128xi32, #shared, #smem>
+    %a = "tt.reduce"(%lhs) ({
+    ^bb0(%x: i32, %y: i32):
+      %sum = arith.addi %x, %y : i32
+      tt.reduce.return %sum : i32
+    }) {axis = 0 : i32} : (tensor<128xi32, #blocked>) -> i32
+    %b = "tt.reduce"(%rhs) ({
+    ^bb0(%x: i32, %y: i32):
+      %sum = arith.addi %x, %y : i32
+      tt.reduce.return %sum : i32
+    }) {axis = 0 : i32} : (tensor<128xi32, #blocked>) -> i32
+    %data = ttg.local_load %mem : !ttg.memdesc<128xi32, #shared, #smem> -> tensor<128xi32, #blocked>
+    tt.return %a, %b, %data : i32, i32, tensor<128xi32, #blocked>
   }
 }

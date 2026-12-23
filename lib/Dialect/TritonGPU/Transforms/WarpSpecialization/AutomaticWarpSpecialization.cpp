@@ -121,7 +121,7 @@ void AutomaticWarpSpecialization::runOnOperation() {
   addPassWithPartitionVerifier(createNVWSLowerAref({numStages}));
   pm.addPass(createTritonGPUPartitionLoops());
   pm.addPass(createNVWSLowerWarpGroup());
-  pm.addPass(createTritonGPUScheduleLoops());
+  pm.addPass(createPostPartitionScheduleLoops());
   if (failed(runPipeline(pm, getOperation())))
     return signalPassFailure();
 

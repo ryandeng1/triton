@@ -1,6 +1,13 @@
 // RUN: triton-opt %s -split-input-file -tritongpu-assign-latencies -tritongpu-schedule-loops -tritongpu-pipeline=num-stages=3 -canonicalize | FileCheck %s --check-prefixes=COMMON,CHECK
 // RUN: triton-opt %s -split-input-file -tritonamdgpu-schedule-loops=num_stages=2 -tritonamdgpu-pipeline -canonicalize | FileCheck %s --check-prefixes=COMMON,AMD
 // RUN: triton-opt %s -split-input-file -tritonamdgpu-schedule-loops="num_stages=3" -tritonamdgpu-pipeline -canonicalize | FileCheck %s --check-prefixes=COMMON,AMD_3_STAGES
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s -split-input-file -tritongpu-assign-latencies -tritongpu-schedule-loops -tritongpu-pipeline=num-stages=3 -o /dev/null 2>&1 | FileCheck %s --check-prefix=DECISION
+
+// DECISION-DAG: TRITON_OPT global_independence rejected read_write_distinct_arguments scf.for
+// DECISION-DAG: TRITON_OPT global_independence rejected read_write_same_pointer scf.for
+// DECISION-DAG: TRITON_OPT pipeline_memory skipped no_schedule scf.for
+// DECISION-DAG: TRITON_OPT pipeline_memory rejected unproven_global_independence scf.for
+// DECISION-DAG: TRITON_OPT pipeline_expand accepted multi_stage scf.for
 
 // 4 warps
 // matmul: 128x32 @ 32x128 -> 128x128

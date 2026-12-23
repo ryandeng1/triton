@@ -1,4 +1,29 @@
 // RUN: triton-opt %s --split-input-file --tritongpu-hoist-tmem-alloc --tritongpu-partition-scheduling -allow-unregistered-dialect | FileCheck %s
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s --split-input-file --tritongpu-hoist-tmem-alloc --tritongpu-partition-scheduling -allow-unregistered-dialect -o /dev/null 2>&1 | FileCheck %s --check-prefix=DECISION
+
+// DECISION-DAG: TRITON_OPT global_effect rejected descriptor_write tt.descriptor_store
+// DECISION-DAG: TRITON_OPT partition_memory rejected hint_only scf.while
+// DECISION-DAG: TRITON_OPT partition_memory rejected schedule_cleared scf.for
+// DECISION-DAG: TRITON_OPT partition_memory accepted global_independence scf.for
+
+// A source hint with a prior schedule loses both when the proof fails.
+module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, ttg.target = "cuda:100"} {
+  // CHECK-LABEL: @scheduled_alias
+  // CHECK-NOT: tt.scheduled_max_stage
+  // CHECK-NOT: tt.warp_specialize
+  // CHECK: tt.return
+  tt.func @scheduled_alias(%ptr: !tt.ptr<i32>, %n: i32) {
+    %c0 = arith.constant 0 : i32
+    %c1 = arith.constant 1 : i32
+    scf.for %i = %c0 to %n step %c1 : i32 {
+      %v = tt.load %ptr {loop.cluster = 0 : i32, loop.stage = 0 : i32} : !tt.ptr<i32>
+      tt.store %ptr, %v {loop.cluster = 1 : i32, loop.stage = 1 : i32} : !tt.ptr<i32>
+    } {tt.scheduled_max_stage = 1 : i32, tt.warp_specialize}
+    tt.return
+  }
+}
+
+// -----
 
 // Pure unrealized casts model functional dataflow only. Concrete shared-memory
 // stores keep tensor consumers alive through canonicalization. Unknown source

@@ -5,6 +5,14 @@
 // RUN: triton-opt --split-input-file %s -triton-prefetch-replicated | FileCheck %s --check-prefix=PREFETCH
 // RUN: triton-opt --split-input-file %s -triton-prefetch-replicated=max-registers=1 | FileCheck %s --check-prefix=BUDGET
 // RUN: triton-opt --split-input-file %s -triton-prefetch-replicated=shared-body | FileCheck %s --check-prefix=SHARED
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt --split-input-file %s -triton-licm -o /dev/null 2>&1 | FileCheck %s --check-prefix=DECISION
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=0 triton-opt --split-input-file %s -triton-licm -o /dev/null 2>&1 | FileCheck %s --allow-empty --check-prefix=QUIET
+
+// QUIET-NOT: TRITON_OPT
+// DECISION-DAG: TRITON_OPT licm_load accepted hoisted tt.load
+// DECISION-DAG: TRITON_OPT licm_load rejected loop_local_pointer tt.load
+// DECISION-DAG: TRITON_OPT licm_load rejected unproven_memory_stability tt.load
+// DECISION-DAG: TRITON_OPT licm_load rejected volatile tt.load
 
 tt.func @hoist_load_without_mask(%arg0: tensor<1024x!tt.ptr<f32>>, %arg1: tensor<1024xi32>, %arg2: tensor<1024xi32>, %arg3: i32, %arg4 : i32, %arg5: tensor<1024x!tt.ptr<f32>>) {
   %cst = arith.constant dense<0.000000e+00> : tensor<1024xf32>

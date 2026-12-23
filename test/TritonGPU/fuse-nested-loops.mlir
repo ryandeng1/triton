@@ -1,4 +1,5 @@
 // RUN: triton-opt %s --allow-unregistered-dialect --tritongpu-fuse-nested-loops -canonicalize -cse | FileCheck %s
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s --allow-unregistered-dialect --tritongpu-fuse-nested-loops -o /dev/null 2>&1 | FileCheck %s --check-prefix=DECISION
 
 // CHECK-LABEL: @empty_function
 tt.func @empty_function() {
@@ -507,6 +508,7 @@ tt.func @preserve_explicit_stage_one(%lb: i32, %ub: i32) {
 }
 
 // CHECK-LABEL: @fuse_attr_speculate
+// DECISION: fuse_nested accepted invariant_bounds
 // CHECK-SAME: [[LB:%.*]]: i32, [[UB:%.*]]: i32
 tt.func @fuse_attr_speculate(%lb: i32, %ub: i32) {
   %c1_i32 = arith.constant 1 : i32
@@ -642,6 +644,7 @@ tt.func @prologue_output(%ub: i32) {
 }
 
 // CHECK-LABEL: @hoisted_inner_loop
+// DECISION: fuse_nested skipped inner_loop_hoisted
 tt.func @hoisted_inner_loop() {
   %c0 = arith.constant 0 : i32
   %c1 = arith.constant 1 : i32
@@ -698,6 +701,35 @@ tt.func @assume_not_dominating_loop(%lb: i32, %ub: i32, %flag: i1) {
       }
     } {tt.flatten}
     scf.yield
+  }
+  tt.return
+}
+
+// An unrequested transformation and a failed legality check are distinct.
+// CHECK-LABEL: @fusion_diagnostic_gates
+// DECISION: fuse_nested skipped flatten_not_requested
+// DECISION: fuse_nested rejected inner_bounds_not_invariant
+// DECISION: fuse_nested skipped intervening_region
+// DECISION: fuse_nested skipped no_inner_loop
+tt.func @fusion_diagnostic_gates(%n: i32, %flag: i1) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  scf.for %i = %zero to %n step %one : i32 {
+    scf.for %j = %zero to %n step %one : i32 {
+      "body"(%i, %j) : (i32, i32) -> ()
+    }
+  }
+  scf.for %i = %zero to %n step %one : i32 {
+    scf.for %j = %zero to %i step %one : i32 {
+      "body"(%i, %j) : (i32, i32) -> ()
+    }
+  } {tt.flatten}
+  scf.for %i = %zero to %n step %one : i32 {
+    scf.if %flag {
+      scf.for %j = %zero to %n step %one : i32 {
+        "body"(%i, %j) : (i32, i32) -> ()
+      }
+    }
   }
   tt.return
 }

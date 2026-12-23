@@ -1,5 +1,11 @@
 // RUN: triton-opt %s -triton-loop-aware-cse -allow-unregistered-dialect | FileCheck %s
 // RUN: triton-opt %s -triton-loop-aware-cse="enable-contract-load-reuse=false" -allow-unregistered-dialect | FileCheck %s --check-prefix=NO-CONTRACT-REUSE
+// RUN: env TRITON_OPTIMIZATION_DIAGNOSTICS=1 triton-opt %s -triton-loop-aware-cse -allow-unregistered-dialect -o /dev/null 2>&1 | FileCheck %s --check-prefix=DECISION
+
+// DECISION-DAG: TRITON_OPT load_reuse accepted reused tt.load
+// DECISION-DAG: TRITON_OPT load_reuse rejected no_contract tt.load
+// DECISION-DAG: TRITON_OPT load_reuse rejected unproven_memory_stability tt.load
+// DECISION-DAG: TRITON_OPT load_reuse rejected incompatible_load tt.load
 
 // CHECK-LABEL: @loop_buffer_phase_args
 tt.func @loop_buffer_phase_args(%arg0: i32) {

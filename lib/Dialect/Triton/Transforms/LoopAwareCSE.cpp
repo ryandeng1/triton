@@ -5,6 +5,7 @@
 #include "mlir/Transforms/CSE.h"
 #include "mlir/Transforms/GreedyPatternRewriteDriver.h"
 #include "triton/Analysis/GlobalMemoryEffects.h"
+#include "triton/Analysis/OptimizationDiagnostics.h"
 #include "triton/Dialect/Triton/IR/Dialect.h"
 #include "triton/Dialect/Triton/Transforms/Passes.h"
 #include "llvm/ADT/EquivalenceClasses.h"
@@ -55,7 +56,8 @@ bool reuseContractLoads(triton::FuncOp function, IRRewriter &rewriter) {
     hasContracts |=
         bool(function.getArgAttr(i, "tt.experimental_alias_group")) ||
         bool(function.getArgAttr(i, "tt.experimental_immutable"));
-  if (!hasContracts)
+  bool trace = triton::optimizationDiagnosticsEnabled();
+  if (!hasContracts && !trace)
     return false;
   triton::GlobalMemoryEffects memory(function);
   bool ordinary = triton::GlobalMemoryEffects::hasOnlyOrdinaryEffects(function);
@@ -69,30 +71,63 @@ bool reuseContractLoads(triton::FuncOp function, IRRewriter &rewriter) {
     // zero-trip loop, sibling branch or warp-specialized region cannot provide
     // a value for a load outside that block.
     DenseMap<Value, SmallVector<triton::LoadOp>> available;
+    // Only count a reuse opportunity when another nonvolatile load from
+    // this SSA pointer survived generic CSE in this very block. Keep this
+    // observation separate from the set of proven available values.
+    DenseMap<Value, triton::LoadOp> seen;
     for (Operation &op : llvm::make_early_inc_range(*block)) {
       auto load = dyn_cast<triton::LoadOp>(op);
       if (!load || load.getIsVolatile())
         continue;
+      triton::LoadOp prior;
+      if (trace) {
+        auto [it, first] = seen.try_emplace(load.getPtr(), load);
+        if (!first)
+          prior = it->second;
+      }
+      auto reject = [&](StringRef reason) {
+        if (prior)
+          triton::recordOptimizationDecision(load, "load_reuse", "rejected",
+                                             reason);
+      };
+      if (!hasContracts) {
+        if (prior) {
+          if (prior.getMask() != load.getMask())
+            reject("no_contract_different_masks");
+          else if (prior.getOther() != load.getOther())
+            reject("no_contract_different_padding");
+          else
+            reject("no_contract");
+        }
+        continue;
+      }
       auto root = memory.getArgumentRoot(load.getPtr());
       auto pointerType = root ? dyn_cast<triton::PointerType>(root.getType())
                               : triton::PointerType();
       if (!pointerType ||
-          pointerType.getAddressSpace() != triton::PtrAddrSpace::Global)
+          pointerType.getAddressSpace() != triton::PtrAddrSpace::Global) {
+        reject("unresolved_global_root");
         continue;
+      }
       bool invariant = memory.isExplicitlyImmutableGlobal(load.getPtr())
                            ? immutableOrdinary
                            : ordinary && memory.getAliasGroup(load.getPtr()) &&
                                  !memory.mayModify(load.getPtr());
-      if (!invariant)
+      if (!invariant) {
+        reject("unproven_memory_stability");
         continue;
+      }
       auto &candidates = available[load.getPtr()];
       auto previous = llvm::find_if(candidates, [&](triton::LoadOp earlier) {
         return canReuseLoad(earlier, load);
       });
       if (previous != candidates.end()) {
+        triton::recordOptimizationDecision(load, "load_reuse", "accepted",
+                                           "reused");
         rewriter.replaceOp(load, (*previous).getResult());
         changed = true;
       } else {
+        reject("incompatible_load");
         candidates.push_back(load);
       }
     }

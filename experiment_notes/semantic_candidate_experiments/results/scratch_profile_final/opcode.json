@@ -1,0 +1,27 @@
+{
+  "ncu": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.3.1.0 (build 38829034) (public-release)",
+  "flags": [
+    "--replay-mode",
+    "application",
+    "--nvtx",
+    "--nvtx-include",
+    "regex:scratch_.*/",
+    "--print-nvtx-rename",
+    "kernel",
+    "--clock-control",
+    "none",
+    "--cache-control",
+    "none",
+    "--metrics",
+    "sass__inst_executed_per_opcode,launch__registers_per_thread",
+    "--csv",
+    "--page",
+    "raw",
+    "--print-units",
+    "base",
+    "--print-metric-instances",
+    "details"
+  ],
+  "warmups": 15,
+  "script_sha256": "ad867bf3995bdf77b2f6e9f8ac8cd96649c99428305e5786fd464a82b430414b"
+}

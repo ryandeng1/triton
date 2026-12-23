@@ -1,0 +1,25 @@
+{
+  "ncu": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.3.1.0 (build 38829034) (public-release)",
+  "flags": [
+    "--replay-mode",
+    "application",
+    "--nvtx",
+    "--nvtx-include",
+    "regex:scratch_.*/",
+    "--print-nvtx-rename",
+    "kernel",
+    "--clock-control",
+    "none",
+    "--cache-control",
+    "none",
+    "--metrics",
+    "smsp__warps_issue_stalled_barrier.sum,smsp__warps_issue_stalled_branch_resolving.sum,smsp__warps_issue_stalled_dispatch_stall.sum,smsp__warps_issue_stalled_drain.sum,smsp__warps_issue_stalled_lg_throttle.sum,smsp__warps_issue_stalled_long_scoreboard.sum,smsp__warps_issue_stalled_math_pipe_throttle.sum,smsp__warps_issue_stalled_membar.sum,smsp__warps_issue_stalled_mio_throttle.sum,smsp__warps_issue_stalled_misc.sum,smsp__warps_issue_stalled_no_instruction.sum,smsp__warps_issue_stalled_not_selected.sum,smsp__warps_issue_stalled_selected.sum,smsp__warps_issue_stalled_short_scoreboard.sum,smsp__warps_issue_stalled_sleeping.sum,smsp__warps_issue_stalled_tex_throttle.sum,smsp__warps_issue_stalled_wait.sum,smsp__warps_active.sum,smsp__warps_eligible.sum,smsp__cycles_active.sum,smsp__issue_active.sum,smsp__inst_executed.sum,smsp__warps_launched.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum,sm__icc_requests.sum,sm__icc_requests_lookup_miss.sum,gpu__time_duration.sum,launch__registers_per_thread",
+    "--csv",
+    "--page",
+    "raw",
+    "--print-units",
+    "base"
+  ],
+  "warmups": 15,
+  "script_sha256": "ad867bf3995bdf77b2f6e9f8ac8cd96649c99428305e5786fd464a82b430414b"
+}

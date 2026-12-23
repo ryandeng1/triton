@@ -1,5 +1,53 @@
 # Semantic optimization findings
 
+## 2026-12-23 · Which extra instructions matter outside TritonBench?
+
+The [expanded B200 investigation](semantic_candidate_experiments/results/work_screen_final/README.md)
+covers 1,307 compiled variants at 186 source definitions. Reusing equal
+elements of one nonvolatile load gave 1.084× on a one-row INT4 GEMM and
+1.030–1.043× on two Inductor GroupNorm variants in controlled PTX experiments.
+Two separate searches found only four promising variants. On the INT4 shape,
+switching from tiled matrix multiplication to a one-row Triton reduction
+gave 28.5×. PyTorch's packed INT4 implementation beat that reduction on
+all three held-out shapes. No compiler or profitability change was made.
+
+## 2026-12-23 · Where the GPU waits after scratch relocation
+
+[B200 profiles](semantic_candidate_experiments/results/scratch_profile_final/README.md)
+showed a 15.9% drop in barrier waiting for row indexing across 36 pairs.
+Batched matmul saved only 1.6 wait cycles per warp and had more dispatch
+stalls. Over 90% of its sampled barrier waits occurred before the first
+changed instruction. LayerNorm gradients had 12% more barrier waiting
+despite executing fewer barriers. The optimization remains opt-in.
+
+## 2026-12-23 · Reusing spare shared memory to avoid barriers
+
+The [scratch allocation experiment](semantic_candidate_experiments/results/scratch_rename_final/README.md)
+kept the shared-memory peak unchanged across 5,761 SM100 variants. Of 1,182
+benchmark and library variants, 91 compiled with fewer barriers. They came
+from six of 79 definitions, with 80 variants from one matmul definition.
+On B200, row indexing ran about 1.5% faster and one batched matmul shape
+ran about 0.5–0.8% slower. The two LayerNorm forward and two jagged softmax
+examples had too little space for another aligned temporary. The experiment
+remains off by default. Set `TRITON_RENAME_SCRATCH=1` to try it.
+
+## 2026-12-22 · Why the compiler skipped optimizations
+
+The [compiler decision census](semantic_candidate_experiments/results/optimization_census_final/README.md)
+replayed 5,761 SM100 specializations from 118 source sites. Of the 79 sites
+in TritonBench and triton_kernels, 22 needed a block-wide write-after-read
+barrier before a reduction. At 17 sites, at least two reductions shared
+an IR region. Two LayerNorm binaries show a barrier between
+reductions that reuse the same 16-byte temporary. Test disjoint scratch
+allocations first and let the existing barrier analysis check the result.
+
+The software pipeliner discarded schedules on aliasing grounds at three
+sites. Warp partitioning discarded schedules at two more. In 135 persistent
+matmul variants, looking past the first unsupported assumption exposed a
+second blocker in every case. The profitability model is unchanged.
+The [reproduction guide](semantic_candidate_experiments/results/optimization_census_final/REPRODUCE.md)
+includes offline queries, compiler tracing and controlled probes.
+
 ## 2026-12-22 · Prefetch across sibling loops and recurrences
 
 The [expanded DRF prefetch pass](semantic_candidate_experiments/results/semantic_expansion_final/README.md)

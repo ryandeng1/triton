@@ -94,9 +94,11 @@ public:
   /// Runs allocation analysis on the given top-level operation.
   /// \param sharedMemoryPartitionSize The size of each shared memory partition
   ///        in bytes. A value of 0 means shared memory is not partitioned.
+  /// When renameScratch is set, update the attached scratch offsets together
+  /// with this allocation, before constructing physical memory footprints.
   void run(FuncAllocMapT &funcAllocMap,
            triton::AllocationAnalysisScratchSizeFn scratchSizeGetter,
-           size_t sharedMemoryPartitionSize = 0);
+           size_t sharedMemoryPartitionSize = 0, bool renameScratch = false);
 
   /// Returns the operation this analysis was constructed from.
   Operation *getOperation() const { return operation; }
@@ -282,7 +284,8 @@ public:
   ModuleAllocation(ModuleOp moduleOp,
                    triton::AllocationAnalysisScratchSizeFn scratchSizeGetter =
                        triton::defaultAllocationAnalysisScratchSizeFn,
-                   size_t sharedMemoryPartitionSize = 0)
+                   size_t sharedMemoryPartitionSize = 0,
+                   bool renameScratch = false)
       : triton::CallGraph<Allocation>(moduleOp) {
     walk<WalkOrder::PreOrder, WalkOrder::PostOrder>(
         // Pre-order edge walk callback
@@ -292,7 +295,7 @@ public:
           auto [iter, inserted] = funcMap.try_emplace(funcOp, funcOp);
           if (inserted)
             iter->second.run(funcMap, scratchSizeGetter,
-                             sharedMemoryPartitionSize);
+                             sharedMemoryPartitionSize, renameScratch);
         });
   }
 
