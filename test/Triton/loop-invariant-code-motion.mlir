@@ -2,6 +2,9 @@
 // RUN: triton-opt --split-input-file %s -triton-licm="enable-memory-contracts=false" | FileCheck %s --check-prefix=NO-CONTRACT
 // RUN: triton-opt --split-input-file %s -triton-licm="enable-drf-licm=true enable-memory-contracts=false" | FileCheck %s --check-prefix=DRF
 // RUN: triton-opt --split-input-file %s -triton-promote-private-state | FileCheck %s --check-prefix=PROMOTE
+// RUN: triton-opt --split-input-file %s --triton-forward-private-tiles | FileCheck %s --check-prefix=TILES
+// RUN: triton-opt --split-input-file %s --triton-forward-private-tiles="grid-x=2 intervals=false" | FileCheck %s --check-prefix=SHORT
+// RUN: triton-opt --split-input-file %s --triton-forward-private-tiles="grid-x=3 erase-stores=false" | FileCheck %s --check-prefix=DENSE-GRID
 // RUN: triton-opt --split-input-file %s -triton-prefetch-replicated | FileCheck %s --check-prefix=PREFETCH
 // RUN: triton-opt --split-input-file %s -triton-prefetch-replicated=max-registers=1 | FileCheck %s --check-prefix=BUDGET
 // RUN: triton-opt --split-input-file %s -triton-prefetch-replicated=shared-body | FileCheck %s --check-prefix=SHARED
@@ -1995,5 +1998,194 @@ tt.func @prefetch_diverging_pointers(%a: !tt.ptr<f32>, %s: !tt.ptr<f32>, %n: i32
     tt.store %state, %z : !tt.ptr<f32>
     scf.yield %next, %other, %next : !tt.ptr<f32>, !tt.ptr<f32>, !tt.ptr<f32>
   }
+  tt.return
+}
+
+// -----
+
+// Only the inactive tails of these tiles overlap. Forward the masked load
+// with its fill. A later load with a smaller mask observes the second
+// store to the first tile, so retain that store and the partial read.
+// TILES-LABEL: @forward_adjacent_prefixes
+// TILES: %[[P:.*]] = tt.addptr {{.*}} : tensor
+// TILES: %[[Q:.*]] = tt.addptr {{.*}} : tensor
+// TILES: %[[M:.*]] = arith.cmpi slt
+// TILES-NEXT: tt.store %[[Q]], %[[FILL:.*]], %[[M]]
+// TILES-NEXT: %[[X:.*]] = arith.select %[[M]], %{{.*}}, %[[FILL]]
+// TILES-NEXT: tt.store %[[P]], %[[X]], %[[M]]
+// TILES-NEXT: %[[PART:.*]] = tt.load %[[P]],
+// TILES-NEXT: tt.store %[[P]], %[[PART]], %[[M]]
+// SHORT-LABEL: @forward_adjacent_prefixes
+// SHORT: tt.store
+// SHORT-NEXT: tt.store
+// SHORT-NEXT: {{.*}} = tt.load
+// DENSE-GRID-LABEL: @forward_adjacent_prefixes
+// DENSE-GRID: tt.store
+// DENSE-GRID-NEXT: tt.store
+// DENSE-GRID-NEXT: {{.*}} = arith.select
+tt.func @forward_adjacent_prefixes(%p: !tt.ptr<f32>) {
+  %five = arith.constant 5 : i32
+  %short = arith.constant dense<3> : tensor<8xi32>
+  %bound = arith.constant dense<5> : tensor<8xi32>
+  %val = arith.constant dense<1.0> : tensor<8xf32>
+  %fill = arith.constant dense<-1.0> : tensor<8xf32>
+  %i = tt.make_range {start = 0 : i32, end = 8 : i32} : tensor<8xi32>
+  %partial = arith.cmpi slt, %i, %short : tensor<8xi32>
+  %ten = arith.constant 10 : i32
+  %pid = tt.get_program_id x : i32
+  %offset = arith.muli %pid, %ten : i32
+  %row = tt.addptr %p, %offset : !tt.ptr<f32>, i32
+  %q = tt.addptr %row, %five : !tt.ptr<f32>, i32
+  %a = tt.splat %row : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %b = tt.splat %q : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %ptr = tt.addptr %a, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %near = tt.addptr %b, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %mask = arith.cmpi slt, %i, %bound : tensor<8xi32>
+  tt.store %ptr, %val, %mask : tensor<8x!tt.ptr<f32>>
+  tt.store %near, %fill, %mask : tensor<8x!tt.ptr<f32>>
+  %x = tt.load %ptr, %mask, %fill : tensor<8x!tt.ptr<f32>>
+  tt.store %ptr, %x, %mask : tensor<8x!tt.ptr<f32>>
+  %y = tt.load %ptr, %partial, %fill : tensor<8x!tt.ptr<f32>>
+  tt.store %ptr, %y, %mask : tensor<8x!tt.ptr<f32>>
+  tt.return
+}
+
+// -----
+
+// Three programs writing complete rows of widths 4 and 8 cannot alias
+// under DRF. Two can align their single interior boundary. A third array
+// writing only two of five elements per row can overlap even at grid 3.
+// TILES-LABEL: @forward_dense_rows
+// TILES: tt.load
+// TILES-NEXT: tt.store
+// TILES-NEXT: {{.*}} = tt.load
+// SHORT-LABEL: @forward_dense_rows
+// SHORT: tt.load
+// SHORT-NEXT: tt.store
+// SHORT-NEXT: {{.*}} = tt.load
+// DENSE-GRID-LABEL: @forward_dense_rows
+// DENSE-GRID: tt.store
+// DENSE-GRID-NEXT: tt.store
+// DENSE-GRID-NEXT: %[[X:.*]] = arith.select
+// DENSE-GRID-NEXT: tt.store {{.*}}, %[[X]],
+// DENSE-GRID-NEXT: %[[Y:.*]] = tt.load
+// DENSE-GRID-NEXT: {{.*}} = arith.addf %[[X]], %[[Y]]
+tt.func @forward_dense_rows(%p: !tt.ptr<f32>, %q: !tt.ptr<f32>, %r: !tt.ptr<f32>) {
+  %four = arith.constant 4 : i32
+  %five = arith.constant 5 : i32
+  %eight = arith.constant 8 : i32
+  %cap = arith.constant dense<4> : tensor<8xi32>
+  %tail = arith.constant dense<2> : tensor<8xi32>
+  %val = arith.constant dense<1.0> : tensor<8xf32>
+  %fill = arith.constant dense<0.0> : tensor<8xf32>
+  %i = tt.make_range {start = 0 : i32, end = 8 : i32} : tensor<8xi32>
+  %pid = tt.get_program_id x : i32
+  %po = arith.muli %pid, %four : i32
+  %qo = arith.muli %pid, %eight : i32
+  %ro = arith.muli %pid, %five : i32
+  %pa = tt.addptr %p, %po : !tt.ptr<f32>, i32
+  %qa = tt.addptr %q, %qo : !tt.ptr<f32>, i32
+  %ra = tt.addptr %r, %ro : !tt.ptr<f32>, i32
+  %a = tt.splat %pa : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %b = tt.splat %qa : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %c = tt.splat %ra : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %ptr = tt.addptr %a, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %wide = tt.addptr %b, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %partial = tt.addptr %c, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %m = arith.cmpi slt, %i, %cap : tensor<8xi32>
+  %n = arith.cmpi slt, %i, %tail : tensor<8xi32>
+  tt.store %ptr, %val, %m : tensor<8x!tt.ptr<f32>>
+  tt.store %wide, %fill : tensor<8x!tt.ptr<f32>>
+  %x = tt.load %ptr, %m, %fill : tensor<8x!tt.ptr<f32>>
+  tt.store %partial, %x, %n : tensor<8x!tt.ptr<f32>>
+  %y = tt.load %ptr, %m, %fill : tensor<8x!tt.ptr<f32>>
+  %sum = arith.addf %x, %y : tensor<8xf32>
+  tt.store %ptr, %sum, %m : tensor<8x!tt.ptr<f32>>
+  tt.return
+}
+
+// -----
+
+// The signed loop implies iv < n. Pad the seed (including zero trips) and
+// each update. A side store before the exact overwrite can alias the state.
+// TILES-LABEL: @forward_masked_recurrence
+// TILES: tt.store %[[P:.*]], %[[INIT:.*]], %[[MASK:.*]] :
+// TILES-NEXT: ttg.barrier all
+// TILES-NEXT: %[[SEED:.*]] = arith.select %[[MASK]], %[[INIT]], %[[PAD:.*]] :
+// TILES-NEXT: %[[RES:.*]] = scf.for {{.*}} iter_args(%[[S:.*]] = %[[SEED]])
+// TILES-NOT: tt.load
+// TILES: %[[NEXT:.*]] = arith.addf %[[S]], %[[INIT]]
+// TILES-NEXT: tt.store
+// TILES-NEXT: tt.store %[[P]], %[[NEXT]], %[[INNER:.*]] :
+// TILES-NEXT: ttg.barrier all
+// TILES-NEXT: %[[YIELD:.*]] = arith.select %[[INNER]], %[[NEXT]], %[[PAD]]
+// TILES-NEXT: scf.yield %[[YIELD]]
+// TILES-NOT: tt.load
+// TILES: tt.store {{.*}}, %[[RES]] :
+tt.func @forward_masked_recurrence(%p: !tt.ptr<f32>, %q: !tt.ptr<f32>, %n: i32, %flag: i1) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %init = arith.constant dense<1.0> : tensor<8xf32>
+  %pad = arith.constant dense<-2.0> : tensor<8xf32>
+  %i = tt.make_range {start = 0 : i32, end = 8 : i32} : tensor<8xi32>
+  %eight = arith.constant 8 : i32
+  %pid = tt.get_program_id x : i32
+  %offset = arith.muli %pid, %eight : i32
+  %row = tt.addptr %p, %offset : !tt.ptr<f32>, i32
+  %dst = tt.addptr %q, %offset : !tt.ptr<f32>, i32
+  %base = tt.splat %row : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %other = tt.splat %dst : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %out = tt.addptr %other, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %ptr = tt.addptr %base, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %mask = tt.splat %flag : i1 -> tensor<8xi1>
+  tt.store %ptr, %init, %mask : tensor<8x!tt.ptr<f32>>
+  ttg.barrier all
+  scf.for %iv = %zero to %n step %one : i32 {
+    %in = arith.cmpi slt, %iv, %n : i32
+    %enabled = arith.andi %flag, %in : i1
+    %inner = tt.splat %enabled : i1 -> tensor<8xi1>
+    %state = tt.load %ptr, %inner, %pad : tensor<8x!tt.ptr<f32>>
+    %next = arith.addf %state, %init : tensor<8xf32>
+    tt.store %out, %state : tensor<8x!tt.ptr<f32>>
+    tt.store %ptr, %next, %inner : tensor<8x!tt.ptr<f32>>
+    ttg.barrier all
+  }
+  %result = tt.load %ptr, %mask, %pad : tensor<8x!tt.ptr<f32>>
+  tt.store %out, %result : tensor<8x!tt.ptr<f32>>
+  tt.return
+}
+
+// -----
+
+// A possible alias after the state write can change the next iteration.
+// TILES-LABEL: @retain_clobbered_recurrence
+// TILES: scf.for
+// TILES: tt.load
+// TILES: tt.store
+// TILES-NEXT: tt.store
+// TILES: tt.load
+tt.func @retain_clobbered_recurrence(%p: !tt.ptr<f32>, %q: !tt.ptr<f32>, %n: i32) {
+  %zero = arith.constant 0 : i32
+  %one = arith.constant 1 : i32
+  %init = arith.constant dense<1.0> : tensor<8xf32>
+  %i = tt.make_range {start = 0 : i32, end = 8 : i32} : tensor<8xi32>
+  %eight = arith.constant 8 : i32
+  %pid = tt.get_program_id x : i32
+  %offset = arith.muli %pid, %eight : i32
+  %row = tt.addptr %p, %offset : !tt.ptr<f32>, i32
+  %dst = tt.addptr %q, %offset : !tt.ptr<f32>, i32
+  %base = tt.splat %row : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %other = tt.splat %dst : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+  %out = tt.addptr %other, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  %ptr = tt.addptr %base, %i : tensor<8x!tt.ptr<f32>>, tensor<8xi32>
+  tt.store %ptr, %init : tensor<8x!tt.ptr<f32>>
+  scf.for %iv = %zero to %n step %one : i32 {
+    %state = tt.load %ptr : tensor<8x!tt.ptr<f32>>
+    %next = arith.addf %state, %init : tensor<8xf32>
+    tt.store %ptr, %next : tensor<8x!tt.ptr<f32>>
+    tt.store %out, %state : tensor<8x!tt.ptr<f32>>
+  }
+  %result = tt.load %ptr : tensor<8x!tt.ptr<f32>>
+  tt.store %out, %result : tensor<8x!tt.ptr<f32>>
   tt.return
 }

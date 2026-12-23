@@ -1,5 +1,14 @@
 # Semantic optimization findings
 
+## 2026-12-23 · Forwarding private global tiles in TTIR
+
+The [opt-in CUDA pass and TritonBench results](semantic_candidate_experiments/results/forward_private_tiles/README.md)
+show 1.11–1.22× for Jacobi singular values, 1.47–1.81× for thin SVD
+and 1.12–1.63× for persistent GRU on a B200. These are ten new,
+selected FlagGems cases. The pass changed zero of 1,182 earlier
+TritonBench and triton_kernels inputs with unknown grid width.
+Use `enable_drf_forwarding=True` only for data-race-free launches.
+
 ## 2026-12-23 · Which extra instructions matter outside TritonBench?
 
 The [expanded B200 investigation](semantic_candidate_experiments/results/work_screen_final/README.md)

@@ -295,6 +295,7 @@ class CudaLauncher(object):
         self.kernel_signature = utils.build_signature_metadata(
             [ty for _, ty in get_kernel_argument_layout(signature.values(), tensordesc_abi)])
         self.num_ctas = getattr(metadata, "num_ctas", 1)
+        self.drf_forwarding_grid_x = getattr(metadata, "drf_forwarding_grid_x", 0)
         self.launch = wrap_handle_tensordesc(utils.launch, signature, tensordesc_meta)
         self.global_scratch_size = metadata.global_scratch_size
         self.global_scratch_align = metadata.global_scratch_align
@@ -305,6 +306,8 @@ class CudaLauncher(object):
 
     def __call__(self, gridX, gridY, gridZ, stream, function, kernel_metadata, launch_metadata, launch_enter_hook,
                  launch_exit_hook, *args):
+        if self.drf_forwarding_grid_x and gridX != self.drf_forwarding_grid_x:
+            raise ValueError(f"Kernel requires grid[0] == {self.drf_forwarding_grid_x} for DRF forwarding, got {gridX}")
         active_driver = triton.runtime.driver.active
 
         def allocate_scratch(size, align, allocator):

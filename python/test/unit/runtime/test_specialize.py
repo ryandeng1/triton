@@ -1494,6 +1494,91 @@ def test_drf_licm_replicated_within_group_and_carried_state(device):
     assert torch.equal(final.view(-1)[:4], expected)
 
 
+@triton.jit
+def _drf_forward_rows(A, B, Out):
+    pid = tl.program_id(0)
+    lanes = tl.arange(0, 8)
+    a = A + pid * 8 + lanes
+    b = B + pid * 4 + lanes
+    tl.store(a, lanes)
+    tl.store(b, -1, lanes < 4)
+    x = tl.load(a)
+    tl.store(Out + pid * 8 + lanes, x)
+
+
+def test_drf_forwarding_grid_specialization(device):
+    _semantic_require_cuda(device)
+    a = torch.empty(24, device=device, dtype=torch.int32)
+    b = torch.empty_like(a)
+    out = torch.empty_like(a)
+    expected = torch.arange(8, device=device, dtype=a.dtype).repeat(3)
+    for options in ({}, {"enable_drf_forwarding": True},
+                    {"enable_drf_forwarding": True, "drf_forwarding_grid_x": 3}):
+        out.fill_(-2)
+        kernel = _drf_forward_rows[(3, )](a, b, out, **options)
+        assert kernel.asm["ttir"].count("tt.load ") == (0 if "drf_forwarding_grid_x" in options else 1)
+        assert torch.equal(out, expected)
+
+    # For two programs the small rows can sit on either side of the boundary
+    # between the large rows, with each program only overwriting its own data.
+    with pytest.raises(ValueError, match="grid.* == 3"):
+        kernel[(2, 1, 1)](a, a[4:], out)
+    with pytest.raises(ValueError, match="grid.* == 3"):
+        _drf_forward_rows[lambda _: (2, )](a, a[4:], out, enable_drf_forwarding=True, drf_forwarding_grid_x=3)
+    expected[4:12] = -1
+    for width in (0, 2):
+        out.fill_(-2)
+        kernel = _drf_forward_rows[(2, )](a, a[4:], out, enable_drf_forwarding=True, drf_forwarding_grid_x=width)
+        assert kernel.asm["ttir"].count("tt.load ") == 1
+        assert torch.equal(out[:16], expected[:16])
+
+
+@triton.jit
+def _drf_forward_state(State, Out, steps, EFFECT: tl.constexpr):
+    lanes = tl.arange(0, 32)
+    mask = lanes < 23
+    ptrs = State + lanes
+    tl.store(ptrs, 2., mask)
+    tl.debug_barrier()
+    for _ in range(steps):
+        x = tl.load(ptrs, mask, other=-3., volatile=EFFECT == "volatile")
+        if EFFECT == "atomic":
+            tl.atomic_add(State + 31, 1.)
+        tl.store(ptrs, x + 1., mask)
+        tl.debug_barrier()
+    final = tl.load(ptrs, mask, other=-3.)
+    tl.store(Out + lanes, final)
+
+
+@pytest.mark.parametrize("effect", ["ordinary", "volatile", "atomic"])
+def test_drf_forwarding_masked_loop(device, effect):
+    _semantic_require_cuda(device)
+    state = torch.empty(32, device=device)
+    out = torch.empty_like(state)
+    for steps in (0, 5):
+        state.fill_(-1.)
+        kernel = _drf_forward_state[(1, )](state, out, steps, effect, enable_drf_forwarding=True, num_stages=1)
+        ir = kernel.asm["ttir"]
+        assert ("iter_args" in ir) == (effect == "ordinary")
+        assert ir.count("tt.load ") == (0 if effect == "ordinary" else 2)
+        assert ir.count("tt.store ") == 3
+        assert torch.all(state[:23] == 2 + steps) and torch.all(state[23:31] == -1.)
+        assert state[31] == (-1. + steps if effect == "atomic" else -1.)
+        assert torch.equal(out[:23], state[:23]) and torch.all(out[23:] == -3.)
+
+
+def test_drf_forwarding_options():
+    from triton.backends.nvidia.compiler import CUDAOptions
+
+    with pytest.raises(ValueError, match="enable_drf_forwarding"):
+        CUDAOptions(enable_drf_forwarding=1)
+    with pytest.raises(ValueError, match="requires enable_drf_forwarding"):
+        CUDAOptions(drf_forwarding_grid_x=3)
+    for invalid in (True, -1, 2**31, 3.5):
+        with pytest.raises(ValueError, match="drf_forwarding_grid_x"):
+            CUDAOptions(enable_drf_forwarding=True, drf_forwarding_grid_x=invalid)
+
+
 @triton.jit(do_not_specialize=["col_stride"])
 def _drf_promote_tile(X, State, steps, row_stride, col_stride, SEED: tl.constexpr, PRIVATE: tl.constexpr):
     base = tl.program_id(0) * 16 * row_stride

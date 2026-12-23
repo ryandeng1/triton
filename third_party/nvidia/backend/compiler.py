@@ -170,6 +170,10 @@ class CUDAOptions:
     enable_drf_licm: bool = False
     # Assume data-race freedom for private loop-carried global state.
     enable_drf_promotion: bool = False
+    # Assume data-race freedom and flat memory without virtual aliases.
+    enable_drf_forwarding: bool = False
+    # Optional exact launch width for the dense-row proof. Zero means unknown.
+    drf_forwarding_grid_x: int = 0
     # Assume data-race freedom for selective one-iteration lookahead.
     enable_drf_prefetch: bool = False
     # Share the loop body and guard each selected load when prefetch is enabled.
@@ -191,6 +195,12 @@ class CUDAOptions:
             raise ValueError("enable_contract_licm must be a boolean")
         if type(self.enable_drf_promotion) is not bool:
             raise ValueError("enable_drf_promotion must be a boolean")
+        if type(self.enable_drf_forwarding) is not bool:
+            raise ValueError("enable_drf_forwarding must be a boolean")
+        if type(self.drf_forwarding_grid_x) is not int or not 0 <= self.drf_forwarding_grid_x < 2**31:
+            raise ValueError("drf_forwarding_grid_x must be zero or a positive signed 32-bit integer")
+        if self.drf_forwarding_grid_x and not self.enable_drf_forwarding:
+            raise ValueError("drf_forwarding_grid_x requires enable_drf_forwarding=True")
         if type(self.enable_drf_prefetch) is not bool:
             raise ValueError("enable_drf_prefetch must be a boolean")
         if type(self.drf_prefetch_shared_body) is not bool:
@@ -358,6 +368,8 @@ class CUDABackend(BaseBackend):
             passes.ttir.add_relax_private_atomics(pm, "cuda")
         if opt.enable_private_reduction_ownership and opt.num_ctas == 1:
             passes.ttir.add_private_reduction_ownership(pm, "cuda")
+        if opt.enable_drf_forwarding and opt.num_ctas == 1 and not opt.clc:
+            passes.ttir.add_forward_private_tiles(pm, opt.drf_forwarding_grid_x)
         pm.run(mod, 'make_ttir')
         return mod
 

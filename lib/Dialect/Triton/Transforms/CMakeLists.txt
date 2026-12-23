@@ -12,6 +12,7 @@ add_triton_library(TritonTransforms
   SpecializeIndexedUpdates.cpp
   PrivateReductionOwnership.cpp
   PrefetchReplicated.cpp
+  ForwardPrivateTiles.cpp
   PromotePrivateState.cpp
   RewriteTensorDescriptorToPointer.cpp
   ArithTypeConversion.cpp

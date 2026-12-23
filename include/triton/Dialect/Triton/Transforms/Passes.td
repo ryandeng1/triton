@@ -74,6 +74,28 @@ def TritonPrefetchReplicated : Pass<"triton-prefetch-replicated", "mlir::ModuleO
                            "mlir::arith::ArithDialect", "mlir::ub::UBDialect"];
 }
 
+def TritonForwardPrivateTiles : Pass<"triton-forward-private-tiles", "mlir::ModuleOp"> {
+  let summary = "Forward private global tiles across disjoint accesses";
+  let description = [{
+    Assume a data-race-free invocation, ordinary flat memory without virtual
+    aliases and one CTA per program. Forward exact stores to loads, eliminate
+    unobserved overwrites and carry loop state while preserving loop stores
+    and barriers. Distinct arguments may alias. An optional exact launch
+    width enables a further disjointness proof for densely written rows of
+    unequal byte widths. The caller must enforce this launch specialization.
+  }];
+  let options = [
+    Option<"intervals", "intervals", "bool", "true",
+           "Prove disjoint active intervals relative to a common base">,
+    Option<"eraseStores", "erase-stores", "bool", "true",
+           "Erase unobserved stores followed by an exact overwrite">,
+    Option<"gridX", "grid-x", "unsigned", "0",
+           "Exact launch width in x (0 if unknown)">
+  ];
+  let dependentDialects = ["mlir::triton::TritonDialect", "mlir::scf::SCFDialect",
+                           "mlir::arith::ArithDialect"];
+}
+
 def TritonPromotePrivateState : Pass<"triton-promote-private-state", "mlir::ModuleOp"> {
   let summary = "Promote exclusively updated global tiles to loop-carried values";
   let description = [{

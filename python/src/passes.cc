@@ -48,6 +48,14 @@ void init_triton_passes_ttir(py::module_ &m) {
   ADD_PASS_WRAPPER_0("add_reorder_broadcast", createTritonReorderBroadcast);
   ADD_PASS_WRAPPER_0("add_rewrite_tensor_descriptor_to_pointer",
                      createTritonRewriteTensorDescriptorToPointer);
+  m.def(
+      "add_forward_private_tiles",
+      [](mlir::PassManager &pm, unsigned gridX) {
+        TritonForwardPrivateTilesOptions options;
+        options.gridX = gridX;
+        pm.addPass(createTritonForwardPrivateTiles(options));
+      },
+      py::arg("pm"), py::arg("grid_x") = 0);
   ADD_PASS_WRAPPER_0("add_promote_private_state", createTritonPromotePrivateState);
   m.def(
       "add_prefetch_replicated",
